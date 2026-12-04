@@ -34,7 +34,10 @@ pub enum Value {
 impl Node {
     /// The node's line range as a package [`Location`].
     pub fn location(&self) -> Location {
-        Location { start_line: self.start_line, end_line: self.end_line }
+        Location {
+            start_line: self.start_line,
+            end_line: self.end_line,
+        }
     }
 
     /// The member `key` of an object, or `None` if this is not an object or has no such key.
@@ -97,10 +100,22 @@ impl std::error::Error for Error {}
 /// and have no duplicate object keys.
 pub fn parse(input: &[u8]) -> Result<Node, Error> {
     let text = std::str::from_utf8(input).map_err(|e| {
-        let line = 1 + input[..e.valid_up_to()].iter().filter(|&&b| b == b'\n').count();
-        Error { line, message: "input is not valid UTF-8".into() }
+        let line = 1 + input[..e.valid_up_to()]
+            .iter()
+            .filter(|&&b| b == b'\n')
+            .count();
+        Error {
+            line,
+            message: "input is not valid UTF-8".into(),
+        }
     })?;
-    let mut p = Parser { s: text, b: text.as_bytes(), pos: 0, line: 1, depth: 0 };
+    let mut p = Parser {
+        s: text,
+        b: text.as_bytes(),
+        pos: 0,
+        line: 1,
+        depth: 0,
+    };
     p.skip_ws();
     let node = p.value()?;
     p.skip_ws();
@@ -120,7 +135,10 @@ struct Parser<'a> {
 
 impl Parser<'_> {
     fn err(&self, message: impl Into<String>) -> Error {
-        Error { line: self.line, message: message.into() }
+        Error {
+            line: self.line,
+            message: message.into(),
+        }
     }
 
     fn peek(&self) -> Option<u8> {
@@ -162,7 +180,11 @@ impl Parser<'_> {
             Some(b'-' | b'0'..=b'9') => self.number()?,
             Some(c) => return Err(self.err(format!("unexpected character '{}'", c as char))),
         };
-        Ok(Node { value, start_line, end_line: self.line })
+        Ok(Node {
+            value,
+            start_line,
+            end_line: self.line,
+        })
     }
 
     fn enter(&mut self) -> Result<(), Error> {
@@ -365,8 +387,20 @@ mod tests {
         let root = parse(src).unwrap();
         assert_eq!((root.start_line, root.end_line), (1, 8));
         let pkgs = root.get("packages").unwrap().as_array().unwrap();
-        assert_eq!(pkgs[0].location(), Location { start_line: 3, end_line: 5 });
-        assert_eq!(pkgs[1].location(), Location { start_line: 6, end_line: 6 });
+        assert_eq!(
+            pkgs[0].location(),
+            Location {
+                start_line: 3,
+                end_line: 5
+            }
+        );
+        assert_eq!(
+            pkgs[1].location(),
+            Location {
+                start_line: 6,
+                end_line: 6
+            }
+        );
         assert_eq!(pkgs[1].get("name").unwrap().as_str(), Some("b"));
     }
 
@@ -419,7 +453,11 @@ mod tests {
             b"\xff",
         ];
         for input in bad {
-            assert!(parse(input).is_err(), "should reject {:?}", String::from_utf8_lossy(input));
+            assert!(
+                parse(input).is_err(),
+                "should reject {:?}",
+                String::from_utf8_lossy(input)
+            );
         }
     }
 

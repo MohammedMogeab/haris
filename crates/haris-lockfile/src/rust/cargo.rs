@@ -2,9 +2,7 @@
 
 use std::collections::HashMap;
 
-use haris_types::{
-    Dependency, LangType, Location, Package, sort_dependencies, sort_packages,
-};
+use haris_types::{Dependency, LangType, Location, Package, sort_dependencies, sort_packages};
 use serde::Deserialize;
 
 use crate::{Error, ParseResult, Parser, package_id};
@@ -46,7 +44,9 @@ impl Parser for CargoParser {
             message: "Cargo.lock is not valid UTF-8".into(),
         })?;
         let lockfile: Lockfile = toml::from_str(text).map_err(|e| Error::Format {
-            line: e.span().map_or(0, |s| 1 + text[..s.start].matches('\n').count()),
+            line: e
+                .span()
+                .map_or(0, |s| 1 + text[..s.start].matches('\n').count()),
             message: e.message().to_string(),
         })?;
 
@@ -55,8 +55,11 @@ impl Parser for CargoParser {
 
         // Versions of uniquely named dependencies (lockfile v3+ omit the version).
         // When a name repeats, the last entry wins.
-        let by_name: HashMap<&str, &CargoPkg> =
-            lockfile.packages.iter().map(|p| (p.name.as_str(), p)).collect();
+        let by_name: HashMap<&str, &CargoPkg> = lockfile
+            .packages
+            .iter()
+            .map(|p| (p.name.as_str(), p))
+            .collect();
 
         let mut pkgs = Vec::with_capacity(lockfile.packages.len());
         let mut deps = Vec::new();
@@ -76,7 +79,10 @@ impl Parser for CargoParser {
         }
         sort_packages(&mut pkgs);
         sort_dependencies(&mut deps);
-        Ok(ParseResult { packages: pkgs, dependencies: deps })
+        Ok(ParseResult {
+            packages: pkgs,
+            dependencies: deps,
+        })
     }
 }
 
@@ -84,7 +90,11 @@ impl Parser for CargoParser {
 /// - old Cargo.lock: `"unsafe-any 0.4.2 (registry+https://github.com/rust-lang/crates.io-index)"`
 /// - new Cargo.lock: `"unsafe-any"` if only one version is locked,
 ///   `"unsafe-any 0.4.2"` if several are.
-fn dependencies(id: &str, pkg: &CargoPkg, by_name: &HashMap<&str, &CargoPkg>) -> Option<Dependency> {
+fn dependencies(
+    id: &str,
+    pkg: &CargoPkg,
+    by_name: &HashMap<&str, &CargoPkg>,
+) -> Option<Dependency> {
     let mut depends_on: Vec<String> = pkg
         .dependencies
         .iter()
@@ -101,7 +111,10 @@ fn dependencies(id: &str, pkg: &CargoPkg, by_name: &HashMap<&str, &CargoPkg>) ->
         return None;
     }
     depends_on.sort();
-    Some(Dependency { id: id.to_string(), depends_on })
+    Some(Dependency {
+        id: id.to_string(),
+        depends_on,
+    })
 }
 
 /// Finds the line range of each `[[package]]` table by scanning lines, keyed by package ID.
@@ -123,7 +136,10 @@ fn package_positions(text: &str) -> HashMap<String, Location> {
             }
         }
         fn location(&self) -> Location {
-            Location { start_line: self.start, end_line: self.end }
+            Location {
+                start_line: self.start,
+                end_line: self.end,
+            }
         }
     }
 
@@ -137,7 +153,10 @@ fn package_positions(text: &str) -> HashMap<String, Location> {
                 cur.set_end_if_empty(line_num - 1);
                 idx.insert(cargo_id(&cur.name, &cur.version), cur.location());
             }
-            cur = Current { start: line_num, ..Current::default() };
+            cur = Current {
+                start: line_num,
+                ..Current::default()
+            };
         } else if trimmed.starts_with("name =") {
             cur.name = property_value(line);
         } else if trimmed.starts_with("version =") {
@@ -180,8 +199,20 @@ mod tests {
     fn table_ends_before_blank_line() {
         let text = "[[package]]\nname = \"a\"\nversion = \"1\"\n\n[[package]]\nname = \"b\"\nversion = \"2\"\n";
         let idx = package_positions(text);
-        assert_eq!(idx["a@1"], Location { start_line: 1, end_line: 3 });
-        assert_eq!(idx["b@2"], Location { start_line: 5, end_line: 7 });
+        assert_eq!(
+            idx["a@1"],
+            Location {
+                start_line: 1,
+                end_line: 3
+            }
+        );
+        assert_eq!(
+            idx["b@2"],
+            Location {
+                start_line: 5,
+                end_line: 7
+            }
+        );
     }
 
     #[test]

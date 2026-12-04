@@ -7,13 +7,19 @@ fn pkg(name: &str, version: &str, lines: (usize, usize)) -> Package {
         id: format!("{name}@{version}"),
         name: name.into(),
         version: version.into(),
-        locations: vec![Location { start_line: lines.0, end_line: lines.1 }],
+        locations: vec![Location {
+            start_line: lines.0,
+            end_line: lines.1,
+        }],
         ..Package::default()
     }
 }
 
 fn dep(id: &str, depends_on: &[&str]) -> Dependency {
-    Dependency { id: id.into(), depends_on: depends_on.iter().map(|s| s.to_string()).collect() }
+    Dependency {
+        id: id.into(),
+        depends_on: depends_on.iter().map(|s| s.to_string()).collect(),
+    }
 }
 
 fn parse(file: &str) -> Result<ParseResult, haris_lockfile::Error> {
@@ -34,7 +40,10 @@ fn normal_deps() -> Vec<Dependency> {
     vec![
         dep("normal@0.1.0", &["libc@0.2.54"]),
         dep("typemap@0.3.3", &["unsafe-any@0.4.2"]),
-        dep("url@1.7.2", &["idna@0.1.5", "matches@0.1.8", "percent-encoding@1.0.1"]),
+        dep(
+            "url@1.7.2",
+            &["idna@0.1.5", "matches@0.1.8", "percent-encoding@1.0.1"],
+        ),
     ]
 }
 
@@ -91,9 +100,15 @@ fn cargo_v3() {
         ],
         vec![
             dep("aho-corasick@0.7.20", &["memchr@2.5.0"]),
-            dep("app@0.1.0", &["memchr@1.0.2", "regex-syntax@0.5.6", "regex@1.7.3"]),
+            dep(
+                "app@0.1.0",
+                &["memchr@1.0.2", "regex-syntax@0.5.6", "regex@1.7.3"],
+            ),
             dep("memchr@1.0.2", &["libc@0.2.140"]),
-            dep("regex@1.7.3", &["aho-corasick@0.7.20", "memchr@2.5.0", "regex-syntax@0.6.29"]),
+            dep(
+                "regex@1.7.3",
+                &["aho-corasick@0.7.20", "memchr@2.5.0", "regex-syntax@0.6.29"],
+            ),
             dep("regex-syntax@0.5.6", &["ucd-util@0.1.10"]),
         ],
     );

@@ -37,11 +37,20 @@ mod tests {
             (LangType::Gradle, "test", "1.0.0", "test:1.0.0"),
             (LangType::Sbt, "test", "1.0.0", "test:1.0.0"),
             (LangType::Pip, "test", "1.0.0", "test@1.0.0"),
-            (LangType::Composer, "guzzlehttp/guzzle", "6.5.8", "guzzlehttp/guzzle@6.5.8"),
+            (
+                LangType::Composer,
+                "guzzlehttp/guzzle",
+                "6.5.8",
+                "guzzlehttp/guzzle@6.5.8",
+            ),
             (LangType::Pom, "test", "", "test"),
         ];
         for (ltype, name, version, want) in cases {
-            assert_eq!(package_id(ltype, name, version), want, "{ltype} {name} {version}");
+            assert_eq!(
+                package_id(ltype, name, version),
+                want,
+                "{ltype} {name} {version}"
+            );
         }
     }
 }

@@ -3,9 +3,7 @@
 use std::collections::HashMap;
 
 use haris_licensing::split_licenses;
-use haris_types::{
-    Dependency, LangType, Package, Relationship, sort_dependencies, sort_packages,
-};
+use haris_types::{Dependency, LangType, Package, Relationship, sort_dependencies, sort_packages};
 
 use crate::json::{self, Node, Value};
 use crate::{Error, ParseResult, Parser, package_id};
@@ -61,7 +59,10 @@ impl Parser for ComposerParser {
         let mut packages: Vec<Package> = pkgs.into_values().collect();
         sort_packages(&mut packages);
         sort_dependencies(&mut deps);
-        Ok(ParseResult { packages, dependencies: deps })
+        Ok(ParseResult {
+            packages,
+            dependencies: deps,
+        })
     }
 }
 
@@ -91,8 +92,11 @@ fn parse_packages(
         // Skip platform packages (php, ext-*, lib-*, composer-plugin-api, ...).
         // Unlike regular packages, their names never contain a vendor prefix.
         // See https://getcomposer.org/doc/01-basic-usage.md#platform-packages
-        let depends_on: Vec<String> =
-            info.require.into_iter().filter(|name| name.contains('/')).collect();
+        let depends_on: Vec<String> = info
+            .require
+            .into_iter()
+            .filter(|name| name.contains('/'))
+            .collect();
         if !depends_on.is_empty() {
             found_deps.push((pkg.id.clone(), depends_on));
         }
@@ -105,9 +109,10 @@ fn parse_packages(
 fn licenses(node: Option<&Node>) -> Vec<String> {
     match node.map(|n| &n.value) {
         Some(Value::String(s)) => split_licenses(s),
-        Some(Value::Array(items)) => {
-            items.iter().filter_map(|n| n.as_str().map(str::to_string)).collect()
-        }
+        Some(Value::Array(items)) => items
+            .iter()
+            .filter_map(|n| n.as_str().map(str::to_string))
+            .collect(),
         _ => Vec::new(),
     }
 }
@@ -166,7 +171,10 @@ fn require_names(item: &Node) -> Result<Vec<String>, Error> {
             .iter()
             .map(|(name, constraint)| match constraint.value {
                 Value::String(_) | Value::Null => Ok(name.clone()),
-                _ => Err(Error::format(constraint, "\"require\" values must be strings")),
+                _ => Err(Error::format(
+                    constraint,
+                    "\"require\" values must be strings",
+                )),
             })
             .collect(),
         _ => Err(Error::format(req, "\"require\" must be an object")),
@@ -197,20 +205,21 @@ mod tests {
     fn unresolved_requirements_keep_an_empty_dependency() {
         // The dependency entry is kept even when none of its requirements resolve.
         let res =
-            parse(r#"{"packages":[{"name":"a/b","version":"1","require":{"x/y":"^1"}}]}"#)
-                .unwrap();
+            parse(r#"{"packages":[{"name":"a/b","version":"1","require":{"x/y":"^1"}}]}"#).unwrap();
         assert_eq!(
             res.dependencies,
-            vec![Dependency { id: "a/b@1".into(), depends_on: vec![] }]
+            vec![Dependency {
+                id: "a/b@1".into(),
+                depends_on: vec![]
+            }]
         );
     }
 
     #[test]
     fn license_string_is_split() {
-        let res = parse(
-            r#"{"packages":[{"name":"a/b","version":"1","license":"MIT or Apache-2.0"}]}"#,
-        )
-        .unwrap();
+        let res =
+            parse(r#"{"packages":[{"name":"a/b","version":"1","license":"MIT or Apache-2.0"}]}"#)
+                .unwrap();
         assert_eq!(res.packages[0].licenses, ["MIT", "Apache-2.0"]);
     }
 

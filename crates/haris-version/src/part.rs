@@ -44,7 +44,9 @@ impl Part {
     pub fn compare(&self, other: Option<&Part>) -> Ordering {
         match self {
             Part::Uint(s) => {
-                let Some(o) = other else { return Ordering::Greater };
+                let Some(o) = other else {
+                    return Ordering::Greater;
+                };
                 match o {
                     Part::Uint(o) => s.cmp(o),
                     Part::Str(_) => Ordering::Less,
@@ -59,7 +61,9 @@ impl Part {
             }
             Part::Str(s) | Part::PreStr(s) => {
                 let is_pre = matches!(self, Part::PreStr(_));
-                let Some(o) = other else { return Ordering::Greater };
+                let Some(o) = other else {
+                    return Ordering::Greater;
+                };
                 match o {
                     Part::Uint(_) if is_pre => Ordering::Less,
                     Part::Uint(_) => Ordering::Greater,
@@ -158,7 +162,9 @@ impl Parts {
     }
 
     pub fn compare(&self, other: Option<&Part>) -> Ordering {
-        let Some(other) = other else { return Ordering::Greater };
+        let Some(other) = other else {
+            return Ordering::Greater;
+        };
         if other.is_any() {
             return Ordering::Equal;
         }
@@ -240,14 +246,20 @@ mod tests {
         assert_eq!(Part::new("*"), Part::Any(true));
         assert_eq!(Part::new("beta"), Part::Str("beta".into()));
         assert_eq!(Part::new("+1"), Part::Str("+1".into()));
-        assert_eq!(Part::new("18446744073709551616"), Part::Str("18446744073709551616".into()));
+        assert_eq!(
+            Part::new("18446744073709551616"),
+            Part::Str("18446744073709551616".into())
+        );
     }
 
     #[test]
     fn numbers_sort_before_strings_after_prestrings() {
         let n = Part::Uint(1);
         assert_eq!(n.compare(Some(&Part::Str("a".into()))), Ordering::Less);
-        assert_eq!(n.compare(Some(&Part::PreStr("a".into()))), Ordering::Greater);
+        assert_eq!(
+            n.compare(Some(&Part::PreStr("a".into()))),
+            Ordering::Greater
+        );
         assert_eq!(Part::Str("a".into()).compare(Some(&n)), Ordering::Greater);
         assert_eq!(Part::PreStr("a".into()).compare(Some(&n)), Ordering::Less);
         assert_eq!(n.compare(None), Ordering::Greater);
@@ -255,17 +267,38 @@ mod tests {
 
     #[test]
     fn wildcards_and_empty() {
-        assert_eq!(Part::Uint(5).compare(Some(&Part::Any(true))), Ordering::Equal);
-        assert_eq!(Part::Uint(5).compare(Some(&Part::Empty { any: false })), Ordering::Greater);
-        assert_eq!(Part::Uint(0).compare(Some(&Part::Empty { any: false })), Ordering::Equal);
-        assert_eq!(Part::Empty { any: true }.compare(Some(&Part::Uint(9))), Ordering::Equal);
+        assert_eq!(
+            Part::Uint(5).compare(Some(&Part::Any(true))),
+            Ordering::Equal
+        );
+        assert_eq!(
+            Part::Uint(5).compare(Some(&Part::Empty { any: false })),
+            Ordering::Greater
+        );
+        assert_eq!(
+            Part::Uint(0).compare(Some(&Part::Empty { any: false })),
+            Ordering::Equal
+        );
+        assert_eq!(
+            Part::Empty { any: true }.compare(Some(&Part::Uint(9))),
+            Ordering::Equal
+        );
     }
 
     #[test]
     fn infinities() {
-        assert_eq!(Part::Infinity.compare(Some(&Part::Uint(u64::MAX))), Ordering::Greater);
-        assert_eq!(Part::Infinity.compare(Some(&Part::Infinity)), Ordering::Equal);
-        assert_eq!(Part::NegativeInfinity.compare(Some(&Part::Uint(0))), Ordering::Less);
+        assert_eq!(
+            Part::Infinity.compare(Some(&Part::Uint(u64::MAX))),
+            Ordering::Greater
+        );
+        assert_eq!(
+            Part::Infinity.compare(Some(&Part::Infinity)),
+            Ordering::Equal
+        );
+        assert_eq!(
+            Part::NegativeInfinity.compare(Some(&Part::Uint(0))),
+            Ordering::Less
+        );
     }
 
     #[test]
@@ -279,13 +312,25 @@ mod tests {
 
     #[test]
     fn longer_parts_win_when_prefix_equal() {
-        assert_eq!(Parts::new("alpha").compare_parts(&Parts::new("alpha.1")), Ordering::Less);
-        assert_eq!(Parts::new("beta.11").compare_parts(&Parts::new("beta.2")), Ordering::Greater);
+        assert_eq!(
+            Parts::new("alpha").compare_parts(&Parts::new("alpha.1")),
+            Ordering::Less
+        );
+        assert_eq!(
+            Parts::new("beta.11").compare_parts(&Parts::new("beta.2")),
+            Ordering::Greater
+        );
     }
 
     #[test]
     fn prerelease_absent_is_greater() {
-        assert_eq!(compare_prerelease(&Parts::default(), &Parts::new("rc1")), Ordering::Greater);
-        assert_eq!(compare_prerelease(&Parts::new("rc1"), &Parts::default()), Ordering::Less);
+        assert_eq!(
+            compare_prerelease(&Parts::default(), &Parts::new("rc1")),
+            Ordering::Greater
+        );
+        assert_eq!(
+            compare_prerelease(&Parts::new("rc1"), &Parts::default()),
+            Ordering::Less
+        );
     }
 }

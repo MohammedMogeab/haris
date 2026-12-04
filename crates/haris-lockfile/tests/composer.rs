@@ -8,18 +8,27 @@ fn pkg(name: &str, version: &str, licenses: &[&str], lines: (usize, usize), dev:
         name: name.into(),
         version: version.into(),
         licenses: licenses.iter().map(|s| s.to_string()).collect(),
-        locations: vec![Location { start_line: lines.0, end_line: lines.1 }],
+        locations: vec![Location {
+            start_line: lines.0,
+            end_line: lines.1,
+        }],
         dev,
         ..Package::default()
     }
 }
 
 fn dep(id: &str, depends_on: &[&str]) -> Dependency {
-    Dependency { id: id.into(), depends_on: depends_on.iter().map(|s| s.to_string()).collect() }
+    Dependency {
+        id: id.into(),
+        depends_on: depends_on.iter().map(|s| s.to_string()).collect(),
+    }
 }
 
 fn parse(file: &str) -> haris_lockfile::ParseResult {
-    let path = format!("{}/tests/testdata/composer/{file}", env!("CARGO_MANIFEST_DIR"));
+    let path = format!(
+        "{}/tests/testdata/composer/{file}",
+        env!("CARGO_MANIFEST_DIR")
+    );
     let data = std::fs::read(&path).unwrap_or_else(|e| panic!("read {path}: {e}"));
     ComposerParser::new().parse(&data).expect("parse")
 }
@@ -33,12 +42,42 @@ fn happy_path() {
         pkg("guzzlehttp/promises", "1.5.2", &["MIT"], (124, 207), false),
         pkg("guzzlehttp/psr7", "1.9.0", &["MIT"], (208, 317), false),
         pkg("pear/log", "1.13.3", &["MIT"], (660, 719), true),
-        pkg("pear/pear_exception", "v1.0.2", &["BSD-2-Clause"], (720, 778), true),
+        pkg(
+            "pear/pear_exception",
+            "v1.0.2",
+            &["BSD-2-Clause"],
+            (720, 778),
+            true,
+        ),
         pkg("psr/http-message", "1.0.1", &["MIT"], (318, 370), false),
-        pkg("ralouphie/getallheaders", "3.0.3", &["MIT"], (371, 414), false),
-        pkg("symfony/polyfill-intl-idn", "v1.27.0", &["MIT"], (415, 501), false),
-        pkg("symfony/polyfill-intl-normalizer", "v1.27.0", &["MIT"], (502, 583), false),
-        pkg("symfony/polyfill-php72", "v1.27.0", &["MIT", "BSD-2-Clause"], (584, 657), false),
+        pkg(
+            "ralouphie/getallheaders",
+            "3.0.3",
+            &["MIT"],
+            (371, 414),
+            false,
+        ),
+        pkg(
+            "symfony/polyfill-intl-idn",
+            "v1.27.0",
+            &["MIT"],
+            (415, 501),
+            false,
+        ),
+        pkg(
+            "symfony/polyfill-intl-normalizer",
+            "v1.27.0",
+            &["MIT"],
+            (502, 583),
+            false,
+        ),
+        pkg(
+            "symfony/polyfill-php72",
+            "v1.27.0",
+            &["MIT", "BSD-2-Clause"],
+            (584, 657),
+            false,
+        ),
     ];
     let want_deps = vec![
         dep(
@@ -49,11 +88,17 @@ fn happy_path() {
                 "symfony/polyfill-intl-idn@v1.27.0",
             ],
         ),
-        dep("guzzlehttp/psr7@1.9.0", &["psr/http-message@1.0.1", "ralouphie/getallheaders@3.0.3"]),
+        dep(
+            "guzzlehttp/psr7@1.9.0",
+            &["psr/http-message@1.0.1", "ralouphie/getallheaders@3.0.3"],
+        ),
         dep("pear/log@1.13.3", &["pear/pear_exception@v1.0.2"]),
         dep(
             "symfony/polyfill-intl-idn@v1.27.0",
-            &["symfony/polyfill-intl-normalizer@v1.27.0", "symfony/polyfill-php72@v1.27.0"],
+            &[
+                "symfony/polyfill-intl-normalizer@v1.27.0",
+                "symfony/polyfill-php72@v1.27.0",
+            ],
         ),
     ];
 
@@ -73,5 +118,8 @@ fn package_name_starts_with_ext() {
             pkg("extension/foo", "1.2.0", &["MIT"], (13, 17), false),
         ]
     );
-    assert_eq!(got.dependencies, vec![dep("acme/app@1.0.0", &["extension/foo@1.2.0"])]);
+    assert_eq!(
+        got.dependencies,
+        vec![dep("acme/app@1.0.0", &["extension/foo@1.2.0"])]
+    );
 }

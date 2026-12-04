@@ -153,8 +153,14 @@ mod tests {
     #[test]
     fn dependencies_sort_by_id() {
         let mut deps = vec![
-            Dependency { id: "b".into(), depends_on: vec![] },
-            Dependency { id: "a".into(), depends_on: vec![] },
+            Dependency {
+                id: "b".into(),
+                depends_on: vec![],
+            },
+            Dependency {
+                id: "a".into(),
+                depends_on: vec![],
+            },
         ];
         sort_dependencies(&mut deps);
         assert_eq!(deps[0].id, "a");

@@ -64,7 +64,11 @@ fn compare_and_operators() {
     for &(a, b, want) in COMPARE {
         let (a_v, b_v) = (v(a), v(b));
         assert_eq!(a_v.cmp(&b_v), want, "{a} vs {b}");
-        assert_eq!(a_v == b_v || a_v.cmp(&b_v).is_eq(), want.is_eq(), "equal {a} {b}");
+        assert_eq!(
+            a_v == b_v || a_v.cmp(&b_v).is_eq(),
+            want.is_eq(),
+            "equal {a} {b}"
+        );
         assert_eq!(a_v > b_v, want.is_gt(), "gt {a} {b}");
         assert_eq!(a_v < b_v, want.is_lt(), "lt {a} {b}");
         assert_eq!(a_v >= b_v, want.is_ge(), "ge {a} {b}");
@@ -103,7 +107,10 @@ fn display() {
     let cases = [
         ("1.2.3", "1.2.3"),
         ("1.2-beta", "1.2-beta"),
-        ("1.2.0-metadata-1.2.0+metadata~dist", "1.2.0-metadata-1.2.0+metadata~dist"),
+        (
+            "1.2.0-metadata-1.2.0+metadata~dist",
+            "1.2.0-metadata-1.2.0+metadata~dist",
+        ),
         ("17.03.0-ce", "17.3.0-ce"),
     ];
     for (input, want) in cases {
@@ -170,7 +177,11 @@ fn new_constraints() {
         ("BAR >= 1.2.3", true),
     ];
     for (input, want_err) in cases {
-        assert_eq!(Constraints::parse(input).is_err(), want_err, "constraint {input:?}");
+        assert_eq!(
+            Constraints::parse(input).is_err(),
+            want_err,
+            "constraint {input:?}"
+        );
     }
 }
 
@@ -402,7 +413,11 @@ fn constraint_check_build_metadata_node_semver() {
         ("< 1.2.3+echo.10", "1.2.3+echo.9", true),
         ("= 1.2.3+echo.1", "1.2.3+echo.01", true),
         ("< 1.2.3+alpha", "1.2.3+1", true),
-        ("< 1.2.3+18446744073709551616", "1.2.3+18446744073709551615", true),
+        (
+            "< 1.2.3+18446744073709551616",
+            "1.2.3+18446744073709551615",
+            true,
+        ),
         ("< 1.2.3+echo.1", "1.2.3+echo", true),
         ("< 1.2.3+build.x", "1.2.3+build.7", true),
         ("< 1.2.3+echo.1", "1.2.3-alpha+echo.9", true),

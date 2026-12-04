@@ -27,7 +27,11 @@ pub fn is_vulnerable<F>(version: &str, advisory: &Advisory, matches: F) -> bool
 where
     F: Fn(&str, &str) -> Option<bool>,
 {
-    if advisory.vulnerable_versions.iter().chain(&advisory.patched_versions).any(String::is_empty)
+    if advisory
+        .vulnerable_versions
+        .iter()
+        .chain(&advisory.patched_versions)
+        .any(String::is_empty)
     {
         return true;
     }
@@ -69,7 +73,9 @@ impl GenericComparer {
 
     /// Makes build metadata significant when checking constraints.
     pub fn with_build_metadata(order: BuildMetadataOrder) -> Self {
-        GenericComparer { build_metadata_order: order }
+        GenericComparer {
+            build_metadata_order: order,
+        }
     }
 
     fn matches(&self, version: &str, constraint: &str) -> Option<bool> {
@@ -102,23 +108,75 @@ mod tests {
         let plain = GenericComparer::new();
         let node = GenericComparer::with_build_metadata(BuildMetadataOrder::NodeSemver);
         let cases: &[(&str, GenericComparer, &str, Advisory, bool)] = &[
-            ("happy path", plain, "1.2.3", adv(&["<=1.0"], &[">=1.1"]), false),
-            ("no patch", plain, "1.2.3", adv(&["<=99.999.99999"], &["<0.0.0"]), true),
-            ("pre-release", plain, "1.2.2-alpha", adv(&["<=1.2.2"], &[">=1.2.2"]), true),
+            (
+                "happy path",
+                plain,
+                "1.2.3",
+                adv(&["<=1.0"], &[">=1.1"]),
+                false,
+            ),
+            (
+                "no patch",
+                plain,
+                "1.2.3",
+                adv(&["<=99.999.99999"], &["<0.0.0"]),
+                true,
+            ),
+            (
+                "pre-release",
+                plain,
+                "1.2.2-alpha",
+                adv(&["<=1.2.2"], &[">=1.2.2"]),
+                true,
+            ),
             (
                 "multiple constraints",
                 plain,
                 "2.0.0",
                 adv(
-                    &[">=1.7.0 <1.7.16", ">=1.8.0 <1.8.8", ">=2.0.0 <2.0.8", ">=3.0.0-beta.1 <3.0.0-beta.7"],
-                    &[">=3.0.0-beta.7", ">=2.0.8 <3.0.0-beta.1", ">=1.8.8 <2.0.0", ">=1.7.16 <1.8.0"],
+                    &[
+                        ">=1.7.0 <1.7.16",
+                        ">=1.8.0 <1.8.8",
+                        ">=2.0.0 <2.0.8",
+                        ">=3.0.0-beta.1 <3.0.0-beta.7",
+                    ],
+                    &[
+                        ">=3.0.0-beta.7",
+                        ">=2.0.8 <3.0.0-beta.1",
+                        ">=1.8.8 <2.0.0",
+                        ">=1.7.16 <1.8.0",
+                    ],
                 ),
                 true,
             ),
-            ("invalid version", plain, "1.2..4", adv(&["<1.0.0"], &[]), false),
-            ("improper constraint", plain, "1.2.3", adv(&["*"], &[]), false),
-            ("empty patched version", plain, "1.2.3", adv(&["<=99.999.99999"], &[""]), true),
-            ("empty vulnerable & patched version", plain, "1.2.3", adv(&[""], &[""]), true),
+            (
+                "invalid version",
+                plain,
+                "1.2..4",
+                adv(&["<1.0.0"], &[]),
+                false,
+            ),
+            (
+                "improper constraint",
+                plain,
+                "1.2.3",
+                adv(&["*"], &[]),
+                false,
+            ),
+            (
+                "empty patched version",
+                plain,
+                "1.2.3",
+                adv(&["<=99.999.99999"], &[""]),
+                true,
+            ),
+            (
+                "empty vulnerable & patched version",
+                plain,
+                "1.2.3",
+                adv(&[""], &[""]),
+                true,
+            ),
             (
                 "build metadata ignored by default",
                 plain,

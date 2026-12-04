@@ -74,7 +74,9 @@ pub struct Version {
 
 impl Version {
     pub fn parse(v: &str) -> Result<Version, Error> {
-        let caps = VERSION_RE.captures(v).ok_or_else(|| Error::MalformedVersion(v.to_string()))?;
+        let caps = VERSION_RE
+            .captures(v)
+            .ok_or_else(|| Error::MalformedVersion(v.to_string()))?;
         let segments = caps[1]
             .split('.')
             .map(|s| parse_uint(s).ok_or_else(|| Error::MalformedVersion(v.to_string())))
@@ -276,11 +278,16 @@ pub struct Constraint {
 
 impl Constraint {
     fn parse(c: &str) -> Result<Constraint, Error> {
-        let caps =
-            CONSTRAINT_RE.captures(c).ok_or_else(|| Error::ImproperConstraint(c.to_string()))?;
-        let operator = Operator::parse(&caps[1])
+        let caps = CONSTRAINT_RE
+            .captures(c)
             .ok_or_else(|| Error::ImproperConstraint(c.to_string()))?;
-        Ok(Constraint { version: Version::parse(&caps[2])?, operator, original: c.to_string() })
+        let operator =
+            Operator::parse(&caps[1]).ok_or_else(|| Error::ImproperConstraint(c.to_string()))?;
+        Ok(Constraint {
+            version: Version::parse(&caps[2])?,
+            operator,
+            original: c.to_string(),
+        })
     }
 
     fn check(&self, v: &Version, order: BuildMetadataOrder) -> bool {
@@ -337,7 +344,9 @@ impl Constraints {
 
     /// True if `v` satisfies every term of at least one group.
     pub fn check(&self, v: &Version) -> bool {
-        self.groups.iter().any(|g| g.iter().all(|c| c.check(v, self.order)))
+        self.groups
+            .iter()
+            .any(|g| g.iter().all(|c| c.check(v, self.order)))
     }
 }
 

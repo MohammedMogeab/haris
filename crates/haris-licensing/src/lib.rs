@@ -100,7 +100,11 @@ mod tests {
     #[test]
     fn split_licenses_reference_cases() {
         let cases: &[(&str, &str, &[&str])] = &[
-            ("simple list comma-separated", "GPL-1+,GPL-2", &["GPL-1+", "GPL-2"]),
+            (
+                "simple list comma-separated",
+                "GPL-1+,GPL-2",
+                &["GPL-1+", "GPL-2"],
+            ),
             (
                 "simple list comma-separated",
                 "GPL-1+,GPL-2,GPL-3",
@@ -111,8 +115,16 @@ mod tests {
                 "GPL-1+ or Artistic or Artistic-dist",
                 &["GPL-1+", "Artistic", "Artistic-dist"],
             ),
-            ("two licenses _or_ separated", "LGPLv3+_or_GPLv2+", &["LGPLv3+", "GPLv2+"]),
-            ("licenses `and`-separated", "BSD-3-CLAUSE and GPL-2", &["BSD-3-CLAUSE", "GPL-2"]),
+            (
+                "two licenses _or_ separated",
+                "LGPLv3+_or_GPLv2+",
+                &["LGPLv3+", "GPLv2+"],
+            ),
+            (
+                "licenses `and`-separated",
+                "BSD-3-CLAUSE and GPL-2",
+                &["BSD-3-CLAUSE", "GPL-2"],
+            ),
             (
                 "three licenses and/or separated",
                 "GPL-1+ or Artistic, and BSD-4-clause-POWERDOG",
@@ -121,7 +133,10 @@ mod tests {
             (
                 "two licenses with version",
                 "Apache License,Version 2.0, OSET Public License version 2.1",
-                &["Apache License, Version 2.0", "OSET Public License version 2.1"],
+                &[
+                    "Apache License, Version 2.0",
+                    "OSET Public License version 2.1",
+                ],
             ),
             (
                 "the license starts with `ver`",

@@ -13,7 +13,10 @@ pub enum Error {
 
 impl Error {
     pub(crate) fn format(node: &json::Node, message: impl Into<String>) -> Error {
-        Error::Format { line: node.start_line, message: message.into() }
+        Error::Format {
+            line: node.start_line,
+            message: message.into(),
+        }
     }
 }
 
