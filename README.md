@@ -29,4 +29,4 @@ Requires Rust 1.85 or later.
 
 ## Licence
 
-Code derived from Trivy is licensed under the Apache License 2.0 ([crates/LICENSE-APACHE-TRIVY](crates/LICENSE-APACHE-TRIVY)). Files derived from Trivy carry a header naming their source.
+Code derived from Trivy is licensed under the Apache License 2.0 ([crates/LICENSE-APACHE-TRIVY](crates/LICENSE-APACHE-TRIVY)). See NOTICE for attribution.
