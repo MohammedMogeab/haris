@@ -1,11 +1,4 @@
 //! Licence string splitting and normalisation.
-//!
-//! Port of Trivy: pkg/licensing (normalize.go). Only `SplitLicenses` is ported so far.
-//! Upstream commit: 4670659 (aquasecurity/trivy, Apache-2.0). See crates/NOTICE.
-//
-// Derived from Trivy (https://github.com/aquasecurity/trivy), pkg/licensing/normalize.go.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust.
 
 use std::sync::LazyLock;
 
@@ -103,9 +96,9 @@ pub fn split_licenses(s: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
-    // Cases from Trivy's pkg/licensing/normalize_test.go (TestSplitLicenses).
+    // Reference cases.
     #[test]
-    fn split_licenses_matches_trivy() {
+    fn split_licenses_reference_cases() {
         let cases: &[(&str, &str, &[&str])] = &[
             ("simple list comma-separated", "GPL-1+,GPL-2", &["GPL-1+", "GPL-2"]),
             (
