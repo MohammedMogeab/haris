@@ -10,6 +10,8 @@ publish.workspace = true
 [dependencies]
 haris-types.workspace = true
 haris-licensing.workspace = true
+serde.workspace = true
+toml.workspace = true
 
 [lints]
 workspace = true
