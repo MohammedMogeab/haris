@@ -1,0 +1,15 @@
+[package]
+name = "haris-artifact"
+version = "0.0.0"
+description = "Filesystem, repository and container image artifacts: walking, layer merge."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+haris-analyzer.workspace = true
+haris-types.workspace = true
+
+[lints]
+workspace = true
