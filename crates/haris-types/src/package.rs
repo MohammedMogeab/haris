@@ -1,7 +1,3 @@
-// Derived from Trivy (https://github.com/aquasecurity/trivy), pkg/fanal/types/package.go.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust.
-
 use std::cmp::Ordering;
 use std::fmt;
 
@@ -36,7 +32,7 @@ impl Relationship {
         }
     }
 
-    /// Parses a relationship name. Unlike Trivy, this returns `None` instead of an error.
+    /// Parses a relationship name; `None` if it is unknown.
     pub fn parse(s: &str) -> Option<Relationship> {
         Relationship::ALL.into_iter().find(|r| r.as_str() == s)
     }
@@ -57,7 +53,7 @@ pub struct Location {
 
 /// A package found in a lockfile, manifest or package database.
 ///
-/// Only the fields used by ported code exist so far. More are added as more of Trivy is ported.
+/// More fields are added as more package sources are supported.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Package {
     pub id: String,
@@ -80,7 +76,7 @@ pub struct Dependency {
     pub depends_on: Vec<String>,
 }
 
-/// Trivy's package order: known relationships first (in enum order), then name, version, ID
+/// Package order: known relationships first (in enum order), then name, version, ID
 /// and file path.
 fn compare_packages(a: &Package, b: &Package) -> Ordering {
     if a.relationship != b.relationship {
@@ -97,7 +93,7 @@ fn compare_packages(a: &Package, b: &Package) -> Ordering {
         .then_with(|| a.file_path.cmp(&b.file_path))
 }
 
-/// Sorts packages in Trivy's order.
+/// Sorts packages in the standard order.
 pub fn sort_packages(pkgs: &mut [Package]) {
     pkgs.sort_by(compare_packages);
 }

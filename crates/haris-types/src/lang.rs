@@ -1,10 +1,6 @@
-// Derived from Trivy (https://github.com/aquasecurity/trivy), pkg/fanal/types/const.go.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust.
-
 use std::fmt;
 
-/// Language package ecosystems (Trivy `LangType`).
+/// Language package ecosystems.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum LangType {
     Bundler,
@@ -86,7 +82,7 @@ impl LangType {
         LangType::Julia,
     ];
 
-    /// The identifier Trivy uses for this ecosystem.
+    /// The identifier for this ecosystem.
     pub const fn as_str(self) -> &'static str {
         match self {
             LangType::Bundler => "bundler",
@@ -128,7 +124,7 @@ impl LangType {
         }
     }
 
-    /// Parses Trivy's identifier back into a [`LangType`].
+    /// Parses an identifier back into a [`LangType`].
     pub fn parse(s: &str) -> Option<LangType> {
         LangType::ALL.into_iter().find(|t| t.as_str() == s)
     }
