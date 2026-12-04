@@ -1,0 +1,6 @@
+/target
+
+# Private: never commit (business docs, research, reports)
+/docs/
+/reports/
+/research_notes/
