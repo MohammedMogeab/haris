@@ -8,6 +8,7 @@ mod error;
 mod id;
 pub mod json;
 pub mod php;
+pub mod rust;
 
 use haris_types::{Dependency, Package};
 
