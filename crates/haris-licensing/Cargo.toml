@@ -1,0 +1,14 @@
+[package]
+name = "haris-licensing"
+version = "0.0.0"
+description = "Licence string splitting and normalisation."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+regex.workspace = true
+
+[lints]
+workspace = true

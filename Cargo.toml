@@ -4,6 +4,7 @@ members = [
     "crates/haris-version",
     "crates/haris-purl",
     "crates/haris-types",
+    "crates/haris-licensing",
     "crates/haris-lockfile",
     "crates/haris-rpmdb",
     "crates/haris-analyzer",
@@ -28,6 +29,10 @@ haris-analyzer = { path = "crates/haris-analyzer" }
 haris-artifact = { path = "crates/haris-artifact" }
 haris-detect = { path = "crates/haris-detect" }
 haris-sbom = { path = "crates/haris-sbom" }
+haris-licensing = { path = "crates/haris-licensing" }
+
+# Third-party
+regex = "1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
