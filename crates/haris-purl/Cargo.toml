@@ -1,0 +1,13 @@
+[package]
+name = "haris-purl"
+version = "0.0.0"
+description = "Package URL (PURL) building and parsing."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
