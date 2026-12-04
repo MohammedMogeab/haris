@@ -1,0 +1,15 @@
+[package]
+name = "haris-detect"
+version = "0.0.0"
+description = "Match packages against advisories, including distro-specific rules."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+haris-version.workspace = true
+haris-types.workspace = true
+
+[lints]
+workspace = true
