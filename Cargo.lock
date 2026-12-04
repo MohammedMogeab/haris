@@ -47,6 +47,7 @@ dependencies = [
 name = "haris-lockfile"
 version = "0.0.0"
 dependencies = [
+ "haris-licensing",
  "haris-types",
 ]
 
