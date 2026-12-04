@@ -1,22 +1,23 @@
-# Haris scan engine
+# Haris
 
-A vulnerability scanning engine written in Rust. It reads lockfiles, OS package databases and container images, turns them into a package inventory, and matches that inventory against vulnerability advisories.
+Haris is a vulnerability scanning engine written in Rust. It reads lockfiles, OS package databases and container images, builds an inventory of what a project runs, and checks each package against vulnerability advisories.
 
-The engine is a Rust port of [Trivy](https://github.com/aquasecurity/trivy) by Aqua Security, ported from commit `4670659`. See [NOTICE](crates/NOTICE).
+This repository holds the core of the engine. It is in early development.
 
 ## Crates
 
 | Crate | Purpose | Status |
 |---|---|---|
-| `haris-version` | Version parsing and comparison per ecosystem | In progress |
-| `haris-purl` | Package URLs | Not started |
-| `haris-types` | Shared data model | In progress |
-| `haris-lockfile` | Lockfile and manifest parsers | In progress |
-| `haris-rpmdb` | RPM database reader | Not started |
-| `haris-analyzer` | OS, package and language analyzers | Not started |
-| `haris-artifact` | Filesystem, repository and image artifacts | Not started |
-| `haris-detect` | Advisory matching | Not started |
-| `haris-sbom` | CycloneDX and SPDX | Not started |
+| `haris-types` | Shared data model: packages, dependencies, locations | Usable |
+| `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet) done |
+| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock` done |
+| `haris-detect` | Decides whether a package version is affected by an advisory | Generic comparer done |
+| `haris-licensing` | Licence string handling | Licence splitting done |
+| `haris-purl` | Package URLs | Planned |
+| `haris-rpmdb` | RPM database reader | Planned |
+| `haris-analyzer` | OS, package and language analyzers | Planned |
+| `haris-artifact` | Filesystem, repository and image scanning | Planned |
+| `haris-sbom` | CycloneDX and SPDX | Planned |
 
 ## Build
 
@@ -29,4 +30,4 @@ Requires Rust 1.85 or later.
 
 ## Licence
 
-Code derived from Trivy is licensed under the Apache License 2.0 ([crates/LICENSE-APACHE-TRIVY](crates/LICENSE-APACHE-TRIVY)). See NOTICE for attribution.
+Licensed under the Apache License 2.0 ([crates/LICENSE-APACHE-2.0](crates/LICENSE-APACHE-2.0)). See [crates/NOTICE](crates/NOTICE).
