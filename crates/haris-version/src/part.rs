@@ -1,9 +1,3 @@
-// Derived from go-version (https://github.com/aquasecurity/go-version), pkg/part and
-// pkg/prerelease.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust. Go's `Part` interface and its implementations
-// become one enum; `nil` parts become `Option::None`.
-
 //! Version parts: the pieces a version string is split into and how they compare.
 
 use std::cmp::Ordering;
