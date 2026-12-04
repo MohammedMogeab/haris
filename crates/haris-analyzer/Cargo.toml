@@ -1,0 +1,16 @@
+[package]
+name = "haris-analyzer"
+version = "0.0.0"
+description = "Analyzers that turn files into packages and OS information."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+haris-types.workspace = true
+haris-lockfile.workspace = true
+haris-rpmdb.workspace = true
+
+[lints]
+workspace = true
