@@ -1,10 +1,5 @@
 # haris-detect
 
-Match packages against advisories, including distro-specific rules.
+Decides whether an installed package version is affected by an advisory.
 
-| | |
-|---|---|
-| Ported from | pkg/detector/{library,ospkg} |
-| Upstream commit | `4670659` |
-| Port phase | P1 (library), P2 (ospkg) |
-| Status | Not started |
+**Status:** Generic comparer done. OS package rules planned.

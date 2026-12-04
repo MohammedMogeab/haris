@@ -1,10 +1,5 @@
 # haris-lockfile
 
-Lockfile and manifest parsers.
+Lockfile and manifest parsers. Each parser returns packages, dependency edges and the line range of each package.
 
-| | |
-|---|---|
-| Ported from | pkg/dependency/parser/* |
-| Upstream commit | `4670659` |
-| Port phase | P1 (php/composer, rust/cargo, nodejs/npm, pnpm, yarn), P4 (others) |
-| Status | Not started |
+**Status:** `composer.lock` and `Cargo.lock` done. npm, pnpm and yarn next.

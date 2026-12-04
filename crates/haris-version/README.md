@@ -1,10 +1,5 @@
 # haris-version
 
-Version parsing and comparison for every supported ecosystem.
+Version parsing and constraint checks for every supported ecosystem.
 
-| | |
-|---|---|
-| Ported from | go-version, go-npm-version, go-pep440-version, go-gem-version; deb/rpm/apk comparators in pkg/detector/ospkg/version |
-| Upstream commit | `4670659` |
-| Port phase | P1 (npm, Composer, Cargo, PEP 440), P2 (deb, rpm, apk) |
-| Status | Not started |
+**Status:** Generic semver-like versions done (Composer, Cargo, Go, NuGet). npm, PEP 440, RubyGems, Maven, deb, rpm and apk planned.

@@ -1,10 +1,5 @@
 # haris-artifact
 
-Filesystem, repository and container image artifacts: walking, layer merge.
+Filesystem, repository and container image scanning: walking files and merging image layers.
 
-| | |
-|---|---|
-| Ported from | pkg/fanal/{artifact,image,walker,applier,handler}, pkg/oci |
-| Upstream commit | `4670659` |
-| Port phase | P3 |
-| Status | Not started |
+**Status:** Planned.
