@@ -8,7 +8,7 @@ Trivy
 Copyright 2019-2020 Aqua Security Software Ltd.
 
 This product includes software developed by Aqua Security (https://aquasec.com).
-Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-TRIVY).
+Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0).
 
 Source files in the crates/ directory that are derived from Trivy have been
 modified: they were translated from Go to Rust and adapted.
