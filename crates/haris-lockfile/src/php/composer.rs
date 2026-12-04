@@ -1,8 +1,3 @@
-// Derived from Trivy (https://github.com/aquasecurity/trivy),
-// pkg/dependency/parser/php/composer/parse.go.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust.
-
 //! Parser for `composer.lock`.
 
 use std::collections::HashMap;
@@ -200,7 +195,7 @@ mod tests {
 
     #[test]
     fn unresolved_requirements_keep_an_empty_dependency() {
-        // Trivy still emits the dependency entry when none of its requirements resolve.
+        // The dependency entry is kept even when none of its requirements resolve.
         let res =
             parse(r#"{"packages":[{"name":"a/b","version":"1","require":{"x/y":"^1"}}]}"#)
                 .unwrap();

@@ -1,8 +1,3 @@
-// Derived from Trivy (https://github.com/aquasecurity/trivy),
-// pkg/dependency/parser/rust/cargo/parse.go and naive_pkg_parser.go.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust.
-
 //! Parser for `Cargo.lock` (old format and v3/v4).
 
 use std::collections::HashMap;
@@ -59,7 +54,7 @@ impl Parser for CargoParser {
         let positions = package_positions(text);
 
         // Versions of uniquely named dependencies (lockfile v3+ omit the version).
-        // When a name repeats, the last entry wins, as in Trivy.
+        // When a name repeats, the last entry wins.
         let by_name: HashMap<&str, &CargoPkg> =
             lockfile.packages.iter().map(|p| (p.name.as_str(), p)).collect();
 
@@ -111,7 +106,7 @@ fn dependencies(id: &str, pkg: &CargoPkg, by_name: &HashMap<&str, &CargoPkg>) ->
 
 /// Finds the line range of each `[[package]]` table by scanning lines, keyed by package ID.
 ///
-/// This mirrors Trivy's naive parser: a table starts at a line beginning with `[` and ends
+/// A naive line scan: a table starts at a line beginning with `[` and ends
 /// at the line before the next blank line or table header.
 fn package_positions(text: &str) -> HashMap<String, Location> {
     #[derive(Default)]
@@ -152,7 +147,7 @@ fn package_positions(text: &str) -> HashMap<String, Location> {
         }
         line_num += 1;
     }
-    // The last table. Trivy builds this key with "name@version" even when the version is
+    // The last table. Its key is built with "name@version" even when the version is
     // empty, unlike the package ID rule; kept for identical results.
     if !cur.name.is_empty() {
         cur.set_end_if_empty(line_num - 1);

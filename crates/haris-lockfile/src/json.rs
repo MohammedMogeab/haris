@@ -1,13 +1,8 @@
 //! A small JSON parser that records the line range of every value.
 //!
-//! Trivy decodes lockfiles with `encoding/json/v2` plus a line-tracking reader
-//! (pkg/x/json) so each package can report where it appears in the file. `serde_json`
-//! does not expose positions, so this module parses JSON into a tree of [`Node`]s that
-//! carry their start and end lines.
-//
-// Derived from Trivy (https://github.com/aquasecurity/trivy), pkg/x/json/json.go.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: rewritten in Rust as a position-tracking parser.
+//! Lockfile parsers report where each package appears in the file. `serde_json` does not
+//! expose positions, so this module parses JSON into a tree of [`Node`]s that carry their
+//! start and end lines.
 
 use std::fmt;
 

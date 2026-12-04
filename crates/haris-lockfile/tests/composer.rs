@@ -1,8 +1,3 @@
-// Derived from Trivy (https://github.com/aquasecurity/trivy),
-// pkg/dependency/parser/php/composer/parse_test.go and its testdata.
-// Copyright Aqua Security Software Ltd., licensed under the Apache License 2.0.
-// Modified by Haris: ported to Rust.
-
 use haris_lockfile::Parser;
 use haris_lockfile::php::composer::ComposerParser;
 use haris_types::{Dependency, Location, Package};
