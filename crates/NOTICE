@@ -1,0 +1,13 @@
+Haris scan engine
+Copyright 2026 Mohammed Mogeab
+
+Portions of this software are derived from Trivy
+(https://github.com/aquasecurity/trivy), commit 4670659.
+
+Trivy
+Copyright 2019-2020 Aqua Security Software Ltd.
+
+This product includes software developed by Aqua Security (https://aquasec.com).
+Licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-TRIVY).
+Files derived from Trivy carry a header naming their source path and stating
+that they were modified (ported to Rust).
