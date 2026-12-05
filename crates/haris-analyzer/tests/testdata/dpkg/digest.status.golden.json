@@ -1,0 +1,30 @@
+[
+  {
+    "ID": "sed@4.4-2",
+    "Name": "sed",
+    "Version": "4.4",
+    "Release": "2",
+    "Arch": "amd64",
+    "SrcName": "sed",
+    "SrcVersion": "4.4",
+    "SrcRelease": "2",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  },
+  {
+    "ID": "tar@1.34+dfsg-1",
+    "Name": "tar",
+    "Version": "1.34+dfsg",
+    "Release": "1",
+    "Arch": "amd64",
+    "SrcName": "tar",
+    "SrcVersion": "1.34+dfsg",
+    "SrcRelease": "1",
+    "Maintainer": "Janos Lenart \u003cocsi@debian.org\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  }
+]

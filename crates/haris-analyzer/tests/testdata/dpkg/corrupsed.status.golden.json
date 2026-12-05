@@ -1,0 +1,58 @@
+[
+  {
+    "ID": "libgcc1@1:5.1.1-12ubuntu1",
+    "Name": "libgcc1",
+    "Version": "5.1.1",
+    "Release": "12ubuntu1",
+    "Arch": "amd64",
+    "SrcName": "gcc-5",
+    "SrcVersion": "5.1.1",
+    "SrcRelease": "12ubuntu1",
+    "Maintainer": "Ubuntu Core developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 1,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  },
+  {
+    "ID": "libpam-modules-bin@1.1.8-3.1ubuntu3",
+    "Name": "libpam-modules-bin",
+    "Version": "1.1.8",
+    "Release": "3.1ubuntu3",
+    "Arch": "amd64",
+    "SrcName": "pam",
+    "SrcVersion": "1.1.8",
+    "SrcRelease": "3.1ubuntu3",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  },
+  {
+    "ID": "libpam-runtime@1.1.8-3.1ubuntu3",
+    "Name": "libpam-runtime",
+    "Version": "1.1.8",
+    "Release": "3.1ubuntu3",
+    "Arch": "all",
+    "SrcName": "pam",
+    "SrcVersion": "1.1.8",
+    "SrcRelease": "3.1ubuntu3",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  },
+  {
+    "ID": "makedev@2.3.1-93ubuntu1",
+    "Name": "makedev",
+    "Version": "2.3.1",
+    "Release": "93ubuntu1",
+    "Arch": "all",
+    "SrcName": "makedev",
+    "SrcVersion": "2.3.1",
+    "SrcRelease": "93ubuntu1",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  }
+]

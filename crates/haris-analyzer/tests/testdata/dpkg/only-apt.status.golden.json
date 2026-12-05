@@ -1,0 +1,16 @@
+[
+  {
+    "ID": "apt@1.6.3ubuntu0.1",
+    "Name": "apt",
+    "Version": "1.6.3ubuntu0.1",
+    "Release": "",
+    "Arch": "amd64",
+    "SrcName": "apt",
+    "SrcVersion": "1.6.3ubuntu0.1",
+    "SrcRelease": "",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  }
+]

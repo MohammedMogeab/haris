@@ -1,0 +1,16 @@
+[
+  {
+    "ID": "tar@1.29b-2",
+    "Name": "tar",
+    "Version": "1.29b",
+    "Release": "2",
+    "Arch": "amd64",
+    "SrcName": "tar",
+    "SrcVersion": "1.29b",
+    "SrcRelease": "2",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  }
+]

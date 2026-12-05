@@ -1,0 +1,30 @@
+[
+  {
+    "ID": "apt@1.6.3ubuntu0.1",
+    "Name": "apt",
+    "Version": "1.6.3ubuntu0.1",
+    "Release": "",
+    "Arch": "amd64",
+    "SrcName": "apt",
+    "SrcVersion": "1.6.3ubuntu0.1",
+    "SrcRelease": "",
+    "Maintainer": "Ubuntu Developers \u003cubuntu-devel-discuss@lists.ubuntu.com\u003e",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "DependsOn": []
+  },
+  {
+    "ID": "docker-ce@5:20.10.7~3-0~debian-buster",
+    "Name": "docker-ce",
+    "Version": "20.10.7~3-0~debian",
+    "Release": "buster",
+    "Arch": "amd64",
+    "SrcName": "docker-ce",
+    "SrcVersion": "20.10.7~3-0~debian",
+    "SrcRelease": "buster",
+    "Maintainer": "Docker \u003csupport@docker.com\u003e",
+    "Epoch": 5,
+    "SrcEpoch": 5,
+    "DependsOn": []
+  }
+]
