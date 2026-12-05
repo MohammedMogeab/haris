@@ -7,6 +7,7 @@ mod id;
 pub mod json;
 pub mod nodejs;
 pub mod php;
+pub mod python;
 pub mod rust;
 
 use haris_types::{Dependency, Package};
