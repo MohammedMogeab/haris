@@ -11,6 +11,10 @@ pub enum LockfileKind {
     Npm,
     Yarn,
     Pnpm,
+    Pip,
+    Pipenv,
+    Poetry,
+    Uv,
 }
 
 impl LockfileKind {
@@ -22,6 +26,10 @@ impl LockfileKind {
             "package-lock.json" => LockfileKind::Npm,
             "yarn.lock" => LockfileKind::Yarn,
             "pnpm-lock.yaml" => LockfileKind::Pnpm,
+            "requirements.txt" => LockfileKind::Pip,
+            "Pipfile.lock" => LockfileKind::Pipenv,
+            "poetry.lock" => LockfileKind::Poetry,
+            "uv.lock" => LockfileKind::Uv,
             _ => return None,
         })
     }
@@ -33,6 +41,10 @@ impl LockfileKind {
             LockfileKind::Npm => "npm",
             LockfileKind::Yarn => "yarn",
             LockfileKind::Pnpm => "pnpm",
+            LockfileKind::Pip => "pip",
+            LockfileKind::Pipenv => "pipenv",
+            LockfileKind::Poetry => "poetry",
+            LockfileKind::Uv => "uv",
         }
     }
 }
@@ -50,8 +62,20 @@ pub struct Lockfile {
     pub kind: LockfileKind,
 }
 
-/// Directories never searched: installed dependencies, build output and VCS metadata.
-const SKIP_DIRS: &[&str] = &["node_modules", "vendor", "target", ".git", ".hg", ".svn"];
+/// Directories never searched: installed dependencies, virtual environments, build
+/// output and VCS metadata.
+const SKIP_DIRS: &[&str] = &[
+    "node_modules",
+    "vendor",
+    "target",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".tox",
+    ".git",
+    ".hg",
+    ".svn",
+];
 
 /// Finds lockfiles under `root` (or `root` itself if it is a lockfile), sorted by path.
 /// Symbolic links are not followed.
