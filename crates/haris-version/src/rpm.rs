@@ -109,7 +109,7 @@ pub fn rpmvercmp(a: &str, b: &str) -> Ordering {
 
     for (&x, &y) in segs_a.iter().zip(&segs_b) {
         let (fx, fy) = (x.as_bytes()[0], y.as_bytes()[0]);
-        for special in [b'~', b'^'] {
+        for &special in b"~^" {
             if fx == special || fy == special {
                 if fx != special {
                     return Ordering::Greater;
