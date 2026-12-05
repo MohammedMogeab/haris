@@ -45,12 +45,17 @@ pub fn testdata_dir(eco: &str) -> PathBuf {
 
 /// Every input file in `dir` that has a golden file, sorted by name.
 pub fn cases(dir: &Path) -> Vec<(PathBuf, Golden)> {
+    cases_with_suffix(dir, ".golden.json")
+}
+
+/// Every input file in `dir` with a `<file><suffix>` golden file, sorted by name.
+pub fn cases_with_suffix(dir: &Path, suffix: &str) -> Vec<(PathBuf, Golden)> {
     let mut out: Vec<_> = std::fs::read_dir(dir)
         .unwrap_or_else(|e| panic!("read {}: {e}", dir.display()))
         .map(|e| e.unwrap().path())
         .filter(|p| p.is_file() && !p.to_string_lossy().ends_with(".golden.json"))
         .filter_map(|p| {
-            let golden = PathBuf::from(format!("{}.golden.json", p.display()));
+            let golden = PathBuf::from(format!("{}{suffix}", p.display()));
             let text = std::fs::read_to_string(&golden).ok()?;
             let g: Golden = serde_json::from_str(&text)
                 .unwrap_or_else(|e| panic!("bad golden {}: {e}", golden.display()));
@@ -103,10 +108,16 @@ pub fn check_all<P: Parser>(eco: &str, parser: &P) {
     }
 }
 
-pub fn check_one(
+pub fn check_one(name: &str, result: Result<ParseResult, haris_lockfile::Error>, golden: Golden) {
+    check_one_with(name, result, golden, false);
+}
+
+/// Like [`check_one`]; with `unordered`, package order is ignored.
+pub fn check_one_with(
     name: &str,
     result: Result<ParseResult, haris_lockfile::Error>,
     mut golden: Golden,
+    unordered: bool,
 ) {
     let res = match result {
         Err(e) => {
@@ -120,11 +131,13 @@ pub fn check_one(
         "{name}: expected an error, got {} packages",
         res.packages.len()
     );
-    assert_eq!(
-        to_golden_packages(&res),
-        golden.packages,
-        "{name}: packages"
-    );
+    let mut got_pkgs = to_golden_packages(&res);
+    if unordered {
+        let key = |p: &GoldenPackage| (p.name.clone(), p.version.clone(), p.id.clone());
+        got_pkgs.sort_by_key(key);
+        golden.packages.sort_by_key(key);
+    }
+    assert_eq!(got_pkgs, golden.packages, "{name}: packages");
     let mut got: Vec<GoldenDependency> = res
         .dependencies
         .iter()
@@ -136,4 +149,14 @@ pub fn check_one(
     normalize_deps(&mut got);
     normalize_deps(&mut golden.dependencies);
     assert_eq!(got, golden.dependencies, "{name}: dependencies");
+}
+
+/// Runs `parser` on every case in `eco` whose golden file has `suffix`.
+pub fn check_all_with<P: Parser>(eco: &str, parser: &P, suffix: &str, unordered: bool) {
+    let all = cases_with_suffix(&testdata_dir(eco), suffix);
+    for (path, golden) in all {
+        let name = path.file_name().unwrap().to_string_lossy().to_string();
+        let data = std::fs::read(&path).unwrap();
+        check_one_with(&name, parser.parse(&data), golden, unordered);
+    }
 }
