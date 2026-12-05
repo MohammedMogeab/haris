@@ -39,19 +39,21 @@ fn table_report_and_exit_code_1_when_vulnerable() {
 
     assert_eq!(out.status.code(), Some(1), "stdout:\n{stdout}");
     assert!(stdout.starts_with(
-        "Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages with 4 vulnerabilities."
+        "Scanned 4 lockfiles and 52 packages. Found 5 vulnerable packages with 5 vulnerabilities."
     ));
     let expected_sections = [
         "api/Cargo.lock (cargo)",
+        "ml/requirements.txt (pip)",
         "shop/composer.lock (composer)",
         "web/package-lock.json (npm)",
     ];
     for section in expected_sections {
         assert!(stdout.contains(section), "missing {section}:\n{stdout}");
     }
-    // The lockfile under node_modules is not scanned; withdrawn and non-matching
+    // Lockfiles under node_modules and .venv are not scanned; withdrawn and non-matching
     // advisories are not reported.
     assert!(!stdout.contains("node_modules"));
+    assert!(!stdout.contains(".venv"));
     assert!(!stdout.contains("HARIS-TEST-0004"));
     assert!(!stdout.contains("HARIS-TEST-0005"));
     // Advisories that alias each other are reported once, with both IDs.
@@ -95,6 +97,8 @@ fn json_report_lists_each_finding() {
         .collect();
     let want = [
         ("api/Cargo.lock", "regex@1.7.3", "HARIS-TEST-0002", 44),
+        // The advisory names the package "DJANGO": PyPI names are normalized.
+        ("ml/requirements.txt", "Django@3.2.0", "HARIS-TEST-0007", 1),
         (
             "shop/composer.lock",
             "guzzlehttp/psr7@1.9.0",
@@ -109,7 +113,7 @@ fn json_report_lists_each_finding() {
         .map(|(a, b, c, d)| (a.to_string(), b.to_string(), c.to_string(), *d))
         .collect();
     assert_eq!(found, want);
-    assert_eq!(v["packages"], 50);
+    assert_eq!(v["packages"], 52);
     assert_eq!(v["errors"].as_array().unwrap().len(), 0);
 }
 
@@ -229,7 +233,7 @@ fn scan_uses_the_local_database() {
     std::fs::remove_dir_all(&db).unwrap();
     let stdout = String::from_utf8(out.stdout).unwrap();
     assert_eq!(out.status.code(), Some(1), "{stdout}");
-    assert!(stdout.contains("Found 4 vulnerable packages"), "{stdout}");
+    assert!(stdout.contains("Found 5 vulnerable packages"), "{stdout}");
 }
 
 #[test]
@@ -268,12 +272,12 @@ fn db_status_on_an_empty_database() {
 #[test]
 fn db_update_rejects_unknown_ecosystems_before_downloading() {
     let empty = temp_dir("db-bad-eco");
-    let out = haris(&["db", "update", "-e", "PyPI", "--db-dir", &path_arg(&empty)]);
+    let out = haris(&["db", "update", "-e", "Maven", "--db-dir", &path_arg(&empty)]);
     std::fs::remove_dir_all(&empty).unwrap();
     assert_eq!(out.status.code(), Some(2));
     assert!(
         String::from_utf8(out.stderr)
             .unwrap()
-            .contains("unsupported ecosystem: PyPI")
+            .contains("unsupported ecosystem: Maven")
     );
 }

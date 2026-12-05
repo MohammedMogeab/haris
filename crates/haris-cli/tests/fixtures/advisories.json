@@ -158,5 +158,33 @@
         ]
       }
     ]
+  },
+  {
+    "id": "HARIS-TEST-0007",
+    "summary": "Test advisory: Django before 3.2.1 (name written differently on purpose)",
+    "database_specific": {
+      "severity": "HIGH"
+    },
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "DJANGO"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "3.2.1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
