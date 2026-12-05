@@ -1,0 +1,45 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "a@1.0.0",
+      "name": "a",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "b@1.1.0",
+      "name": "b",
+      "version": "1.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "a@1.0.0",
+      "depends_on": [
+        "b@1.1.0"
+      ]
+    }
+  ]
+}
