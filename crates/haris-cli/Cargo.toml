@@ -18,6 +18,8 @@ haris-detect.workspace = true
 clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+ureq.workspace = true
+zip.workspace = true
 
 [lints]
 workspace = true

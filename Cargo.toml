@@ -16,7 +16,7 @@ members = [
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 license = "LicenseRef-Haris AND Apache-2.0"
 publish = false
 
@@ -38,6 +38,8 @@ serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 serde_json = "1"
 clap = { version = "4", features = ["derive"] }
+ureq = "3"
+zip = { version = "9", default-features = false, features = ["deflate"] }
 yaml-rust2 = "0.13"
 
 [workspace.lints.rust]
