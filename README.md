@@ -32,7 +32,7 @@ Advisories are read in the [OSV format](https://ossf.github.io/osv-schema/): one
 
 ```text
 $ haris scan . --advisories advisories/
-Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages (4 advisory matches).
+Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages with 4 vulnerabilities.
 
 api/Cargo.lock (cargo)
   PACKAGE  INSTALLED  ADVISORY         SEVERITY  FIXED IN  LINE
