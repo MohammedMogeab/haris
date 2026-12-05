@@ -45,6 +45,13 @@ pub fn table(report: &Report, root: &Path) -> String {
     if let Some(os) = &report.os {
         let _ = writeln!(out, "Detected OS: {} {}", os.family, os.name);
     }
+    for path in &report.unchecked {
+        let _ = writeln!(
+            out,
+            "Not checked: {} (no advisories are available for this OS yet)",
+            display_path(path, root)
+        );
+    }
 
     let mut current: Option<&Path> = None;
     let mut rows: Vec<[String; 6]> = Vec::new();
@@ -157,8 +164,14 @@ pub fn json(report: &Report, root: &Path) -> String {
         .os
         .as_ref()
         .map(|o| json!({ "family": o.family, "version": o.name }));
+    let unchecked: Vec<_> = report
+        .unchecked
+        .iter()
+        .map(|p| display_path(p, root))
+        .collect();
     let value = json!({
         "os": os,
+        "unchecked": unchecked,
         "lockfiles": lockfiles,
         "packages": report.packages,
         "findings": findings,
