@@ -5,4 +5,5 @@ pub mod generic;
 pub mod npm;
 pub mod part;
 pub mod pep440;
+pub mod rpm;
 pub mod semver;
