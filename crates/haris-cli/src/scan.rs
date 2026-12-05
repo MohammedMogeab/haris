@@ -3,10 +3,15 @@
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 
-use haris_detect::compare::{Advisory as Ranges, Comparer, GenericComparer, NpmComparer};
+use haris_detect::compare::{
+    Advisory as Ranges, Comparer, GenericComparer, NpmComparer, Pep440Comparer,
+};
 use haris_lockfile::Parser;
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
+use haris_lockfile::python::{
+    normalize_pkg_name, pip::PipParser, pipenv::PipenvParser, poetry::PoetryParser, uv::UvParser,
+};
 use haris_lockfile::rust::cargo::CargoParser;
 use haris_types::Package;
 
@@ -58,15 +63,19 @@ pub fn ecosystem(kind: LockfileKind) -> &'static str {
         LockfileKind::Composer => "Packagist",
         LockfileKind::Cargo => "crates.io",
         LockfileKind::Npm | LockfileKind::Yarn | LockfileKind::Pnpm => "npm",
+        LockfileKind::Pip | LockfileKind::Pipenv | LockfileKind::Poetry | LockfileKind::Uv => {
+            "PyPI"
+        }
     }
 }
 
-/// Package names are case-insensitive on Packagist.
+/// Normalizes a package name for matching within an ecosystem.
 fn normalize(ecosystem: &str, name: &str) -> String {
-    if ecosystem == "Packagist" {
-        name.to_lowercase()
-    } else {
-        name.to_string()
+    match ecosystem {
+        "Packagist" => name.to_lowercase(),
+        // PEP 503: `Flask_SQLAlchemy` and `flask-sqlalchemy` are the same package.
+        "PyPI" => normalize_pkg_name(name, true),
+        _ => name.to_string(),
     }
 }
 
@@ -77,6 +86,10 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, haris_lockfile
         LockfileKind::Npm => NpmParser::new().parse(data),
         LockfileKind::Yarn => YarnParser::new().parse(data),
         LockfileKind::Pnpm => PnpmParser::new().parse(data),
+        LockfileKind::Pip => PipParser::new().parse(data),
+        LockfileKind::Pipenv => PipenvParser::new().parse(data),
+        LockfileKind::Poetry => PoetryParser::new().parse(data),
+        LockfileKind::Uv => UvParser::new().parse(data),
     }?;
     Ok(result.packages)
 }
@@ -84,6 +97,7 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, haris_lockfile
 fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
     match ecosystem {
         "npm" => NpmComparer::new().is_vulnerable(version, ranges),
+        "PyPI" => Pep440Comparer::new().is_vulnerable(version, ranges),
         _ => GenericComparer::new().is_vulnerable(version, ranges),
     }
 }

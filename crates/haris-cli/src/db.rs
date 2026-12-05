@@ -18,7 +18,7 @@ use crate::osv::{self, Advisory};
 pub const DEFAULT_SOURCE: &str = "https://osv-vulnerabilities.storage.googleapis.com";
 
 /// Ecosystems the scanner can match, as named by OSV.
-pub const ECOSYSTEMS: &[&str] = &["npm", "Packagist", "crates.io"];
+pub const ECOSYSTEMS: &[&str] = &["npm", "Packagist", "crates.io", "PyPI"];
 
 /// Largest accepted download.
 const MAX_DOWNLOAD: u64 = 2 << 30;

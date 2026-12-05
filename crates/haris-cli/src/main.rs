@@ -49,7 +49,7 @@ enum Command {
 enum DbCommand {
     /// Download the latest advisories from osv.dev.
     Update {
-        /// Ecosystem to update (repeatable): npm, Packagist, crates.io. Defaults to all.
+        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI. Defaults to all.
         #[arg(short, long = "ecosystem")]
         ecosystems: Vec<String>,
         /// Database directory. Defaults to $HARIS_DB_DIR or the user cache directory.
