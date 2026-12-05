@@ -4,6 +4,7 @@ pub mod apk;
 pub mod deb;
 pub mod generic;
 pub mod npm;
+pub mod os;
 pub mod part;
 pub mod pep440;
 pub mod rpm;
