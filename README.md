@@ -24,12 +24,13 @@ This repository holds the core of the engine. It is in early development.
 
 ```sh
 haris db update          # download advisories from osv.dev (npm, Packagist, crates.io, PyPI, Debian, Alpine)
+haris db update -e Ubuntu   # Ubuntu advisories too (about 1 GB, so not downloaded by default)
 haris scan [path]        # scan a project directory, one lockfile, or a Linux root file system (e.g. /)
 ```
 
 `haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. `haris db status` shows what is stored.
 
-`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`. When the path is the root of a Debian or Alpine file system (`/` on a server, or an unpacked container image), Haris detects the OS and also scans the installed packages in `var/lib/dpkg/status` or `lib/apk/db/installed`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
+`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`. When the path is the root of a Debian, Ubuntu or Alpine file system (`/` on a server, or an unpacked container image), Haris detects the OS and also scans the installed packages in `var/lib/dpkg/status` or `lib/apk/db/installed`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
 
 ```text
 $ haris scan .
