@@ -1,0 +1,185 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "root@0.1.0",
+      "name": "root",
+      "version": "0.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "root",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "a@0.1.0",
+      "name": "a",
+      "version": "0.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "b@0.1.0",
+      "name": "b",
+      "version": "0.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "click@8.1.7",
+      "name": "click",
+      "version": "8.1.7",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "pillow@11.0.0",
+      "name": "pillow",
+      "version": "11.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "pytest@8.3.4",
+      "name": "pytest",
+      "version": "8.3.4",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "requests@2.32.3",
+      "name": "requests",
+      "version": "2.32.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ruff@0.9.0",
+      "name": "ruff",
+      "version": "0.9.0",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "colorama@0.4.6",
+      "name": "colorama",
+      "version": "0.4.6",
+      "dev": true,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "idna@3.10",
+      "name": "idna",
+      "version": "3.10",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "tomli@2.2.1",
+      "name": "tomli",
+      "version": "2.2.1",
+      "dev": true,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "urllib3@2.2.3",
+      "name": "urllib3",
+      "version": "2.2.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "a@0.1.0",
+      "depends_on": [
+        "pytest@8.3.4",
+        "requests@2.32.3"
+      ]
+    },
+    {
+      "id": "b@0.1.0",
+      "depends_on": [
+        "pillow@11.0.0",
+        "ruff@0.9.0"
+      ]
+    },
+    {
+      "id": "pillow@11.0.0",
+      "depends_on": [
+        "idna@3.10"
+      ]
+    },
+    {
+      "id": "pytest@8.3.4",
+      "depends_on": [
+        "colorama@0.4.6"
+      ]
+    },
+    {
+      "id": "requests@2.32.3",
+      "depends_on": [
+        "urllib3@2.2.3"
+      ]
+    },
+    {
+      "id": "root@0.1.0",
+      "depends_on": [
+        "a@0.1.0",
+        "b@0.1.0",
+        "click@8.1.7"
+      ]
+    },
+    {
+      "id": "ruff@0.9.0",
+      "depends_on": [
+        "tomli@2.2.1"
+      ]
+    }
+  ]
+}
