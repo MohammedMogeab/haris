@@ -59,6 +59,9 @@ pub struct Report {
     pub packages: usize,
     pub findings: Vec<Finding>,
     pub errors: Vec<ScanError>,
+    /// OS package databases that were read but not checked: there are no advisories for
+    /// the detected OS (or no OS was detected).
+    pub unchecked: Vec<PathBuf>,
 }
 
 /// The OSV ecosystem for packages from a lockfile kind. OS package databases need the
@@ -93,7 +96,34 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
             let (major, minor) = (parts.next()?, parts.next()?);
             format!("Alpine:v{major}.{minor}")
         }
+        LockfileKind::Rpm => {
+            let os = os?;
+            let major = os
+                .name
+                .split('.')
+                .next()
+                .filter(|m| m.parse::<u32>().is_ok())?;
+            match os.family.as_str() {
+                // Red Hat advisories are per repository (`::baseos`, `::appstream`); the
+                // index groups them by release.
+                "redhat" => format!("Red Hat:enterprise_linux:{major}"),
+                "alma" => format!("AlmaLinux:{major}"),
+                "rocky" => format!("Rocky Linux:{major}"),
+                _ => return None,
+            }
+        }
     })
+}
+
+/// The ecosystem an advisory is indexed under: Red Hat repositories of one release are
+/// grouped, `Red Hat:enterprise_linux:9::appstream` → `Red Hat:enterprise_linux:9`.
+fn index_ecosystem(ecosystem: &str) -> &str {
+    if ecosystem.starts_with("Red Hat:")
+        && let Some((release, _repository)) = ecosystem.split_once("::")
+    {
+        return release;
+    }
+    ecosystem
 }
 
 /// `Ubuntu:22.04:LTS` for long-term-support releases (April of even years), else
@@ -146,6 +176,7 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
             return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
         }
         LockfileKind::Apk => return Ok(haris_analyzer::apk::parse_installed(data)),
+        LockfileKind::Rpm => unreachable!("rpm databases are read from their path"),
     }
     .map_err(|e| e.to_string())?;
     Ok(result.packages)
@@ -165,8 +196,9 @@ fn full_version(epoch: i64, version: &str, release: &str) -> String {
     v
 }
 
-/// The name and version an advisory is matched against. OS advisories are about source
-/// packages, with the full version including epoch and revision.
+/// The name and version an advisory is matched against. Debian and Alpine advisories are
+/// about source packages, RPM ones about binary packages; OS versions are full versions
+/// including epoch and revision.
 fn match_key(kind: LockfileKind, pkg: &Package) -> (String, String) {
     match kind {
         LockfileKind::Dpkg => (
@@ -186,6 +218,10 @@ fn match_key(kind: LockfileKind, pkg: &Package) -> (String, String) {
             };
             (name.clone(), version.clone())
         }
+        LockfileKind::Rpm => (
+            pkg.name.clone(),
+            full_version(pkg.epoch, &pkg.version, &pkg.release),
+        ),
         _ => (pkg.name.clone(), pkg.version.clone()),
     }
 }
@@ -193,7 +229,9 @@ fn match_key(kind: LockfileKind, pkg: &Package) -> (String, String) {
 /// The installed version shown in reports.
 fn display_version(kind: LockfileKind, pkg: &Package) -> String {
     match kind {
-        LockfileKind::Dpkg => full_version(pkg.epoch, &pkg.version, &pkg.release),
+        LockfileKind::Dpkg | LockfileKind::Rpm => {
+            full_version(pkg.epoch, &pkg.version, &pkg.release)
+        }
         _ => pkg.version.clone(),
     }
 }
@@ -206,6 +244,12 @@ fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
             OsComparer::new(Scheme::Deb).is_vulnerable(version, ranges)
         }
         e if e.starts_with("Alpine") => OsComparer::new(Scheme::Apk).is_vulnerable(version, ranges),
+        e if e.starts_with("Red Hat")
+            || e.starts_with("AlmaLinux")
+            || e.starts_with("Rocky Linux") =>
+        {
+            OsComparer::new(Scheme::Rpm).is_vulnerable(version, ranges)
+        }
         _ => GenericComparer::new().is_vulnerable(version, ranges),
     }
 }
@@ -226,7 +270,8 @@ impl<'a> Index<'a> {
                 if a.vulnerable.is_empty() {
                     continue;
                 }
-                let key = (a.ecosystem.clone(), normalize(&a.ecosystem, &a.name));
+                let ecosystem = index_ecosystem(&a.ecosystem);
+                let key = (ecosystem.to_string(), normalize(ecosystem, &a.name));
                 let ranges = Ranges {
                     vulnerable_versions: a.vulnerable.clone(),
                     patched_versions: Vec::new(),
@@ -281,10 +326,14 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
     let mut report = Report::default();
 
     for lockfile in &lockfiles {
-        let packages = match std::fs::read(&lockfile.path)
-            .map_err(|e| e.to_string())
-            .and_then(|data| parse(lockfile.kind, &data))
-        {
+        let parsed = if lockfile.kind == LockfileKind::Rpm {
+            haris_analyzer::rpm::parse_database(&lockfile.path).map_err(|e| e.to_string())
+        } else {
+            std::fs::read(&lockfile.path)
+                .map_err(|e| e.to_string())
+                .and_then(|data| parse(lockfile.kind, &data))
+        };
+        let packages = match parsed {
             Ok(p) => p,
             Err(message) => {
                 report.errors.push(ScanError {
@@ -297,6 +346,7 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
         report.packages += packages.len();
 
         let Some(mut eco) = ecosystem(lockfile.kind, os.as_ref()) else {
+            report.unchecked.push(lockfile.path.clone());
             continue;
         };
         // Use Ubuntu Pro advisories only for releases without standard ones: mixing both
@@ -420,6 +470,32 @@ pub fn check_root(root: &Path) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rpm_release_ecosystems() {
+        let eco = |family: &str, name: &str| {
+            let os = Os {
+                family: family.into(),
+                name: name.into(),
+            };
+            ecosystem(LockfileKind::Rpm, Some(&os))
+        };
+        assert_eq!(eco("rocky", "9.4").as_deref(), Some("Rocky Linux:9"));
+        assert_eq!(eco("alma", "8.10").as_deref(), Some("AlmaLinux:8"));
+        assert_eq!(
+            eco("redhat", "9.4").as_deref(),
+            Some("Red Hat:enterprise_linux:9")
+        );
+        assert_eq!(eco("amazon", "2 (Karoo)"), None);
+        assert_eq!(eco("rocky", "nine"), None);
+        assert_eq!(ecosystem(LockfileKind::Rpm, None), None);
+        assert_eq!(
+            index_ecosystem("Red Hat:enterprise_linux:9::appstream"),
+            "Red Hat:enterprise_linux:9"
+        );
+        assert_eq!(index_ecosystem("Rocky Linux:9"), "Rocky Linux:9");
+        assert_eq!(database_name("Rocky Linux:9"), "Rocky Linux");
+    }
 
     #[test]
     fn ubuntu_release_names() {
