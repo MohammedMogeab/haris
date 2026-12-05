@@ -133,17 +133,53 @@ pub fn convert_zip<R: Read + Seek>(reader: R) -> Result<(Vec<Advisory>, usize), 
 }
 
 /// Downloads `url` into `out`, returning the number of bytes written.
+///
+/// A failed transfer (e.g. a dropped connection) is retried up to [`ATTEMPTS`] times,
+/// starting the file over each time.
 pub fn download(url: &str, out: &mut File) -> Result<u64, String> {
     let config = ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(30)))
         .user_agent(concat!("haris/", env!("CARGO_PKG_VERSION")))
         .build();
     let agent = ureq::Agent::new_with_config(config);
-    let response = agent.get(url).call().map_err(|e| format!("{url}: {e}"))?;
+    let mut last_error = String::new();
+    for attempt in 1..=ATTEMPTS {
+        if attempt > 1 {
+            std::thread::sleep(Duration::from_secs(2 * u64::from(attempt)));
+        }
+        out.set_len(0).map_err(|e| e.to_string())?;
+        out.seek(std::io::SeekFrom::Start(0))
+            .map_err(|e| e.to_string())?;
+        match download_once(&agent, url, out) {
+            Ok(n) => return Ok(n),
+            // Too large is final; anything else may be a transient network error.
+            Err(Failure::Final(e)) => return Err(e),
+            Err(Failure::Retry(e)) => last_error = e,
+        }
+    }
+    Err(format!("{last_error} (after {ATTEMPTS} attempts)"))
+}
+
+/// How many times a download is tried.
+pub const ATTEMPTS: u32 = 3;
+
+enum Failure {
+    Retry(String),
+    Final(String),
+}
+
+fn download_once(agent: &ureq::Agent, url: &str, out: &mut File) -> Result<u64, Failure> {
+    let response = agent.get(url).call().map_err(|e| match e {
+        // An HTTP error status (e.g. 404) will not change on retry.
+        ureq::Error::StatusCode(code) => Failure::Final(format!("{url}: HTTP {code}")),
+        e => Failure::Retry(format!("{url}: {e}")),
+    })?;
     let mut body = response.into_body().into_reader().take(MAX_DOWNLOAD + 1);
-    let n = std::io::copy(&mut body, out).map_err(|e| format!("{url}: {e}"))?;
+    let n = std::io::copy(&mut body, out).map_err(|e| Failure::Retry(format!("{url}: {e}")))?;
     if n > MAX_DOWNLOAD {
-        return Err(format!("{url}: download exceeds the size limit"));
+        return Err(Failure::Final(format!(
+            "{url}: download exceeds the size limit"
+        )));
     }
     Ok(n)
 }
