@@ -6,6 +6,7 @@ use haris_types::{Package, sort_packages};
 
 pub mod npm;
 pub mod packagejson;
+pub mod yarn;
 
 /// Merges packages with the same name and version: the result is a dev package only if
 /// every copy is, and it keeps every location. The first copy's other fields win.

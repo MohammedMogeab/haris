@@ -55,6 +55,7 @@ version = "0.0.0"
 dependencies = [
  "haris-licensing",
  "haris-types",
+ "regex",
  "serde",
  "serde_json",
  "toml",
