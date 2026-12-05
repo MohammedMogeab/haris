@@ -1,6 +1,6 @@
 # Haris
 
-Haris is a vulnerability scanning engine written in Rust. It reads lockfiles, OS package databases and container images, builds an inventory of what a project runs, and checks each package against vulnerability advisories.
+Haris is a vulnerability scanning engine written in Rust. It reads lockfiles and the installed packages of Linux systems, builds an inventory of what a project or server runs, and checks each package against vulnerability advisories.
 
 This repository holds the core of the engine. It is in early development.
 
@@ -15,7 +15,7 @@ This repository holds the core of the engine. It is in early development.
 | `haris-licensing` | Licence string handling | Licence splitting done |
 | `haris-purl` | Package URLs | Planned |
 | `haris-rpmdb` | RPM database reader | Planned |
-| `haris-analyzer` | OS, package and language analyzers | Planned |
+| `haris-analyzer` | OS detection and installed OS packages | Debian/Ubuntu (dpkg) and Alpine (apk) package databases, OS detection done |
 | `haris-artifact` | Filesystem, repository and image scanning | Planned |
 | `haris-sbom` | CycloneDX and SPDX | Planned |
 | `haris-cli` | The `haris` command | `scan`, `db update`, `db status` done |
@@ -23,13 +23,13 @@ This repository holds the core of the engine. It is in early development.
 ## Usage
 
 ```sh
-haris db update          # download advisories from osv.dev (npm, Packagist, crates.io, PyPI)
-haris scan [path]        # scan a project directory or one lockfile
+haris db update          # download advisories from osv.dev (npm, Packagist, crates.io, PyPI, Debian, Alpine)
+haris scan [path]        # scan a project directory, one lockfile, or a Linux root file system (e.g. /)
 ```
 
 `haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. `haris db status` shows what is stored.
 
-`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
+`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`. When the path is the root of a Debian or Alpine file system (`/` on a server, or an unpacked container image), Haris detects the OS and also scans the installed packages in `var/lib/dpkg/status` or `lib/apk/db/installed`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
 
 ```text
 $ haris scan .
