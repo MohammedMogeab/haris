@@ -4,10 +4,10 @@
 
 use std::path::Path;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// One advisory, reduced to what matching and reporting need.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Advisory {
     pub id: String,
     pub aliases: Vec<String>,
@@ -18,7 +18,7 @@ pub struct Advisory {
 }
 
 /// The affected versions of one package.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Affected {
     pub ecosystem: String,
     pub name: String,
@@ -123,21 +123,25 @@ pub fn load(path: &Path) -> Result<Vec<Advisory>, LoadError> {
 
     let mut out = Vec::new();
     for file in files {
-        let text = std::fs::read_to_string(&file).map_err(|e| err(&file, e.to_string()))?;
-        let parsed: OsvFile = serde_json::from_str(&text)
-            .map_err(|e| err(&file, format!("not an OSV advisory: {e}")))?;
-        let records = match parsed {
-            OsvFile::Many(v) => v,
-            OsvFile::One(r) => vec![*r],
-        };
-        out.extend(
-            records
-                .into_iter()
-                .filter(|r| r.withdrawn.is_none())
-                .map(convert),
-        );
+        let bytes = std::fs::read(&file).map_err(|e| err(&file, e.to_string()))?;
+        out.extend(parse(&bytes).map_err(|m| err(&file, m))?);
     }
     Ok(out)
+}
+
+/// Parses one OSV document (a single advisory or an array). Withdrawn advisories are dropped.
+pub fn parse(bytes: &[u8]) -> Result<Vec<Advisory>, String> {
+    let parsed: OsvFile =
+        serde_json::from_slice(bytes).map_err(|e| format!("not an OSV advisory: {e}"))?;
+    let records = match parsed {
+        OsvFile::Many(v) => v,
+        OsvFile::One(r) => vec![*r],
+    };
+    Ok(records
+        .into_iter()
+        .filter(|r| r.withdrawn.is_none())
+        .map(convert)
+        .collect())
 }
 
 fn convert(r: OsvRecord) -> Advisory {
