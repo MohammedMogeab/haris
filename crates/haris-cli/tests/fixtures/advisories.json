@@ -1,0 +1,56 @@
+[
+  {
+    "id": "HARIS-TEST-0001",
+    "summary": "Test advisory: ms before 2.0.0",
+    "database_specific": { "severity": "MODERATE" },
+    "affected": [
+      {
+        "package": { "ecosystem": "npm", "name": "ms" },
+        "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "2.0.0" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0002",
+    "summary": "Test advisory: regex before 1.7.4",
+    "database_specific": { "severity": "HIGH" },
+    "affected": [
+      {
+        "package": { "ecosystem": "crates.io", "name": "regex" },
+        "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "1.7.4" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0003",
+    "summary": "Test advisory: guzzlehttp/psr7 before 1.9.1",
+    "database_specific": { "severity": "HIGH" },
+    "affected": [
+      {
+        "package": { "ecosystem": "Packagist", "name": "GuzzleHttp/PSR7" },
+        "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "1.9.1" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0004",
+    "summary": "Test advisory: memchr before 1.0.0 (nothing installed is affected)",
+    "affected": [
+      {
+        "package": { "ecosystem": "crates.io", "name": "memchr" },
+        "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "1.0.0" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0005",
+    "summary": "Withdrawn test advisory (must be ignored)",
+    "withdrawn": "2026-01-01T00:00:00Z",
+    "affected": [
+      {
+        "package": { "ecosystem": "npm", "name": "qs" },
+        "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }] }]
+      }
+    ]
+  }
+]
