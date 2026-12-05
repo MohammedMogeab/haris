@@ -1,7 +1,7 @@
 //! Decides whether an installed version is affected by an advisory.
 
 use haris_version::generic::{BuildMetadataOrder, Constraints, Version};
-use haris_version::{npm, pep440};
+use haris_version::{npm, os, pep440};
 
 /// The version ranges of one advisory for one package.
 ///
@@ -159,6 +159,34 @@ impl Pep440Comparer {
 }
 
 impl Comparer for Pep440Comparer {
+    fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
+        is_vulnerable(version, advisory, |v, c| self.matches(v, c))
+    }
+}
+
+/// Comparer for OS packages (Debian/Ubuntu, Alpine, RPM-based distributions).
+/// Constraint alternatives are separated by `||`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OsComparer {
+    scheme: os::Scheme,
+}
+
+impl OsComparer {
+    pub fn new(scheme: os::Scheme) -> Self {
+        OsComparer { scheme }
+    }
+
+    fn matches(&self, version: &str, constraint: &str) -> Option<bool> {
+        let mut any = false;
+        for alternative in constraint.split("||") {
+            let c = os::Constraints::parse(alternative.trim(), self.scheme).ok()?;
+            any |= c.check(version).ok()?;
+        }
+        Some(any)
+    }
+}
+
+impl Comparer for OsComparer {
     fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
         is_vulnerable(version, advisory, |v, c| self.matches(v, c))
     }
@@ -519,6 +547,24 @@ mod tests {
         for (name, comparer, version, advisory, want) in cases {
             assert_eq!(comparer.is_vulnerable(version, advisory), *want, "{name}");
         }
+    }
+
+    #[test]
+    fn os_comparer_cases() {
+        let deb = OsComparer::new(os::Scheme::Deb);
+        // Fixed in 1:9.2p1-2+deb12u3; an enumerated version list as Debian publishes.
+        let a = adv(&["<1:9.2p1-2+deb12u3", "=1:10.0p1-1"], &[]);
+        assert!(deb.is_vulnerable("1:9.2p1-2+deb12u2", &a));
+        assert!(!deb.is_vulnerable("1:9.2p1-2+deb12u3", &a));
+        assert!(deb.is_vulnerable("1:10.0p1-1", &a));
+        // Not fixed yet: every version is affected.
+        assert!(deb.is_vulnerable("2.36-9+deb12u4", &adv(&[">=0"], &[])));
+        let apk = OsComparer::new(os::Scheme::Apk);
+        let a = adv(&["<2.1.8-r0"], &[]);
+        assert!(apk.is_vulnerable("2.1.7-r3", &a));
+        assert!(!apk.is_vulnerable("2.1.8-r0", &a));
+        // An unparsable installed version is not reported.
+        assert!(!apk.is_vulnerable("not-a-version", &a));
     }
 
     #[test]
