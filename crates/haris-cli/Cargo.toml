@@ -1,0 +1,23 @@
+[package]
+name = "haris-cli"
+version = "0.1.0"
+description = "Command-line scanner: finds lockfiles and reports vulnerable packages."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "haris"
+path = "src/main.rs"
+
+[dependencies]
+haris-types.workspace = true
+haris-lockfile.workspace = true
+haris-detect.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
