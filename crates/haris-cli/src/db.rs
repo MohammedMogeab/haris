@@ -1,0 +1,337 @@
+//! A local advisory database built from osv.dev exports.
+//!
+//! `haris db update` downloads `<source>/<ecosystem>/all.zip` for each ecosystem and
+//! converts it into one compact JSON file per ecosystem, plus `metadata.json`.
+//! ZIP entries are read in memory and never extracted, and their sizes are capped.
+
+use std::collections::BTreeMap;
+use std::fs::File;
+use std::io::{Read, Seek};
+use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+use serde::{Deserialize, Serialize};
+
+use crate::osv::{self, Advisory};
+
+/// Where osv.dev publishes its per-ecosystem exports.
+pub const DEFAULT_SOURCE: &str = "https://osv-vulnerabilities.storage.googleapis.com";
+
+/// Ecosystems the scanner can match, as named by OSV.
+pub const ECOSYSTEMS: &[&str] = &["npm", "Packagist", "crates.io"];
+
+/// Largest accepted download.
+const MAX_DOWNLOAD: u64 = 2 << 30;
+/// Largest accepted advisory file inside the ZIP.
+const MAX_ENTRY: u64 = 16 << 20;
+/// Largest accepted total of uncompressed advisory files.
+const MAX_TOTAL: u64 = 8 << 30;
+
+const METADATA_FILE: &str = "metadata.json";
+const SCHEMA: u32 = 1;
+
+/// What was stored for one ecosystem.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EcosystemInfo {
+    pub advisories: usize,
+    /// Entries that were not valid OSV or were too large.
+    pub skipped: usize,
+    /// Seconds since the Unix epoch.
+    pub updated_at: u64,
+    pub source: String,
+}
+
+/// The database's `metadata.json`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Metadata {
+    pub schema: u32,
+    pub ecosystems: BTreeMap<String, EcosystemInfo>,
+}
+
+/// The default database directory: `$HARIS_DB_DIR`, else the user's cache directory.
+pub fn default_dir() -> Option<PathBuf> {
+    if let Some(dir) = std::env::var_os("HARIS_DB_DIR").filter(|d| !d.is_empty()) {
+        return Some(PathBuf::from(dir));
+    }
+    let env = |k: &str| {
+        std::env::var_os(k)
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+    };
+    let cache = if cfg!(windows) {
+        env("LOCALAPPDATA")
+    } else if cfg!(target_os = "macos") {
+        env("HOME").map(|h| h.join("Library/Caches"))
+    } else {
+        env("XDG_CACHE_HOME").or_else(|| env("HOME").map(|h| h.join(".cache")))
+    }?;
+    Some(cache.join("haris").join("db"))
+}
+
+fn ecosystem_file(dir: &Path, ecosystem: &str) -> PathBuf {
+    dir.join(format!("{ecosystem}.json"))
+}
+
+/// Reads `metadata.json`; a missing file is an empty database.
+pub fn read_metadata(dir: &Path) -> Result<Metadata, String> {
+    let path = dir.join(METADATA_FILE);
+    match std::fs::read(&path) {
+        Ok(bytes) => serde_json::from_slice(&bytes)
+            .map_err(|e| format!("{}: invalid metadata: {e}", path.display())),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Metadata::default()),
+        Err(e) => Err(format!("{}: {e}", path.display())),
+    }
+}
+
+/// Writes `bytes` to `path` through a temporary file, so readers never see a partial file.
+fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, bytes).map_err(|e| format!("{}: {e}", tmp.display()))?;
+    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Converts an osv.dev export ZIP into advisories. Returns them and the number of
+/// skipped entries (not OSV JSON, or larger than the per-entry limit).
+pub fn convert_zip<R: Read + Seek>(reader: R) -> Result<(Vec<Advisory>, usize), String> {
+    let mut archive = zip::ZipArchive::new(reader).map_err(|e| format!("invalid ZIP: {e}"))?;
+    let mut advisories = Vec::new();
+    let mut skipped = 0;
+    let mut total: u64 = 0;
+    for i in 0..archive.len() {
+        let entry = archive
+            .by_index(i)
+            .map_err(|e| format!("invalid ZIP entry: {e}"))?;
+        let is_json = entry.name().is_ok_and(|n| n.ends_with(".json"));
+        if entry.is_dir() || !is_json {
+            continue;
+        }
+        if entry.size() > MAX_ENTRY {
+            skipped += 1;
+            continue;
+        }
+        // The declared size may be wrong; never read more than the limit.
+        let mut bytes = Vec::new();
+        entry
+            .take(MAX_ENTRY + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|e| format!("cannot read ZIP entry: {e}"))?;
+        if bytes.len() as u64 > MAX_ENTRY {
+            skipped += 1;
+            continue;
+        }
+        total += bytes.len() as u64;
+        if total > MAX_TOTAL {
+            return Err("ZIP contents exceed the size limit".into());
+        }
+        match osv::parse(&bytes) {
+            Ok(list) => advisories.extend(list),
+            Err(_) => skipped += 1,
+        }
+    }
+    advisories.sort_by(|a, b| a.id.cmp(&b.id));
+    Ok((advisories, skipped))
+}
+
+/// Downloads `url` into `out`, returning the number of bytes written.
+pub fn download(url: &str, out: &mut File) -> Result<u64, String> {
+    let config = ureq::Agent::config_builder()
+        .timeout_connect(Some(Duration::from_secs(30)))
+        .user_agent(concat!("haris/", env!("CARGO_PKG_VERSION")))
+        .build();
+    let agent = ureq::Agent::new_with_config(config);
+    let response = agent.get(url).call().map_err(|e| format!("{url}: {e}"))?;
+    let mut body = response.into_body().into_reader().take(MAX_DOWNLOAD + 1);
+    let n = std::io::copy(&mut body, out).map_err(|e| format!("{url}: {e}"))?;
+    if n > MAX_DOWNLOAD {
+        return Err(format!("{url}: download exceeds the size limit"));
+    }
+    Ok(n)
+}
+
+fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs())
+}
+
+/// Updates the database in `dir` for `ecosystems`, fetching each export with `fetch`.
+/// `progress` is called before each download.
+pub fn update<F, P>(
+    dir: &Path,
+    ecosystems: &[&str],
+    source: &str,
+    fetch: F,
+    mut progress: P,
+) -> Result<Metadata, String>
+where
+    F: Fn(&str, &mut File) -> Result<u64, String>,
+    P: FnMut(&str, &str),
+{
+    for eco in ecosystems {
+        if !ECOSYSTEMS.contains(eco) {
+            return Err(format!("unsupported ecosystem: {eco}"));
+        }
+    }
+    std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let mut metadata = read_metadata(dir).unwrap_or_default();
+    metadata.schema = SCHEMA;
+
+    for eco in ecosystems {
+        let url = format!("{}/{eco}/all.zip", source.trim_end_matches('/'));
+        progress(eco, &url);
+        let part = dir.join(format!(".{eco}.zip.part"));
+        let result = (|| {
+            let mut file = File::create(&part).map_err(|e| format!("{}: {e}", part.display()))?;
+            fetch(&url, &mut file)?;
+            drop(file);
+            let file = File::open(&part).map_err(|e| format!("{}: {e}", part.display()))?;
+            let (advisories, skipped) =
+                convert_zip(std::io::BufReader::new(file)).map_err(|e| format!("{url}: {e}"))?;
+            let json = serde_json::to_vec(&advisories).map_err(|e| e.to_string())?;
+            write_atomic(&ecosystem_file(dir, eco), &json)?;
+            Ok::<_, String>(EcosystemInfo {
+                advisories: advisories.len(),
+                skipped,
+                updated_at: now(),
+                source: url.clone(),
+            })
+        })();
+        let _ = std::fs::remove_file(&part);
+        metadata.ecosystems.insert(eco.to_string(), result?);
+        let json = serde_json::to_vec_pretty(&metadata).map_err(|e| e.to_string())?;
+        write_atomic(&dir.join(METADATA_FILE), &json)?;
+    }
+    Ok(metadata)
+}
+
+/// Loads the stored advisories for `ecosystems`. Ecosystems never downloaded are reported
+/// in the second value.
+pub fn load(dir: &Path, ecosystems: &[&str]) -> Result<(Vec<Advisory>, Vec<String>), String> {
+    let mut advisories = Vec::new();
+    let mut missing = Vec::new();
+    for eco in ecosystems {
+        let path = ecosystem_file(dir, eco);
+        match std::fs::read(&path) {
+            Ok(bytes) => {
+                let list: Vec<Advisory> = serde_json::from_slice(&bytes)
+                    .map_err(|e| format!("{}: corrupt database file: {e}", path.display()))?;
+                advisories.extend(list);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => missing.push(eco.to_string()),
+            Err(e) => return Err(format!("{}: {e}", path.display())),
+        }
+    }
+    Ok((advisories, missing))
+}
+
+/// Formats seconds since the Unix epoch as `YYYY-MM-DD HH:MM UTC`.
+pub fn format_time(secs: u64) -> String {
+    let days = (secs / 86_400) as i64;
+    let rem = secs % 86_400;
+    // Civil-from-days (Howard Hinnant's algorithm).
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    format!(
+        "{y:04}-{m:02}-{d:02} {:02}:{:02} UTC",
+        rem / 3600,
+        rem % 3600 / 60
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io::{Cursor, Write};
+
+    use super::*;
+
+    fn make_zip(entries: &[(&str, &str)]) -> Vec<u8> {
+        let mut buf = Cursor::new(Vec::new());
+        {
+            let mut w = zip::ZipWriter::new(&mut buf);
+            let opts = zip::write::SimpleFileOptions::default();
+            for (name, body) in entries {
+                w.start_file(*name, opts).unwrap();
+                w.write_all(body.as_bytes()).unwrap();
+            }
+            w.finish().unwrap();
+        }
+        buf.into_inner()
+    }
+
+    const MS: &str = r#"{"id":"T-1","affected":[{"package":{"ecosystem":"npm","name":"ms"},
+        "ranges":[{"type":"SEMVER","events":[{"introduced":"0"},{"fixed":"2.0.0"}]}]}]}"#;
+
+    #[test]
+    fn converts_zip_and_skips_bad_entries() {
+        let zip = make_zip(&[
+            ("T-1.json", MS),
+            ("README.txt", "not an advisory"),
+            ("broken.json", "{"),
+            ("T-0.json", r#"{"id":"T-0"}"#),
+        ]);
+        let (advisories, skipped) = convert_zip(Cursor::new(zip)).unwrap();
+        let ids: Vec<_> = advisories.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(ids, ["T-0", "T-1"]);
+        assert_eq!(skipped, 1);
+    }
+
+    #[test]
+    fn rejects_non_zip() {
+        assert!(convert_zip(Cursor::new(b"not a zip".to_vec())).is_err());
+    }
+
+    #[test]
+    fn update_then_load() {
+        let dir = std::env::temp_dir().join(format!("haris-db-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let zip = make_zip(&[("T-1.json", MS)]);
+        let mut urls = Vec::new();
+        let meta = update(
+            &dir,
+            &["npm"],
+            "https://example.invalid/",
+            |_, file| {
+                file.write_all(&zip).map_err(|e| e.to_string())?;
+                Ok(zip.len() as u64)
+            },
+            |eco, url| urls.push(format!("{eco} {url}")),
+        )
+        .unwrap();
+        assert_eq!(urls, ["npm https://example.invalid/npm/all.zip"]);
+        assert_eq!(meta.ecosystems["npm"].advisories, 1);
+        assert_eq!(read_metadata(&dir).unwrap(), meta);
+
+        let (advisories, missing) = load(&dir, &["npm", "crates.io"]).unwrap();
+        assert_eq!(advisories.len(), 1);
+        assert_eq!(missing, ["crates.io"]);
+        // No temporary files are left behind.
+        let leftovers: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+            .filter(|n| n.starts_with('.') || n.ends_with(".tmp"))
+            .collect();
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(leftovers.is_empty(), "{leftovers:?}");
+    }
+
+    #[test]
+    fn rejects_unknown_ecosystem() {
+        let dir = std::env::temp_dir().join("haris-db-unused");
+        let err = update(&dir, &["../evil"], DEFAULT_SOURCE, |_, _| Ok(0), |_, _| {});
+        assert!(err.unwrap_err().contains("unsupported ecosystem"));
+    }
+
+    #[test]
+    fn formats_times() {
+        assert_eq!(format_time(0), "1970-01-01 00:00 UTC");
+        assert_eq!(format_time(1_796_342_400), "2026-12-04 00:00 UTC");
+        assert_eq!(format_time(951_782_400 + 3_660), "2000-02-29 01:01 UTC");
+    }
+}
