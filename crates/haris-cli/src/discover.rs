@@ -15,6 +15,10 @@ pub enum LockfileKind {
     Pipenv,
     Poetry,
     Uv,
+    /// The dpkg status database of a Debian or Ubuntu file system.
+    Dpkg,
+    /// The apk installed database of an Alpine file system.
+    Apk,
 }
 
 impl LockfileKind {
@@ -45,6 +49,8 @@ impl LockfileKind {
             LockfileKind::Pipenv => "pipenv",
             LockfileKind::Poetry => "poetry",
             LockfileKind::Uv => "uv",
+            LockfileKind::Dpkg => "dpkg",
+            LockfileKind::Apk => "apk",
         }
     }
 }
@@ -77,6 +83,10 @@ const SKIP_DIRS: &[&str] = &[
     ".svn",
 ];
 
+/// Directories skipped only directly under the scan root, for scanning `/`:
+/// kernel and runtime pseudo file systems.
+const ROOT_SKIP_DIRS: &[&str] = &["proc", "sys", "dev", "run"];
+
 /// Finds lockfiles under `root` (or `root` itself if it is a lockfile), sorted by path.
 /// Symbolic links are not followed.
 pub fn find_lockfiles(root: &Path) -> std::io::Result<Vec<Lockfile>> {
@@ -99,7 +109,8 @@ pub fn find_lockfiles(root: &Path) -> std::io::Result<Vec<Lockfile>> {
             let path = entry.path();
             if file_type.is_dir() {
                 let name = entry.file_name();
-                if !SKIP_DIRS.iter().any(|s| name == *s) {
+                let pseudo = dir == root && ROOT_SKIP_DIRS.iter().any(|s| name == *s);
+                if !pseudo && !SKIP_DIRS.iter().any(|s| name == *s) {
                     stack.push(path);
                 }
             } else if file_type.is_file()
@@ -117,6 +128,45 @@ fn file_kind(path: &Path) -> Option<LockfileKind> {
     path.file_name()
         .and_then(|n| n.to_str())
         .and_then(LockfileKind::from_file_name)
+}
+
+/// The installed-package databases of the OS file system rooted at `root`
+/// (`var/lib/dpkg/status` and `var/lib/dpkg/status.d/*`, `lib/apk/db/installed`).
+pub fn find_os_databases(root: &Path) -> Vec<Lockfile> {
+    let mut out = Vec::new();
+    if !root.is_dir() {
+        return out;
+    }
+    let status = root.join(haris_analyzer::dpkg::STATUS_FILE);
+    if status.is_file() {
+        out.push(Lockfile {
+            path: status,
+            kind: LockfileKind::Dpkg,
+        });
+    }
+    if let Ok(entries) = std::fs::read_dir(root.join(haris_analyzer::dpkg::STATUS_DIR)) {
+        let mut files: Vec<PathBuf> = entries
+            .filter_map(Result::ok)
+            .map(|e| e.path())
+            .filter(|p| p.is_file() && p.extension().is_none_or(|e| e != "md5sums"))
+            .collect();
+        files.sort();
+        out.extend(files.into_iter().map(|path| Lockfile {
+            path,
+            kind: LockfileKind::Dpkg,
+        }));
+    }
+    if let Some(installed) = haris_analyzer::apk::INSTALLED_FILES
+        .iter()
+        .map(|p| root.join(p))
+        .find(|p| p.is_file())
+    {
+        out.push(Lockfile {
+            path: installed,
+            kind: LockfileKind::Apk,
+        });
+    }
+    out
 }
 
 #[cfg(test)]
