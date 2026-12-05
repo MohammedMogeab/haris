@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use haris_cli::{db, discover, osv, report, scan};
+use haris_cli::{db, osv, report, scan};
 
 #[derive(Parser)]
 #[command(
@@ -49,7 +49,8 @@ enum Command {
 enum DbCommand {
     /// Download the latest advisories from osv.dev.
     Update {
-        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI. Defaults to all.
+        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI, Debian, Alpine.
+        /// Defaults to all.
         #[arg(short, long = "ecosystem")]
         ecosystems: Vec<String>,
         /// Database directory. Defaults to $HARIS_DB_DIR or the user cache directory.
@@ -114,8 +115,8 @@ fn run_scan(
     if let Err(e) = scan::check_root(path) {
         return fail(format!("cannot scan {}: {e}", path.display()));
     }
-    let lockfiles = match discover::find_lockfiles(path) {
-        Ok(l) => l,
+    let (os, lockfiles) = match scan::discover_all(path) {
+        Ok(found) => found,
         Err(e) => return fail(format!("cannot scan {}: {e}", path.display())),
     };
     let advisories = match advisories {
@@ -128,7 +129,10 @@ fn run_scan(
                 Ok(d) => d,
                 Err(e) => return fail(e),
             };
-            let needed = scan::ecosystems(&lockfiles);
+            let ecosystems = scan::ecosystems(&lockfiles, os.as_ref());
+            let mut needed: Vec<&str> = ecosystems.iter().map(|e| scan::database_name(e)).collect();
+            needed.sort();
+            needed.dedup();
             match db::load(&dir, &needed) {
                 Ok((_, missing)) if !missing.is_empty() => {
                     return fail(format!(
@@ -143,7 +147,7 @@ fn run_scan(
         }
     };
 
-    let result = scan::scan_lockfiles(lockfiles, &advisories);
+    let result = scan::scan_lockfiles(lockfiles, os, &advisories);
     let output = match format {
         Format::Table => report::table(&result, path),
         Format::Json => report::json(&result, path),

@@ -3,8 +3,9 @@
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 
+use haris_analyzer::os::Os;
 use haris_detect::compare::{
-    Advisory as Ranges, Comparer, GenericComparer, NpmComparer, Pep440Comparer,
+    Advisory as Ranges, Comparer, GenericComparer, NpmComparer, OsComparer, Pep440Comparer,
 };
 use haris_lockfile::Parser;
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
@@ -14,6 +15,7 @@ use haris_lockfile::python::{
 };
 use haris_lockfile::rust::cargo::CargoParser;
 use haris_types::Package;
+use haris_version::os::Scheme;
 
 use crate::discover::{Lockfile, LockfileKind, find_lockfiles};
 use crate::osv::Advisory;
@@ -51,22 +53,46 @@ pub struct ScanError {
 /// The result of a scan.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Report {
+    /// The operating system detected at the scan root, if any.
+    pub os: Option<Os>,
     pub lockfiles: Vec<Lockfile>,
     pub packages: usize,
     pub findings: Vec<Finding>,
     pub errors: Vec<ScanError>,
 }
 
-/// The OSV ecosystem name for packages from a lockfile kind.
-pub fn ecosystem(kind: LockfileKind) -> &'static str {
-    match kind {
-        LockfileKind::Composer => "Packagist",
-        LockfileKind::Cargo => "crates.io",
-        LockfileKind::Npm | LockfileKind::Yarn | LockfileKind::Pnpm => "npm",
+/// The OSV ecosystem for packages from a lockfile kind. OS package databases need the
+/// detected OS: `Debian:12`, `Alpine:v3.19`. `None` if it cannot be determined.
+pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
+    Some(match kind {
+        LockfileKind::Composer => "Packagist".into(),
+        LockfileKind::Cargo => "crates.io".into(),
+        LockfileKind::Npm | LockfileKind::Yarn | LockfileKind::Pnpm => "npm".into(),
         LockfileKind::Pip | LockfileKind::Pipenv | LockfileKind::Poetry | LockfileKind::Uv => {
-            "PyPI"
+            "PyPI".into()
         }
-    }
+        LockfileKind::Dpkg => {
+            let os = os.filter(|o| o.family == "debian")?;
+            // Debian advisories are per major release; testing/sid has no number.
+            let major = os
+                .name
+                .split('.')
+                .next()
+                .filter(|m| m.parse::<u32>().is_ok())?;
+            format!("Debian:{major}")
+        }
+        LockfileKind::Apk => {
+            let os = os.filter(|o| o.family == "alpine")?;
+            let mut parts = os.name.split('.');
+            let (major, minor) = (parts.next()?, parts.next()?);
+            format!("Alpine:v{major}.{minor}")
+        }
+    })
+}
+
+/// The database file holding an ecosystem's advisories: `Debian:12` -> `Debian`.
+pub fn database_name(ecosystem: &str) -> &str {
+    ecosystem.split(':').next().unwrap_or(ecosystem)
 }
 
 /// Normalizes a package name for matching within an ecosystem.
@@ -79,7 +105,7 @@ fn normalize(ecosystem: &str, name: &str) -> String {
     }
 }
 
-fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, haris_lockfile::Error> {
+fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
     let result = match kind {
         LockfileKind::Composer => ComposerParser::new().parse(data),
         LockfileKind::Cargo => CargoParser::new().parse(data),
@@ -90,14 +116,68 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, haris_lockfile
         LockfileKind::Pipenv => PipenvParser::new().parse(data),
         LockfileKind::Poetry => PoetryParser::new().parse(data),
         LockfileKind::Uv => UvParser::new().parse(data),
-    }?;
+        LockfileKind::Dpkg => {
+            return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
+        }
+        LockfileKind::Apk => return Ok(haris_analyzer::apk::parse_installed(data)),
+    }
+    .map_err(|e| e.to_string())?;
     Ok(result.packages)
+}
+
+/// `[epoch:]version[-release]`.
+fn full_version(epoch: i64, version: &str, release: &str) -> String {
+    let mut v = String::new();
+    if epoch > 0 {
+        v.push_str(&format!("{epoch}:"));
+    }
+    v.push_str(version);
+    if !release.is_empty() {
+        v.push('-');
+        v.push_str(release);
+    }
+    v
+}
+
+/// The name and version an advisory is matched against. OS advisories are about source
+/// packages, with the full version including epoch and revision.
+fn match_key(kind: LockfileKind, pkg: &Package) -> (String, String) {
+    match kind {
+        LockfileKind::Dpkg => (
+            pkg.src_name.clone(),
+            full_version(pkg.src_epoch, &pkg.src_version, &pkg.src_release),
+        ),
+        LockfileKind::Apk => {
+            let name = if pkg.src_name.is_empty() {
+                &pkg.name
+            } else {
+                &pkg.src_name
+            };
+            let version = if pkg.src_version.is_empty() {
+                &pkg.version
+            } else {
+                &pkg.src_version
+            };
+            (name.clone(), version.clone())
+        }
+        _ => (pkg.name.clone(), pkg.version.clone()),
+    }
+}
+
+/// The installed version shown in reports.
+fn display_version(kind: LockfileKind, pkg: &Package) -> String {
+    match kind {
+        LockfileKind::Dpkg => full_version(pkg.epoch, &pkg.version, &pkg.release),
+        _ => pkg.version.clone(),
+    }
 }
 
 fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
     match ecosystem {
         "npm" => NpmComparer::new().is_vulnerable(version, ranges),
         "PyPI" => Pep440Comparer::new().is_vulnerable(version, ranges),
+        e if e.starts_with("Debian") => OsComparer::new(Scheme::Deb).is_vulnerable(version, ranges),
+        e if e.starts_with("Alpine") => OsComparer::new(Scheme::Apk).is_vulnerable(version, ranges),
         _ => GenericComparer::new().is_vulnerable(version, ranges),
     }
 }
@@ -134,28 +214,44 @@ impl<'a> Index<'a> {
     }
 }
 
-/// Scans `root` (a directory or a single lockfile) against `advisories`.
+/// Scans `root` (a directory or a single lockfile) against `advisories`. When `root` is an
+/// OS file system (e.g. `/` or an unpacked image), its installed packages are scanned too.
 pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
     check_root(root)?;
-    let lockfiles = find_lockfiles(root)?;
-    Ok(scan_lockfiles(lockfiles, advisories))
+    let (os, lockfiles) = discover_all(root)?;
+    Ok(scan_lockfiles(lockfiles, os, advisories))
+}
+
+/// Detects the OS at `root` and finds its package databases and all lockfiles below it.
+pub fn discover_all(root: &Path) -> std::io::Result<(Option<Os>, Vec<Lockfile>)> {
+    let os = if root.is_dir() {
+        haris_analyzer::os::detect(root)
+    } else {
+        None
+    };
+    let mut lockfiles = crate::discover::find_os_databases(root);
+    lockfiles.extend(find_lockfiles(root)?);
+    Ok((os, lockfiles))
 }
 
 /// The OSV ecosystems needed to scan `lockfiles`, without duplicates.
-pub fn ecosystems(lockfiles: &[Lockfile]) -> Vec<&'static str> {
-    let set: BTreeSet<&'static str> = lockfiles.iter().map(|l| ecosystem(l.kind)).collect();
+pub fn ecosystems(lockfiles: &[Lockfile], os: Option<&Os>) -> Vec<String> {
+    let set: BTreeSet<String> = lockfiles
+        .iter()
+        .filter_map(|l| ecosystem(l.kind, os))
+        .collect();
     set.into_iter().collect()
 }
 
 /// Scans already discovered lockfiles against `advisories`.
-pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, advisories: &[Advisory]) -> Report {
+pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Advisory]) -> Report {
     let index = Index::new(advisories);
     let mut report = Report::default();
 
     for lockfile in &lockfiles {
         let packages = match std::fs::read(&lockfile.path)
             .map_err(|e| e.to_string())
-            .and_then(|data| parse(lockfile.kind, &data).map_err(|e| e.to_string()))
+            .and_then(|data| parse(lockfile.kind, &data))
         {
             Ok(p) => p,
             Err(message) => {
@@ -168,19 +264,23 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, advisories: &[Advisory]) -> Repo
         };
         report.packages += packages.len();
 
-        let eco = ecosystem(lockfile.kind);
+        let Some(eco) = ecosystem(lockfile.kind, os.as_ref()) else {
+            continue;
+        };
+        let eco = eco.as_str();
         // One finding per package and advisory, even if several ranges match.
         let mut seen: BTreeSet<(String, String)> = BTreeSet::new();
         for pkg in &packages {
-            if pkg.version.is_empty() {
+            let (match_name, match_version) = match_key(lockfile.kind, pkg);
+            if match_version.is_empty() {
                 continue;
             }
-            let key = (eco.to_string(), normalize(eco, &pkg.name));
+            let key = (eco.to_string(), normalize(eco, &match_name));
             let Some(candidates) = index.by_package.get(&key) else {
                 continue;
             };
             for (adv, ranges, fixed) in candidates {
-                if !is_vulnerable(eco, &pkg.version, ranges) {
+                if !is_vulnerable(eco, &match_version, ranges) {
                     continue;
                 }
                 if !seen.insert((pkg.id.clone(), adv.id.clone())) {
@@ -190,7 +290,7 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, advisories: &[Advisory]) -> Repo
                     lockfile: lockfile.path.clone(),
                     kind: lockfile.kind,
                     package: pkg.name.clone(),
-                    version: pkg.version.clone(),
+                    version: display_version(lockfile.kind, pkg),
                     dev: pkg.dev,
                     relationship: pkg.relationship.to_string(),
                     line: pkg.locations.first().map(|l| l.start_line),
@@ -204,6 +304,7 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, advisories: &[Advisory]) -> Repo
             }
         }
     }
+    report.os = os;
     report.lockfiles = lockfiles;
     report.findings = merge_aliases(std::mem::take(&mut report.findings));
     report.findings.sort_by(|a, b| {

@@ -42,6 +42,10 @@ pub fn table(report: &Report, root: &Path) -> String {
         plural(report.findings.len(), "vulnerability", "vulnerabilities"),
     );
 
+    if let Some(os) = &report.os {
+        let _ = writeln!(out, "Detected OS: {} {}", os.family, os.name);
+    }
+
     let mut current: Option<&Path> = None;
     let mut rows: Vec<[String; 6]> = Vec::new();
     let flush = |out: &mut String, rows: &mut Vec<[String; 6]>| {
@@ -149,7 +153,12 @@ pub fn json(report: &Report, root: &Path) -> String {
         .iter()
         .map(|l| display_path(&l.path, root))
         .collect();
+    let os = report
+        .os
+        .as_ref()
+        .map(|o| json!({ "family": o.family, "version": o.name }));
     let value = json!({
+        "os": os,
         "lockfiles": lockfiles,
         "packages": report.packages,
         "findings": findings,
