@@ -127,15 +127,15 @@ fn parse_package(h: &Header) -> Option<Package> {
     }
     let (mut src_name, mut src_version) = (String::new(), String::new());
     let source = h.get("Source");
-    if !source.is_empty() {
-        if let Some(c) = SOURCE_RE.captures(source) {
-            src_name = c.name("name").map_or("", |m| m.as_str()).trim().to_string();
-            src_version = c
-                .name("version")
-                .map_or("", |m| m.as_str())
-                .trim()
-                .to_string();
-        }
+    if !source.is_empty()
+        && let Some(c) = SOURCE_RE.captures(source)
+    {
+        src_name = c.name("name").map_or("", |m| m.as_str()).trim().to_string();
+        src_version = c
+            .name("version")
+            .map_or("", |m| m.as_str())
+            .trim()
+            .to_string();
     }
     // dpkg derives the source name and version from the binary package when absent.
     if src_name.is_empty() {
