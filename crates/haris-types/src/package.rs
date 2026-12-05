@@ -59,6 +59,19 @@ pub struct Package {
     pub id: String,
     pub name: String,
     pub version: String,
+    /// OS packages: the release (Debian revision, RPM release, Alpine `-rN`).
+    pub release: String,
+    /// OS packages: the epoch, 0 when absent.
+    pub epoch: i64,
+    /// OS packages: the CPU architecture, e.g. `amd64`.
+    pub arch: String,
+    /// OS packages: the source package this binary package was built from.
+    pub src_name: String,
+    pub src_version: String,
+    pub src_release: String,
+    pub src_epoch: i64,
+    /// OS packages: the maintainer, as recorded by the package manager.
+    pub maintainer: String,
     pub dev: bool,
     pub licenses: Vec<String>,
     pub relationship: Relationship,
