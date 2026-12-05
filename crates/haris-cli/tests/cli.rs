@@ -202,3 +202,78 @@ fn exit_code_2_on_an_unsupported_file_name() {
             .contains("not a supported lockfile name")
     );
 }
+
+/// Builds a database directory from the fixture advisories, without network access.
+fn fixture_db(name: &str) -> PathBuf {
+    let dir = temp_dir(name);
+    let advisories = haris_cli::osv::load(&fixtures().join("advisories.json")).unwrap();
+    for eco in haris_cli::db::ECOSYSTEMS {
+        let list: Vec<_> = advisories
+            .iter()
+            .filter(|a| a.affected.iter().any(|x| x.ecosystem == *eco))
+            .collect();
+        std::fs::write(
+            dir.join(format!("{eco}.json")),
+            serde_json::to_vec(&list).unwrap(),
+        )
+        .unwrap();
+    }
+    dir
+}
+
+#[test]
+fn scan_uses_the_local_database() {
+    let db = fixture_db("db-scan");
+    let project = fixtures().join("project");
+    let out = haris(&["scan", &path_arg(&project), "--db-dir", &path_arg(&db)]);
+    std::fs::remove_dir_all(&db).unwrap();
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    assert_eq!(out.status.code(), Some(1), "{stdout}");
+    assert!(stdout.contains("Found 4 vulnerable packages"), "{stdout}");
+}
+
+#[test]
+fn scan_reads_the_database_directory_from_the_environment() {
+    let db = fixture_db("db-env");
+    let project = fixtures().join("project");
+    let out = Command::new(env!("CARGO_BIN_EXE_haris"))
+        .args(["scan", &path_arg(&project)])
+        .env("HARIS_DB_DIR", &db)
+        .output()
+        .unwrap();
+    std::fs::remove_dir_all(&db).unwrap();
+    assert_eq!(out.status.code(), Some(1));
+}
+
+#[test]
+fn scan_without_database_asks_for_an_update() {
+    let empty = temp_dir("db-empty");
+    let project = fixtures().join("project");
+    let out = haris(&["scan", &path_arg(&project), "--db-dir", &path_arg(&empty)]);
+    std::fs::remove_dir_all(&empty).unwrap();
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr).unwrap();
+    assert!(stderr.contains("run `haris db update` first"), "{stderr}");
+}
+
+#[test]
+fn db_status_on_an_empty_database() {
+    let empty = temp_dir("db-status");
+    let out = haris(&["db", "status", "--db-dir", &path_arg(&empty)]);
+    std::fs::remove_dir_all(&empty).unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    assert!(String::from_utf8(out.stdout).unwrap().contains("Empty."));
+}
+
+#[test]
+fn db_update_rejects_unknown_ecosystems_before_downloading() {
+    let empty = temp_dir("db-bad-eco");
+    let out = haris(&["db", "update", "-e", "PyPI", "--db-dir", &path_arg(&empty)]);
+    std::fs::remove_dir_all(&empty).unwrap();
+    assert_eq!(out.status.code(), Some(2));
+    assert!(
+        String::from_utf8(out.stderr)
+            .unwrap()
+            .contains("unsupported ecosystem: PyPI")
+    );
+}
