@@ -19,6 +19,8 @@ pub enum LockfileKind {
     Dpkg,
     /// The apk installed database of an Alpine file system.
     Apk,
+    /// The rpm database of a Red Hat style file system.
+    Rpm,
 }
 
 impl LockfileKind {
@@ -51,6 +53,7 @@ impl LockfileKind {
             LockfileKind::Uv => "uv",
             LockfileKind::Dpkg => "dpkg",
             LockfileKind::Apk => "apk",
+            LockfileKind::Rpm => "rpm",
         }
     }
 }
@@ -131,7 +134,8 @@ fn file_kind(path: &Path) -> Option<LockfileKind> {
 }
 
 /// The installed-package databases of the OS file system rooted at `root`
-/// (`var/lib/dpkg/status` and `var/lib/dpkg/status.d/*`, `lib/apk/db/installed`).
+/// (`var/lib/dpkg/status` and `var/lib/dpkg/status.d/*`, `lib/apk/db/installed`,
+/// `var/lib/rpm/rpmdb.sqlite` and the other rpm database locations).
 pub fn find_os_databases(root: &Path) -> Vec<Lockfile> {
     let mut out = Vec::new();
     if !root.is_dir() {
@@ -166,6 +170,16 @@ pub fn find_os_databases(root: &Path) -> Vec<Lockfile> {
             kind: LockfileKind::Apk,
         });
     }
+    out.extend(
+        haris_analyzer::rpm::DATABASE_FILES
+            .iter()
+            .map(|p| root.join(p))
+            .filter(|p| p.is_file())
+            .map(|path| Lockfile {
+                path,
+                kind: LockfileKind::Rpm,
+            }),
+    );
     out
 }
 
