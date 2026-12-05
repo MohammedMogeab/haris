@@ -124,6 +124,17 @@ impl<'a> Index<'a> {
 pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
     check_root(root)?;
     let lockfiles = find_lockfiles(root)?;
+    Ok(scan_lockfiles(lockfiles, advisories))
+}
+
+/// The OSV ecosystems needed to scan `lockfiles`, without duplicates.
+pub fn ecosystems(lockfiles: &[Lockfile]) -> Vec<&'static str> {
+    let set: BTreeSet<&'static str> = lockfiles.iter().map(|l| ecosystem(l.kind)).collect();
+    set.into_iter().collect()
+}
+
+/// Scans already discovered lockfiles against `advisories`.
+pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, advisories: &[Advisory]) -> Report {
     let index = Index::new(advisories);
     let mut report = Report::default();
 
@@ -189,7 +200,7 @@ pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
             &b.advisory_id,
         ))
     });
-    Ok(report)
+    report
 }
 
 /// Merges findings for the same package whose advisories describe the same vulnerability,
