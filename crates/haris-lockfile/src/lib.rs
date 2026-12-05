@@ -1,6 +1,7 @@
 //! Lockfile and manifest parsers.
 
 mod error;
+pub mod glob;
 mod id;
 pub mod json;
 pub mod php;
