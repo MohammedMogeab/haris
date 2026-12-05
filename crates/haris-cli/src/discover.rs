@@ -78,10 +78,10 @@ pub fn find_lockfiles(root: &Path) -> std::io::Result<Vec<Lockfile>> {
                 if !SKIP_DIRS.iter().any(|s| name == *s) {
                     stack.push(path);
                 }
-            } else if file_type.is_file() {
-                if let Some(kind) = file_kind(&path) {
-                    out.push(Lockfile { path, kind });
-                }
+            } else if file_type.is_file()
+                && let Some(kind) = file_kind(&path)
+            {
+                out.push(Lockfile { path, kind });
             }
         }
     }
