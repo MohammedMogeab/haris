@@ -10,7 +10,7 @@ This repository holds the core of the engine. It is in early development.
 |---|---|---|
 | `haris-types` | Shared data model: packages, dependencies, locations | Usable |
 | `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet) done |
-| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock` done |
+| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` done |
 | `haris-detect` | Decides whether a package version is affected by an advisory | Generic comparer done |
 | `haris-licensing` | Licence string handling | Licence splitting done |
 | `haris-purl` | Package URLs | Planned |
