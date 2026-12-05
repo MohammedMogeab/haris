@@ -18,6 +18,28 @@ This repository holds the core of the engine. It is in early development.
 | `haris-analyzer` | OS, package and language analyzers | Planned |
 | `haris-artifact` | Filesystem, repository and image scanning | Planned |
 | `haris-sbom` | CycloneDX and SPDX | Planned |
+| `haris-cli` | The `haris` command | `scan` with OSV advisories done |
+
+## Usage
+
+```sh
+haris scan <path> --advisories <osv-file-or-dir> [--format table|json]
+```
+
+`<path>` is a project directory (searched recursively, skipping `node_modules`, `vendor`, `target` and `.git`) or a single lockfile. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`.
+
+Advisories are read in the [OSV format](https://ossf.github.io/osv-schema/): one JSON file, a JSON array, or a directory of files. For example, [osv.dev](https://osv.dev) publishes a ZIP of every advisory per ecosystem, such as `npm`, `Packagist` and `crates.io`.
+
+```text
+$ haris scan . --advisories advisories/
+Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages (4 advisory matches).
+
+api/Cargo.lock (cargo)
+  PACKAGE  INSTALLED  ADVISORY         SEVERITY  FIXED IN  LINE
+  regex    1.7.3      HARIS-TEST-0002  HIGH      1.7.4     44
+```
+
+Exit status: `0` nothing found, `1` vulnerable packages found, `2` a lockfile or the advisories could not be read.
 
 ## Build
 
