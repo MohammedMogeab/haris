@@ -9,9 +9,9 @@ This repository holds the core of the engine. It is in early development.
 | Crate | Purpose | Status |
 |---|---|---|
 | `haris-types` | Shared data model: packages, dependencies, locations | Usable |
-| `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet), npm and semver done |
-| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` done |
-| `haris-detect` | Decides whether a package version is affected by an advisory | Generic and npm comparers done |
+| `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet), npm, PEP 440 (Python) and semver done |
+| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `Pipfile.lock`, `poetry.lock`, `uv.lock` done |
+| `haris-detect` | Decides whether a package version is affected by an advisory | Generic, npm and PEP 440 comparers done |
 | `haris-licensing` | Licence string handling | Licence splitting done |
 | `haris-purl` | Package URLs | Planned |
 | `haris-rpmdb` | RPM database reader | Planned |
@@ -23,13 +23,13 @@ This repository holds the core of the engine. It is in early development.
 ## Usage
 
 ```sh
-haris db update          # download advisories from osv.dev (npm, Packagist, crates.io)
+haris db update          # download advisories from osv.dev (npm, Packagist, crates.io, PyPI)
 haris scan [path]        # scan a project directory or one lockfile
 ```
 
 `haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. `haris db status` shows what is stored.
 
-`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target` and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
+`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
 
 ```text
 $ haris scan .
