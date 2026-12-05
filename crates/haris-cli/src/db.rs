@@ -18,7 +18,20 @@ use crate::osv::{self, Advisory};
 pub const DEFAULT_SOURCE: &str = "https://osv-vulnerabilities.storage.googleapis.com";
 
 /// Ecosystems the scanner can match, as named by OSV.
-pub const ECOSYSTEMS: &[&str] = &["npm", "Packagist", "crates.io", "PyPI", "Debian", "Alpine"];
+pub const ECOSYSTEMS: &[&str] = &[
+    "npm",
+    "Packagist",
+    "crates.io",
+    "PyPI",
+    "Debian",
+    "Alpine",
+    "Ubuntu",
+];
+
+/// Ecosystems downloaded when none are named. Ubuntu is left out: its export is about
+/// 1 GB, so it is downloaded only on request (`-e Ubuntu`).
+pub const DEFAULT_ECOSYSTEMS: &[&str] =
+    &["npm", "Packagist", "crates.io", "PyPI", "Debian", "Alpine"];
 
 /// Largest accepted download.
 const MAX_DOWNLOAD: u64 = 2 << 30;

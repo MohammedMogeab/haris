@@ -72,14 +72,20 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
             "PyPI".into()
         }
         LockfileKind::Dpkg => {
-            let os = os.filter(|o| o.family == "debian")?;
-            // Debian advisories are per major release; testing/sid has no number.
-            let major = os
-                .name
-                .split('.')
-                .next()
-                .filter(|m| m.parse::<u32>().is_ok())?;
-            format!("Debian:{major}")
+            let os = os?;
+            match os.family.as_str() {
+                "debian" => {
+                    // Debian advisories are per major release; testing/sid has no number.
+                    let major = os
+                        .name
+                        .split('.')
+                        .next()
+                        .filter(|m| m.parse::<u32>().is_ok())?;
+                    format!("Debian:{major}")
+                }
+                "ubuntu" => ubuntu_ecosystem(&os.name)?,
+                _ => return None,
+            }
         }
         LockfileKind::Apk => {
             let os = os.filter(|o| o.family == "alpine")?;
@@ -88,6 +94,26 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
             format!("Alpine:v{major}.{minor}")
         }
     })
+}
+
+/// `Ubuntu:22.04:LTS` for long-term-support releases (April of even years), else
+/// `Ubuntu:23.10`.
+fn ubuntu_ecosystem(version: &str) -> Option<String> {
+    let (year, month) = version.split_once('.')?;
+    let year: u32 = year.parse().ok()?;
+    let lts = year.is_multiple_of(2) && month == "04";
+    Some(if lts {
+        format!("Ubuntu:{version}:LTS")
+    } else {
+        format!("Ubuntu:{version}")
+    })
+}
+
+/// Releases past standard support only have Ubuntu Pro (ESM) advisories:
+/// `Ubuntu:16.04:LTS` → `Ubuntu:Pro:16.04:LTS`.
+fn ubuntu_pro_ecosystem(ecosystem: &str) -> Option<String> {
+    let release = ecosystem.strip_prefix("Ubuntu:")?;
+    (!release.starts_with("Pro:")).then(|| format!("Ubuntu:Pro:{release}"))
 }
 
 /// The database file holding an ecosystem's advisories: `Debian:12` -> `Debian`.
@@ -176,7 +202,9 @@ fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
     match ecosystem {
         "npm" => NpmComparer::new().is_vulnerable(version, ranges),
         "PyPI" => Pep440Comparer::new().is_vulnerable(version, ranges),
-        e if e.starts_with("Debian") => OsComparer::new(Scheme::Deb).is_vulnerable(version, ranges),
+        e if e.starts_with("Debian") || e.starts_with("Ubuntu") => {
+            OsComparer::new(Scheme::Deb).is_vulnerable(version, ranges)
+        }
         e if e.starts_with("Alpine") => OsComparer::new(Scheme::Apk).is_vulnerable(version, ranges),
         _ => GenericComparer::new().is_vulnerable(version, ranges),
     }
@@ -211,6 +239,10 @@ impl<'a> Index<'a> {
             }
         }
         Index { by_package }
+    }
+
+    fn has_ecosystem(&self, ecosystem: &str) -> bool {
+        self.by_package.keys().any(|(e, _)| e == ecosystem)
     }
 }
 
@@ -264,9 +296,17 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
         };
         report.packages += packages.len();
 
-        let Some(eco) = ecosystem(lockfile.kind, os.as_ref()) else {
+        let Some(mut eco) = ecosystem(lockfile.kind, os.as_ref()) else {
             continue;
         };
+        // Use Ubuntu Pro advisories only for releases without standard ones: mixing both
+        // would flag packages that already have the standard fix.
+        if let Some(pro) = ubuntu_pro_ecosystem(&eco)
+            && !index.has_ecosystem(&eco)
+            && index.has_ecosystem(&pro)
+        {
+            eco = pro;
+        }
         let eco = eco.as_str();
         // One finding per package and advisory, even if several ranges match.
         let mut seen: BTreeSet<(String, String)> = BTreeSet::new();
@@ -375,4 +415,26 @@ pub fn check_root(root: &Path) -> std::io::Result<()> {
         ));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ubuntu_release_names() {
+        assert_eq!(
+            ubuntu_ecosystem("22.04").as_deref(),
+            Some("Ubuntu:22.04:LTS")
+        );
+        assert_eq!(ubuntu_ecosystem("23.10").as_deref(), Some("Ubuntu:23.10"));
+        assert_eq!(ubuntu_ecosystem("21.04").as_deref(), Some("Ubuntu:21.04"));
+        assert_eq!(ubuntu_ecosystem("jammy"), None);
+        assert_eq!(
+            ubuntu_pro_ecosystem("Ubuntu:16.04:LTS").as_deref(),
+            Some("Ubuntu:Pro:16.04:LTS")
+        );
+        assert_eq!(ubuntu_pro_ecosystem("Ubuntu:Pro:16.04:LTS"), None);
+        assert_eq!(ubuntu_pro_ecosystem("Debian:12"), None);
+    }
 }

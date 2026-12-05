@@ -49,8 +49,8 @@ enum Command {
 enum DbCommand {
     /// Download the latest advisories from osv.dev.
     Update {
-        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI, Debian, Alpine.
-        /// Defaults to all.
+        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI, Debian, Alpine,
+        /// Ubuntu. Defaults to all except Ubuntu (about 1 GB), which must be named.
         #[arg(short, long = "ecosystem")]
         ecosystems: Vec<String>,
         /// Database directory. Defaults to $HARIS_DB_DIR or the user cache directory.
@@ -168,7 +168,7 @@ fn run_update(ecosystems: Vec<String>, db_dir: Option<PathBuf>, source: &str) ->
         Err(e) => return fail(e),
     };
     let selected: Vec<&str> = if ecosystems.is_empty() {
-        db::ECOSYSTEMS.to_vec()
+        db::DEFAULT_ECOSYSTEMS.to_vec()
     } else {
         ecosystems.iter().map(String::as_str).collect()
     };
