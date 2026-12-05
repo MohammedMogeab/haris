@@ -26,12 +26,24 @@ pub const ECOSYSTEMS: &[&str] = &[
     "Debian",
     "Alpine",
     "Ubuntu",
+    "Red Hat",
+    "AlmaLinux",
+    "Rocky Linux",
 ];
 
 /// Ecosystems downloaded when none are named. Ubuntu is left out: its export is about
 /// 1 GB, so it is downloaded only on request (`-e Ubuntu`).
-pub const DEFAULT_ECOSYSTEMS: &[&str] =
-    &["npm", "Packagist", "crates.io", "PyPI", "Debian", "Alpine"];
+pub const DEFAULT_ECOSYSTEMS: &[&str] = &[
+    "npm",
+    "Packagist",
+    "crates.io",
+    "PyPI",
+    "Debian",
+    "Alpine",
+    "Red Hat",
+    "AlmaLinux",
+    "Rocky Linux",
+];
 
 /// Largest accepted download.
 const MAX_DOWNLOAD: u64 = 2 << 30;
@@ -226,7 +238,12 @@ where
     metadata.schema = SCHEMA;
 
     for eco in ecosystems {
-        let url = format!("{}/{eco}/all.zip", source.trim_end_matches('/'));
+        // Ecosystem names can contain spaces (`Rocky Linux`).
+        let url = format!(
+            "{}/{}/all.zip",
+            source.trim_end_matches('/'),
+            eco.replace(' ', "%20")
+        );
         progress(eco, &url);
         let part = dir.join(format!(".{eco}.zip.part"));
         let result = (|| {
