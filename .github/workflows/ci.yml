@@ -32,9 +32,9 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
   msrv:
-    name: Minimum Rust version (1.85)
+    name: Minimum Rust version (1.88)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.85
+      - uses: dtolnay/rust-toolchain@1.88
       - run: cargo check --workspace --all-targets --locked
