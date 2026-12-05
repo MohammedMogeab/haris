@@ -186,10 +186,8 @@ impl PackageInfo {
                 RPMTAG_SIGMD5 => {
                     pkg.sig_md5 = d.iter().map(|b| format!("{b:02x}")).collect();
                 }
-                RPMTAG_PGP => {
-                    if e.kind != RPM_BIN_TYPE {
-                        return Err(Error("invalid PGP signature".into()));
-                    }
+                RPMTAG_PGP if e.kind != RPM_BIN_TYPE => {
+                    return Err(Error("invalid PGP signature".into()));
                 }
                 _ => {}
             }
