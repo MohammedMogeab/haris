@@ -1,1 +1,6 @@
 * text=auto eol=lf
+
+# RPM database fixtures
+crates/haris-rpmdb/tests/testdata/Packages binary
+crates/haris-rpmdb/tests/testdata/Packages.db binary
+*.sqlite binary

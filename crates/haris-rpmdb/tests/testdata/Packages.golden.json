@@ -1,0 +1,44 @@
+[
+ {
+  "epoch": null,
+  "name": "libuuid",
+  "version": "2.32.1",
+  "release": "42.el8_8",
+  "arch": "x86_64",
+  "source_rpm": "util-linux-2.32.1-42.el8_8.src.rpm",
+  "size": 35104,
+  "license": "BSD",
+  "vendor": "Red Hat, Inc.",
+  "modularity_label": "",
+  "summary": "Universally unique ID library",
+  "sig_md5": "c1e561f13d39aee443a1f00258fba000",
+  "provides": [
+   "libuuid",
+   "libuuid(x86-64)",
+   "libuuid.so.1()(64bit)",
+   "libuuid.so.1(UUIDD_PRIVATE)(64bit)",
+   "libuuid.so.1(UUID_1.0)(64bit)",
+   "libuuid.so.1(UUID_2.20)(64bit)",
+   "libuuid.so.1(UUID_2.31)(64bit)"
+  ],
+  "requires": [
+   "/sbin/ldconfig",
+   "/sbin/ldconfig",
+   "ld-linux-x86-64.so.2()(64bit)",
+   "ld-linux-x86-64.so.2(GLIBC_2.3)(64bit)",
+   "libc.so.6()(64bit)",
+   "libc.so.6(GLIBC_2.14)(64bit)",
+   "libc.so.6(GLIBC_2.2.5)(64bit)",
+   "libc.so.6(GLIBC_2.25)(64bit)",
+   "libc.so.6(GLIBC_2.28)(64bit)",
+   "libc.so.6(GLIBC_2.3)(64bit)",
+   "libc.so.6(GLIBC_2.3.4)(64bit)",
+   "libc.so.6(GLIBC_2.4)(64bit)",
+   "rpmlib(CompressedFileNames)",
+   "rpmlib(FileDigests)",
+   "rpmlib(PayloadFilesHavePrefix)",
+   "rpmlib(PayloadIsXz)",
+   "rtld(GNU_HASH)"
+  ]
+ }
+]
