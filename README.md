@@ -9,7 +9,7 @@ This repository holds the core of the engine. It is in early development.
 | Crate | Purpose | Status |
 |---|---|---|
 | `haris-types` | Shared data model: packages, dependencies, locations | Usable |
-| `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet), npm, PEP 440 (Python) and semver done |
+| `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet), npm, PEP 440 (Python), semver, Debian, RPM and Alpine done |
 | `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `Pipfile.lock`, `poetry.lock`, `uv.lock` done |
 | `haris-detect` | Decides whether a package version is affected by an advisory | Generic, npm and PEP 440 comparers done |
 | `haris-licensing` | Licence string handling | Licence splitting done |
