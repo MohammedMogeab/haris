@@ -1,0 +1,102 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "urllib3",
+      "version": "1.24.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          65,
+          71
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "certifi",
+      "version": "2019.3.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          19,
+          25
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "chardet",
+      "version": "3.0.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          32
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "idna",
+      "version": "2.8",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          33,
+          39
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "pyyaml",
+      "version": "5.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          40,
+          56
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "requests",
+      "version": "2.21.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          57,
+          64
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

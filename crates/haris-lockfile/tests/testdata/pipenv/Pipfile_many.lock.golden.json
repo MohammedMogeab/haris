@@ -1,0 +1,390 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "botocore",
+      "version": "1.12.137",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          27,
+          34
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "colorama",
+      "version": "0.3.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          49,
+          55
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "framework",
+      "version": "0.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          80,
+          86
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "requests",
+      "version": "2.21.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          182,
+          189
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "sqlparse",
+      "version": "0.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          230,
+          236
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "urllib3",
+      "version": "1.24.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          237,
+          244
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "chardet",
+      "version": "3.0.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          42,
+          48
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "django",
+      "version": "2.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          56,
+          63
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "idna",
+      "version": "2.8",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          87,
+          93
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "pyasn1",
+      "version": "0.4.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          142,
+          149
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "python-dateutil",
+      "version": "2.8.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          150,
+          157
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "pytz",
+      "version": "2019.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          158,
+          164
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "rsa",
+      "version": "3.4.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          190,
+          196
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "simplejson",
+      "version": "3.16.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          204,
+          221
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "awscli",
+      "version": "1.16.147",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          19,
+          26
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "docutils",
+      "version": "0.14",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          72,
+          79
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "jmespath",
+      "version": "0.9.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          102,
+          108
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "markupsafe",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          109,
+          141
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "s3transfer",
+      "version": "0.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          197,
+          203
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "six",
+      "version": "1.12.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          222,
+          229
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "certifi",
+      "version": "2019.3.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          35,
+          41
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "djangorestframework",
+      "version": "3.9.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          64,
+          71
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "jinja2",
+      "version": "2.10.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          94,
+          101
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "pyyaml",
+      "version": "3.13",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          165,
+          181
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}
