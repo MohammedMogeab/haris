@@ -39,7 +39,7 @@ fn table_report_and_exit_code_1_when_vulnerable() {
 
     assert_eq!(out.status.code(), Some(1), "stdout:\n{stdout}");
     assert!(stdout.starts_with(
-        "Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages (4 advisory matches)."
+        "Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages with 4 vulnerabilities."
     ));
     let expected_sections = [
         "api/Cargo.lock (cargo)",
@@ -54,6 +54,11 @@ fn table_report_and_exit_code_1_when_vulnerable() {
     assert!(!stdout.contains("node_modules"));
     assert!(!stdout.contains("HARIS-TEST-0004"));
     assert!(!stdout.contains("HARIS-TEST-0005"));
+    // Advisories that alias each other are reported once, with both IDs.
+    assert!(
+        stdout.contains("HARIS-TEST-0001, HARIS-TEST-0006"),
+        "{stdout}"
+    );
 }
 
 #[test]
@@ -184,4 +189,16 @@ fn scans_a_single_lockfile() {
         "{stdout}"
     );
     assert!(stdout.contains("regex"));
+}
+
+#[test]
+fn exit_code_2_on_an_unsupported_file_name() {
+    let file = fixtures().join("advisories.json");
+    let out = haris(&["scan", &path_arg(&file), "--advisories", &path_arg(&file)]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(
+        String::from_utf8(out.stderr)
+            .unwrap()
+            .contains("not a supported lockfile name")
+    );
 }
