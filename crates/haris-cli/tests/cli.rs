@@ -386,3 +386,65 @@ fn ubuntu_releases_without_standard_advisories_use_ubuntu_pro() {
             .all(|(_, v, id)| v == "7.47.0-1ubuntu2.19" && id == "UBUNTU-CVE-2022-32221")
     );
 }
+
+fn scan_rpm(dir: &str) -> (Option<i32>, serde_json::Value) {
+    let root = fixtures().join(dir);
+    let advisories = fixtures().join("rpm-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    (
+        out.status.code(),
+        serde_json::from_slice(&out.stdout).unwrap(),
+    )
+}
+
+fn owned(rows: &[(&str, &str, &str)]) -> Vec<(String, String, String)> {
+    rows.iter()
+        .map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()))
+        .collect()
+}
+
+#[test]
+fn scans_installed_rocky_packages() {
+    // Real advisories: 7.76.1-40.el9_8.4 is older than the RLSA-2026:55439 fix
+    // (40.el9_8.5) but newer than the RLSA-2026:1350 one (35.el9_7.3).
+    let (code, report) = scan_rpm("rootfs-rocky");
+    assert_eq!(code, Some(1));
+    assert_eq!(report["os"]["family"], "rocky");
+    assert_eq!(
+        findings(&report),
+        owned(&[("curl", "7.76.1-40.el9_8.4", "RLSA-2026:55439")])
+    );
+}
+
+#[test]
+fn red_hat_advisories_from_all_repositories_of_a_release_apply() {
+    // The advisories list `Red Hat:enterprise_linux:9::baseos`.
+    let (code, report) = scan_rpm("rootfs-rhel");
+    assert_eq!(code, Some(1));
+    assert_eq!(
+        findings(&report),
+        owned(&[
+            ("curl", "7.76.1-40.el9_8.4", "RHSA-2026:55439"),
+            ("libcurl", "7.76.1-40.el9_8.4", "RHSA-2026:55439"),
+        ])
+    );
+}
+
+#[test]
+fn os_packages_without_advisories_are_reported_as_not_checked() {
+    let (code, report) = scan_rpm("rootfs-amazon");
+    assert_eq!(code, Some(0));
+    assert_eq!(report["os"]["family"], "amazon");
+    assert_eq!(report["packages"], 3);
+    assert_eq!(
+        report["unchecked"],
+        serde_json::json!(["var/lib/rpm/rpmdb.sqlite"])
+    );
+}
