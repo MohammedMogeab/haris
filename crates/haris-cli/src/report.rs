@@ -31,7 +31,7 @@ pub fn table(report: &Report, root: &Path) -> String {
         .collect();
     let _ = writeln!(
         out,
-        "Scanned {} and {}. Found {} ({}).",
+        "Scanned {} and {}. Found {} with {}.",
         plural(report.lockfiles.len(), "lockfile", "lockfiles"),
         plural(report.packages, "package", "packages"),
         plural(
@@ -39,7 +39,7 @@ pub fn table(report: &Report, root: &Path) -> String {
             "vulnerable package",
             "vulnerable packages"
         ),
-        plural(report.findings.len(), "advisory match", "advisory matches"),
+        plural(report.findings.len(), "vulnerability", "vulnerabilities"),
     );
 
     let mut current: Option<&Path> = None;
@@ -105,7 +105,7 @@ fn row(f: &Finding) -> [String; 6] {
     [
         package,
         f.version.clone(),
-        f.advisory_id.clone(),
+        f.advisory_ids.join(", "),
         f.severity.clone().unwrap_or_else(|| "-".into()),
         if f.fixed.is_empty() {
             "-".into()
@@ -131,6 +131,7 @@ pub fn json(report: &Report, root: &Path) -> String {
                 "relationship": f.relationship,
                 "line": f.line,
                 "advisory": f.advisory_id,
+                "advisories": f.advisory_ids,
                 "aliases": f.aliases,
                 "summary": f.summary,
                 "severity": f.severity,

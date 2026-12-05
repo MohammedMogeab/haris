@@ -24,7 +24,12 @@ pub struct Finding {
     pub relationship: String,
     /// First line of the package's entry in the lockfile, when known.
     pub line: Option<usize>,
+    /// The advisory ID shown first (the alphabetically first of `advisory_ids`).
     pub advisory_id: String,
+    /// Every advisory reported for this package that describes the same vulnerability
+    /// (their IDs or aliases overlap), e.g. a GHSA and a RUSTSEC entry.
+    pub advisory_ids: Vec<String>,
+    /// Other identifiers of the vulnerability, such as CVE IDs.
     pub aliases: Vec<String>,
     pub summary: String,
     pub severity: Option<String>,
@@ -117,6 +122,7 @@ impl<'a> Index<'a> {
 
 /// Scans `root` (a directory or a single lockfile) against `advisories`.
 pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
+    check_root(root)?;
     let lockfiles = find_lockfiles(root)?;
     let index = Index::new(advisories);
     let mut report = Report::default();
@@ -164,6 +170,7 @@ pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
                     relationship: pkg.relationship.to_string(),
                     line: pkg.locations.first().map(|l| l.start_line),
                     advisory_id: adv.id.clone(),
+                    advisory_ids: vec![adv.id.clone()],
                     aliases: adv.aliases.clone(),
                     summary: adv.summary.clone(),
                     severity: adv.severity.clone(),
@@ -173,6 +180,7 @@ pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
         }
     }
     report.lockfiles = lockfiles;
+    report.findings = merge_aliases(std::mem::take(&mut report.findings));
     report.findings.sort_by(|a, b| {
         (&a.lockfile, &a.package, &a.version, &a.advisory_id).cmp(&(
             &b.lockfile,
@@ -182,4 +190,63 @@ pub fn scan(root: &Path, advisories: &[Advisory]) -> std::io::Result<Report> {
         ))
     });
     Ok(report)
+}
+
+/// Merges findings for the same package whose advisories describe the same vulnerability,
+/// i.e. whose IDs and aliases overlap.
+fn merge_aliases(findings: Vec<Finding>) -> Vec<Finding> {
+    let mut out: Vec<Finding> = Vec::new();
+    for f in findings {
+        let names = |x: &Finding| -> BTreeSet<String> {
+            x.advisory_ids.iter().chain(&x.aliases).cloned().collect()
+        };
+        let mine = names(&f);
+        let same = out.iter().position(|o| {
+            o.lockfile == f.lockfile
+                && o.package == f.package
+                && o.version == f.version
+                && !names(o).is_disjoint(&mine)
+        });
+        match same {
+            None => out.push(f),
+            Some(i) => {
+                let o = &mut out[i];
+                o.advisory_ids.extend(f.advisory_ids);
+                o.advisory_ids.sort();
+                o.advisory_ids.dedup();
+                o.advisory_id = o.advisory_ids[0].clone();
+                o.aliases.extend(f.aliases);
+                o.aliases.sort();
+                o.aliases.dedup();
+                o.aliases.retain(|a| !o.advisory_ids.contains(a));
+                if o.severity.is_none() {
+                    o.severity = f.severity;
+                }
+                if o.summary.is_empty() {
+                    o.summary = f.summary;
+                }
+                o.fixed.extend(f.fixed);
+                o.fixed.sort();
+                o.fixed.dedup();
+            }
+        }
+    }
+    out
+}
+
+/// Fails if `root` is a file whose name is not a supported lockfile.
+pub fn check_root(root: &Path) -> std::io::Result<()> {
+    if root.is_file()
+        && root
+            .file_name()
+            .and_then(|n| n.to_str())
+            .and_then(LockfileKind::from_file_name)
+            .is_none()
+    {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "not a supported lockfile name (composer.lock, Cargo.lock, package-lock.json,              yarn.lock, pnpm-lock.yaml)",
+        ));
+    }
+    Ok(())
 }
