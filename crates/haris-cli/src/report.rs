@@ -1,0 +1,158 @@
+//! Formats a scan report as a table or JSON.
+
+use std::fmt::Write;
+use std::path::Path;
+
+use serde_json::json;
+
+use crate::scan::{Finding, Report};
+
+/// Shows `path` relative to `root` with forward slashes.
+fn display_path(path: &Path, root: &Path) -> String {
+    let rel = path
+        .strip_prefix(root)
+        .ok()
+        .filter(|r| !r.as_os_str().is_empty())
+        .unwrap_or(path);
+    rel.to_string_lossy().replace('\\', "/")
+}
+
+fn plural(n: usize, one: &str, many: &str) -> String {
+    format!("{n} {}", if n == 1 { one } else { many })
+}
+
+/// A plain-text report: a summary line, then a table per lockfile with findings.
+pub fn table(report: &Report, root: &Path) -> String {
+    let mut out = String::new();
+    let vulnerable: std::collections::BTreeSet<_> = report
+        .findings
+        .iter()
+        .map(|f| (&f.lockfile, &f.package, &f.version))
+        .collect();
+    let _ = writeln!(
+        out,
+        "Scanned {} and {}. Found {} ({}).",
+        plural(report.lockfiles.len(), "lockfile", "lockfiles"),
+        plural(report.packages, "package", "packages"),
+        plural(
+            vulnerable.len(),
+            "vulnerable package",
+            "vulnerable packages"
+        ),
+        plural(report.findings.len(), "advisory match", "advisory matches"),
+    );
+
+    let mut current: Option<&Path> = None;
+    let mut rows: Vec<[String; 6]> = Vec::new();
+    let flush = |out: &mut String, rows: &mut Vec<[String; 6]>| {
+        if rows.is_empty() {
+            return;
+        }
+        let header = [
+            "PACKAGE",
+            "INSTALLED",
+            "ADVISORY",
+            "SEVERITY",
+            "FIXED IN",
+            "LINE",
+        ];
+        let mut widths = header.map(str::len);
+        for r in rows.iter() {
+            for (w, c) in widths.iter_mut().zip(r) {
+                *w = (*w).max(c.chars().count());
+            }
+        }
+        let line = |cells: &[String; 6]| {
+            let mut s = String::from("  ");
+            for (i, (c, w)) in cells.iter().zip(widths).enumerate() {
+                let gap = if i == 0 { "" } else { "  " };
+                let _ = write!(s, "{gap}{c:<w$}");
+            }
+            s.trim_end().to_string()
+        };
+        let _ = writeln!(out, "{}", line(&header.map(String::from)));
+        for r in rows.drain(..) {
+            let _ = writeln!(out, "{}", line(&r));
+        }
+    };
+    for f in &report.findings {
+        if current != Some(f.lockfile.as_path()) {
+            flush(&mut out, &mut rows);
+            let _ = writeln!(out, "\n{} ({})", display_path(&f.lockfile, root), f.kind);
+            current = Some(&f.lockfile);
+        }
+        rows.push(row(f));
+    }
+    flush(&mut out, &mut rows);
+
+    for e in &report.errors {
+        let _ = writeln!(
+            out,
+            "\nerror: {}: {}",
+            display_path(&e.lockfile, root),
+            e.message
+        );
+    }
+    out
+}
+
+fn row(f: &Finding) -> [String; 6] {
+    let package = if f.dev {
+        format!("{} (dev)", f.package)
+    } else {
+        f.package.clone()
+    };
+    [
+        package,
+        f.version.clone(),
+        f.advisory_id.clone(),
+        f.severity.clone().unwrap_or_else(|| "-".into()),
+        if f.fixed.is_empty() {
+            "-".into()
+        } else {
+            f.fixed.join(", ")
+        },
+        f.line.map_or_else(|| "-".into(), |l| l.to_string()),
+    ]
+}
+
+/// A machine-readable report.
+pub fn json(report: &Report, root: &Path) -> String {
+    let findings: Vec<_> = report
+        .findings
+        .iter()
+        .map(|f| {
+            json!({
+                "lockfile": display_path(&f.lockfile, root),
+                "type": f.kind.as_str(),
+                "package": f.package,
+                "version": f.version,
+                "dev": f.dev,
+                "relationship": f.relationship,
+                "line": f.line,
+                "advisory": f.advisory_id,
+                "aliases": f.aliases,
+                "summary": f.summary,
+                "severity": f.severity,
+                "fixed": f.fixed,
+            })
+        })
+        .collect();
+    let errors: Vec<_> = report
+        .errors
+        .iter()
+        .map(|e| json!({ "lockfile": display_path(&e.lockfile, root), "message": e.message }))
+        .collect();
+    let lockfiles: Vec<_> = report
+        .lockfiles
+        .iter()
+        .map(|l| display_path(&l.path, root))
+        .collect();
+    let value = json!({
+        "lockfiles": lockfiles,
+        "packages": report.packages,
+        "findings": findings,
+        "errors": errors,
+    });
+    serde_json::to_string_pretty(&value).expect("serializable") + "\n"
+}
