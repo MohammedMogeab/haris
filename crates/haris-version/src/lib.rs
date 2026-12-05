@@ -1,5 +1,6 @@
 //! Version parsing and comparison for every supported ecosystem.
 
+pub mod apk;
 pub mod deb;
 pub mod generic;
 pub mod npm;
