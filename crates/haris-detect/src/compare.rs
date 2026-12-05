@@ -1,7 +1,7 @@
 //! Decides whether an installed version is affected by an advisory.
 
 use haris_version::generic::{BuildMetadataOrder, Constraints, Version};
-use haris_version::npm;
+use haris_version::{npm, pep440};
 
 /// The version ranges of one advisory for one package.
 ///
@@ -123,6 +123,42 @@ impl NpmComparer {
 }
 
 impl Comparer for NpmComparer {
+    fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
+        is_vulnerable(version, advisory, |v, c| self.matches(v, c))
+    }
+}
+
+/// Comparer for Python packages (PEP 440). Pre-releases are matched against every range.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Pep440Comparer {
+    allow_local_specifier: bool,
+}
+
+impl Pep440Comparer {
+    pub fn new() -> Self {
+        Pep440Comparer::default()
+    }
+
+    /// Allows local labels in advisory ranges (`>= 4.2.8+sp1, < 4.2.8+sp999`) and
+    /// compares local labels strictly.
+    pub fn with_local_specifiers() -> Self {
+        Pep440Comparer {
+            allow_local_specifier: true,
+        }
+    }
+
+    fn matches(&self, version: &str, constraint: &str) -> Option<bool> {
+        let v = pep440::Version::parse(version).ok()?;
+        let options = pep440::Options {
+            include_pre_release: true,
+            allow_local_specifier: self.allow_local_specifier,
+        };
+        let c = pep440::Specifiers::parse_with(constraint, options).ok()?;
+        Some(c.check(&v))
+    }
+}
+
+impl Comparer for Pep440Comparer {
     fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
         is_vulnerable(version, advisory, |v, c| self.matches(v, c))
     }
@@ -376,6 +412,107 @@ mod tests {
                 meta,
                 "1.2.3+build.1",
                 adv(&[">=1.2.3+build.1, <1.2.3+build.2"], &["1.2.3+build.2"]),
+                true,
+            ),
+        ];
+        for (name, comparer, version, advisory, want) in cases {
+            assert_eq!(comparer.is_vulnerable(version, advisory), *want, "{name}");
+        }
+    }
+
+    #[test]
+    fn pep440_comparer_reference_cases() {
+        let plain = Pep440Comparer::new();
+        let local = Pep440Comparer::with_local_specifiers();
+        let cases: &[(&str, Pep440Comparer, &str, Advisory, bool)] = &[
+            (
+                "happy path",
+                plain,
+                "1.0.0",
+                adv(&["<=1.0"], &[">=1.1"]),
+                true,
+            ),
+            (
+                "no patch",
+                plain,
+                "1.2.3",
+                adv(&["<=99.999.99999"], &["<0.0.0"]),
+                true,
+            ),
+            (
+                "no patch with wildcard",
+                plain,
+                "1.2.3",
+                adv(&["*"], &[]),
+                true,
+            ),
+            (
+                "pre-release",
+                plain,
+                "1.2.3a1",
+                adv(&["<=1.2.2"], &[">=1.2.2"]),
+                false,
+            ),
+            (
+                "multiple constraints",
+                plain,
+                "2.0.0",
+                adv(
+                    &[
+                        ">=1.7.0 <1.7.16",
+                        ">=1.8.0 <1.8.8",
+                        ">=2.0.0 <2.0.8",
+                        ">=3.0.0b1 <3.0.0b7",
+                    ],
+                    &[
+                        ">=3.0.0b7",
+                        ">=2.0.8 <3.0.0b1",
+                        ">=1.8.8 <2.0.0",
+                        ">=1.7.16 <1.8.0",
+                    ],
+                ),
+                true,
+            ),
+            (
+                "exact versions",
+                plain,
+                "2.1.0.post1",
+                adv(&["2.1.0.post1", "2.0.0"], &[">=2.1.1"]),
+                true,
+            ),
+            (
+                "invalid version",
+                plain,
+                "1.2..4",
+                adv(&["<1.0.0"], &[]),
+                false,
+            ),
+            (
+                "invalid constraint",
+                plain,
+                "1.2.4",
+                adv(&["!1.0.0"], &[]),
+                false,
+            ),
+            (
+                "local label ignored by default",
+                plain,
+                "4.2.8+sp1",
+                adv(&["== 4.2.8"], &["== 4.2.9"]),
+                true,
+            ),
+            (
+                "local specifiers: patched local version",
+                local,
+                "4.2.8+sp999",
+                adv(&[">= 4.2.8+sp1, < 4.2.8+sp999"], &["4.2.8+sp999"]),
+                false,
+            ),
+            (
+                "local specifiers: vulnerable local version",
+                local,
+                "4.2.8+sp1",
+                adv(&[">= 4.2.8+sp1, < 4.2.8+sp999"], &["4.2.8+sp999"]),
                 true,
             ),
         ];
