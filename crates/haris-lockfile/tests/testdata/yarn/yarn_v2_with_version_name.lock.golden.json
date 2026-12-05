@@ -1,0 +1,27 @@
+{
+  "patterns": {
+    "version-compare@1.0.0": [
+      "version-compare@^1.0.0"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "version-compare@1.0.0",
+      "name": "version-compare",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          8,
+          12
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

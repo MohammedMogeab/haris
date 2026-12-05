@@ -146,7 +146,11 @@ fn match_chunk<'a>(mut chunk: &[u8], mut s: &'a [u8]) -> Result<(&'a [u8], bool)
             }
         }
     }
-    if failed { Ok((&[], false)) } else { Ok((s, true)) }
+    if failed {
+        Ok((&[], false))
+    } else {
+        Ok((s, true))
+    }
 }
 
 /// Reads a possibly escaped character inside a character class.

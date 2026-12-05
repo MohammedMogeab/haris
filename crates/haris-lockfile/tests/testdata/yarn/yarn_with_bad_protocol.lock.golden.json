@@ -1,0 +1,27 @@
+{
+  "patterns": {
+    "jquery@3.4.1": [
+      "jquery@^3.4.1"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "jquery@3.4.1",
+      "name": "jquery",
+      "version": "3.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          7
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

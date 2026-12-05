@@ -1,0 +1,53 @@
+{
+  "patterns": {
+    "debug@4.3.4": [
+      "debug@4.3.4"
+    ],
+    "ms@2.1.2": [
+      "ms@2.1.2"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "debug@4.3.4",
+      "name": "debug",
+      "version": "4.3.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          16,
+          26
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.1.2",
+      "name": "ms",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          28,
+          33
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "debug@4.3.4",
+      "depends_on": [
+        "ms@2.1.2"
+      ]
+    }
+  ]
+}

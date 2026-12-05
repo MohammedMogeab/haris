@@ -1,0 +1,161 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "debug@2.5.2",
+      "name": "debug",
+      "version": "2.5.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          39,
+          46
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/debug/-/debug-2.5.2.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "function1",
+      "name": "function1",
+      "version": "",
+      "dev": false,
+      "licenses": [
+        "ISC"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          18,
+          23
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "functions/func1"
+        ]
+      ]
+    },
+    {
+      "id": "nested_func@1.0.0",
+      "name": "nested_func",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [
+        "ISC"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          24,
+          30
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "functions/nested_func"
+        ]
+      ]
+    },
+    {
+      "id": "debug@2.6.9",
+      "name": "debug",
+      "version": "2.6.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          31,
+          38
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "ms@0.7.2",
+      "name": "ms",
+      "version": "0.7.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          47,
+          51
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/ms/-/ms-0.7.2.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "ms@2.0.0",
+      "name": "ms",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          56,
+          60
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz"
+        ]
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "debug@2.5.2",
+      "depends_on": [
+        "ms@0.7.2"
+      ]
+    },
+    {
+      "id": "debug@2.6.9",
+      "depends_on": [
+        "ms@2.0.0"
+      ]
+    },
+    {
+      "id": "function1",
+      "depends_on": [
+        "nested_func@1.0.0"
+      ]
+    },
+    {
+      "id": "nested_func@1.0.0",
+      "depends_on": [
+        "debug@2.6.9"
+      ]
+    }
+  ]
+}

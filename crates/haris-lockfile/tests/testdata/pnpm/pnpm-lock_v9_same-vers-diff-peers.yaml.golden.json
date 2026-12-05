@@ -1,0 +1,126 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "jest-config@30.0.3(@types/node@24.0.7)(babel-plugin-macros@3.1.0)",
+      "name": "jest-config",
+      "version": "30.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jest-runner@27.5.1",
+      "name": "jest-runner",
+      "version": "27.5.1",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jest-pnp-resolver@1.2.3(jest-resolve@27.5.1)",
+      "name": "jest-pnp-resolver",
+      "version": "1.2.3",
+      "dev": true,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jest-pnp-resolver@1.2.3(jest-resolve@30.0.2)",
+      "name": "jest-pnp-resolver",
+      "version": "1.2.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jest-resolve@27.5.1",
+      "name": "jest-resolve",
+      "version": "27.5.1",
+      "dev": true,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jest-resolve@30.0.2",
+      "name": "jest-resolve",
+      "version": "30.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jest-runner@30.0.3",
+      "name": "jest-runner",
+      "version": "30.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "jest-config@30.0.3(@types/node@24.0.7)(babel-plugin-macros@3.1.0)",
+      "depends_on": [
+        "jest-runner@30.0.3"
+      ]
+    },
+    {
+      "id": "jest-pnp-resolver@1.2.3(jest-resolve@27.5.1)",
+      "depends_on": [
+        "jest-resolve@27.5.1"
+      ]
+    },
+    {
+      "id": "jest-pnp-resolver@1.2.3(jest-resolve@30.0.2)",
+      "depends_on": [
+        "jest-resolve@30.0.2"
+      ]
+    },
+    {
+      "id": "jest-resolve@27.5.1",
+      "depends_on": [
+        "jest-pnp-resolver@1.2.3(jest-resolve@27.5.1)"
+      ]
+    },
+    {
+      "id": "jest-resolve@30.0.2",
+      "depends_on": [
+        "jest-pnp-resolver@1.2.3(jest-resolve@30.0.2)"
+      ]
+    },
+    {
+      "id": "jest-runner@27.5.1",
+      "depends_on": [
+        "jest-pnp-resolver@1.2.3(jest-resolve@27.5.1)"
+      ]
+    },
+    {
+      "id": "jest-runner@30.0.3",
+      "depends_on": [
+        "jest-pnp-resolver@1.2.3(jest-resolve@30.0.2)"
+      ]
+    }
+  ]
+}

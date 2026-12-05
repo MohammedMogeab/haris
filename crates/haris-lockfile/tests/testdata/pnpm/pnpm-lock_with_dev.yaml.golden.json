@@ -1,0 +1,97 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "react@18.1.0",
+      "name": "react",
+      "version": "18.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "redux@4.2.0",
+      "name": "redux",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "@babel/runtime@7.18.3",
+      "name": "@babel/runtime",
+      "version": "7.18.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "js-tokens@4.0.0",
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "loose-envify@1.4.0",
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "regenerator-runtime@0.13.9",
+      "name": "regenerator-runtime",
+      "version": "0.13.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "@babel/runtime@7.18.3",
+      "depends_on": [
+        "regenerator-runtime@0.13.9"
+      ]
+    },
+    {
+      "id": "loose-envify@1.4.0",
+      "depends_on": [
+        "js-tokens@4.0.0"
+      ]
+    },
+    {
+      "id": "react@18.1.0",
+      "depends_on": [
+        "loose-envify@1.4.0"
+      ]
+    },
+    {
+      "id": "redux@4.2.0",
+      "depends_on": [
+        "@babel/runtime@7.18.3"
+      ]
+    }
+  ]
+}

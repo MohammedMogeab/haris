@@ -1,0 +1,53 @@
+{
+  "patterns": {
+    "es-toolkit@1.47.0": [
+      "es-toolkit@1.47.0"
+    ],
+    "ms@2.1.2": [
+      "ms@2.1.2"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "es-toolkit@1.47.0",
+      "name": "es-toolkit",
+      "version": "1.47.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          16,
+          30
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.1.2",
+      "name": "ms",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          32,
+          37
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "es-toolkit@1.47.0",
+      "depends_on": [
+        "ms@2.1.2"
+      ]
+    }
+  ]
+}

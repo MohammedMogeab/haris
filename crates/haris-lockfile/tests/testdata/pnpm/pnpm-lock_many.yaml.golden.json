@@ -1,0 +1,797 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "chalk@5.0.1",
+      "name": "chalk",
+      "version": "5.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "commander@9.3.0",
+      "name": "commander",
+      "version": "9.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "react@18.1.0",
+      "name": "react",
+      "version": "18.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "redux@4.2.0",
+      "name": "redux",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "request@2.88.2",
+      "name": "request",
+      "version": "2.88.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "@babel/runtime@7.18.3",
+      "name": "@babel/runtime",
+      "version": "7.18.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ajv@6.12.6",
+      "name": "ajv",
+      "version": "6.12.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "asn1@0.2.6",
+      "name": "asn1",
+      "version": "0.2.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "assert-plus@1.0.0",
+      "name": "assert-plus",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "asynckit@0.4.0",
+      "name": "asynckit",
+      "version": "0.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "aws-sign2@0.7.0",
+      "name": "aws-sign2",
+      "version": "0.7.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "aws4@1.11.0",
+      "name": "aws4",
+      "version": "1.11.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "bcrypt-pbkdf@1.0.2",
+      "name": "bcrypt-pbkdf",
+      "version": "1.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "caseless@0.12.0",
+      "name": "caseless",
+      "version": "0.12.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "combined-stream@1.0.8",
+      "name": "combined-stream",
+      "version": "1.0.8",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "core-util-is@1.0.2",
+      "name": "core-util-is",
+      "version": "1.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "dashdash@1.14.1",
+      "name": "dashdash",
+      "version": "1.14.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "delayed-stream@1.0.0",
+      "name": "delayed-stream",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ecc-jsbn@0.1.2",
+      "name": "ecc-jsbn",
+      "version": "0.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "extend@3.0.2",
+      "name": "extend",
+      "version": "3.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "extsprintf@1.3.0",
+      "name": "extsprintf",
+      "version": "1.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "fast-deep-equal@3.1.3",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "fast-json-stable-stringify@2.1.0",
+      "name": "fast-json-stable-stringify",
+      "version": "2.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "forever-agent@0.6.1",
+      "name": "forever-agent",
+      "version": "0.6.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "form-data@2.3.3",
+      "name": "form-data",
+      "version": "2.3.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "getpass@0.1.7",
+      "name": "getpass",
+      "version": "0.1.7",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "har-schema@2.0.0",
+      "name": "har-schema",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "har-validator@5.1.5",
+      "name": "har-validator",
+      "version": "5.1.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "http-signature@1.2.0",
+      "name": "http-signature",
+      "version": "1.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "is-typedarray@1.0.0",
+      "name": "is-typedarray",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "isstream@0.1.2",
+      "name": "isstream",
+      "version": "0.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "js-tokens@4.0.0",
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jsbn@0.1.1",
+      "name": "jsbn",
+      "version": "0.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "json-schema@0.4.0",
+      "name": "json-schema",
+      "version": "0.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "json-schema-traverse@0.4.1",
+      "name": "json-schema-traverse",
+      "version": "0.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "json-stringify-safe@5.0.1",
+      "name": "json-stringify-safe",
+      "version": "5.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jsprim@1.4.2",
+      "name": "jsprim",
+      "version": "1.4.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "loose-envify@1.4.0",
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "mime-db@1.52.0",
+      "name": "mime-db",
+      "version": "1.52.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "mime-types@2.1.35",
+      "name": "mime-types",
+      "version": "2.1.35",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "oauth-sign@0.9.0",
+      "name": "oauth-sign",
+      "version": "0.9.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "performance-now@2.1.0",
+      "name": "performance-now",
+      "version": "2.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "psl@1.8.0",
+      "name": "psl",
+      "version": "1.8.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "punycode@2.1.1",
+      "name": "punycode",
+      "version": "2.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "qs@6.5.3",
+      "name": "qs",
+      "version": "6.5.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "regenerator-runtime@0.13.9",
+      "name": "regenerator-runtime",
+      "version": "0.13.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "safe-buffer@5.2.1",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "safer-buffer@2.1.2",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "sshpk@1.17.0",
+      "name": "sshpk",
+      "version": "1.17.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "tough-cookie@2.5.0",
+      "name": "tough-cookie",
+      "version": "2.5.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "tunnel-agent@0.6.0",
+      "name": "tunnel-agent",
+      "version": "0.6.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "tweetnacl@0.14.5",
+      "name": "tweetnacl",
+      "version": "0.14.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "uri-js@4.4.1",
+      "name": "uri-js",
+      "version": "4.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "uuid@3.4.0",
+      "name": "uuid",
+      "version": "3.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "verror@1.10.0",
+      "name": "verror",
+      "version": "1.10.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "@babel/runtime@7.18.3",
+      "depends_on": [
+        "regenerator-runtime@0.13.9"
+      ]
+    },
+    {
+      "id": "ajv@6.12.6",
+      "depends_on": [
+        "fast-deep-equal@3.1.3",
+        "fast-json-stable-stringify@2.1.0",
+        "json-schema-traverse@0.4.1",
+        "uri-js@4.4.1"
+      ]
+    },
+    {
+      "id": "asn1@0.2.6",
+      "depends_on": [
+        "safer-buffer@2.1.2"
+      ]
+    },
+    {
+      "id": "bcrypt-pbkdf@1.0.2",
+      "depends_on": [
+        "tweetnacl@0.14.5"
+      ]
+    },
+    {
+      "id": "combined-stream@1.0.8",
+      "depends_on": [
+        "delayed-stream@1.0.0"
+      ]
+    },
+    {
+      "id": "dashdash@1.14.1",
+      "depends_on": [
+        "assert-plus@1.0.0"
+      ]
+    },
+    {
+      "id": "ecc-jsbn@0.1.2",
+      "depends_on": [
+        "jsbn@0.1.1",
+        "safer-buffer@2.1.2"
+      ]
+    },
+    {
+      "id": "form-data@2.3.3",
+      "depends_on": [
+        "asynckit@0.4.0",
+        "combined-stream@1.0.8",
+        "mime-types@2.1.35"
+      ]
+    },
+    {
+      "id": "getpass@0.1.7",
+      "depends_on": [
+        "assert-plus@1.0.0"
+      ]
+    },
+    {
+      "id": "har-validator@5.1.5",
+      "depends_on": [
+        "ajv@6.12.6",
+        "har-schema@2.0.0"
+      ]
+    },
+    {
+      "id": "http-signature@1.2.0",
+      "depends_on": [
+        "assert-plus@1.0.0",
+        "jsprim@1.4.2",
+        "sshpk@1.17.0"
+      ]
+    },
+    {
+      "id": "jsprim@1.4.2",
+      "depends_on": [
+        "assert-plus@1.0.0",
+        "extsprintf@1.3.0",
+        "json-schema@0.4.0",
+        "verror@1.10.0"
+      ]
+    },
+    {
+      "id": "loose-envify@1.4.0",
+      "depends_on": [
+        "js-tokens@4.0.0"
+      ]
+    },
+    {
+      "id": "mime-types@2.1.35",
+      "depends_on": [
+        "mime-db@1.52.0"
+      ]
+    },
+    {
+      "id": "react@18.1.0",
+      "depends_on": [
+        "loose-envify@1.4.0"
+      ]
+    },
+    {
+      "id": "redux@4.2.0",
+      "depends_on": [
+        "@babel/runtime@7.18.3"
+      ]
+    },
+    {
+      "id": "request@2.88.2",
+      "depends_on": [
+        "aws-sign2@0.7.0",
+        "aws4@1.11.0",
+        "caseless@0.12.0",
+        "combined-stream@1.0.8",
+        "extend@3.0.2",
+        "forever-agent@0.6.1",
+        "form-data@2.3.3",
+        "har-validator@5.1.5",
+        "http-signature@1.2.0",
+        "is-typedarray@1.0.0",
+        "isstream@0.1.2",
+        "json-stringify-safe@5.0.1",
+        "mime-types@2.1.35",
+        "oauth-sign@0.9.0",
+        "performance-now@2.1.0",
+        "qs@6.5.3",
+        "safe-buffer@5.2.1",
+        "tough-cookie@2.5.0",
+        "tunnel-agent@0.6.0",
+        "uuid@3.4.0"
+      ]
+    },
+    {
+      "id": "sshpk@1.17.0",
+      "depends_on": [
+        "asn1@0.2.6",
+        "assert-plus@1.0.0",
+        "bcrypt-pbkdf@1.0.2",
+        "dashdash@1.14.1",
+        "ecc-jsbn@0.1.2",
+        "getpass@0.1.7",
+        "jsbn@0.1.1",
+        "safer-buffer@2.1.2",
+        "tweetnacl@0.14.5"
+      ]
+    },
+    {
+      "id": "tough-cookie@2.5.0",
+      "depends_on": [
+        "psl@1.8.0",
+        "punycode@2.1.1"
+      ]
+    },
+    {
+      "id": "tunnel-agent@0.6.0",
+      "depends_on": [
+        "safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "id": "uri-js@4.4.1",
+      "depends_on": [
+        "punycode@2.1.1"
+      ]
+    },
+    {
+      "id": "verror@1.10.0",
+      "depends_on": [
+        "assert-plus@1.0.0",
+        "core-util-is@1.0.2",
+        "extsprintf@1.3.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "@babel/helper-string-parser@7.24.1",
+      "name": "@babel/helper-string-parser",
+      "version": "7.24.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "await-sleep@0.0.1",
+      "name": "await-sleep",
+      "version": "0.0.1",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "debug@https://github.com/debug-js/debug/tarball/4.3.5",
+      "name": "debug",
+      "version": "4.3.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "finalhandler@1.1.1",
+      "name": "finalhandler",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "is-negative@https://codeload.github.com/zkochan/is-negative/tar.gz/2fa0531ab04e300a24ef4fd7fb3a280eccb7ccc5",
+      "name": "is-negative",
+      "version": "2.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jquery@3.6.0",
+      "name": "jquery",
+      "version": "3.6.0",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "lodash@file:foo/bar/lodash.tgz",
+      "name": "lodash",
+      "version": "4.17.21",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.0.0",
+      "name": "ms",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "on-finished@2.3.0",
+      "name": "on-finished",
+      "version": "2.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "package1@file:package1",
+      "name": "package1",
+      "version": "",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "promise@8.1.0",
+      "name": "promise",
+      "version": "8.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "sleep-utils@1.0.3",
+      "name": "sleep-utils",
+      "version": "1.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "asap@2.0.6",
+      "name": "asap",
+      "version": "2.0.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "asynckit@https://github.com/alexindigo/asynckit/tarball/v0.4.0",
+      "name": "asynckit",
+      "version": "0.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "debug@4.3.4(supports-color@8.1.1)",
+      "name": "debug",
+      "version": "4.3.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ee-first@1.1.1",
+      "name": "ee-first",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "encodeurl@1.0.2",
+      "name": "encodeurl",
+      "version": "1.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "escape-html@1.0.3",
+      "name": "escape-html",
+      "version": "1.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.1.2",
+      "name": "ms",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "parseurl@1.3.3",
+      "name": "parseurl",
+      "version": "1.3.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "statuses@1.4.0",
+      "name": "statuses",
+      "version": "1.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "unpipe@1.0.0",
+      "name": "unpipe",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "debug@4.3.4(supports-color@8.1.1)",
+      "depends_on": [
+        "ms@2.0.0"
+      ]
+    },
+    {
+      "id": "debug@https://github.com/debug-js/debug/tarball/4.3.5",
+      "depends_on": [
+        "ms@2.1.2"
+      ]
+    },
+    {
+      "id": "finalhandler@1.1.1",
+      "depends_on": [
+        "encodeurl@1.0.2",
+        "escape-html@1.0.3",
+        "on-finished@2.3.0",
+        "parseurl@1.3.3",
+        "statuses@1.4.0",
+        "unpipe@1.0.0",
+        "debug@4.3.4(supports-color@8.1.1)"
+      ]
+    },
+    {
+      "id": "on-finished@2.3.0",
+      "depends_on": [
+        "ee-first@1.1.1"
+      ]
+    },
+    {
+      "id": "package1@file:package1",
+      "depends_on": [
+        "asynckit@https://github.com/alexindigo/asynckit/tarball/v0.4.0"
+      ]
+    },
+    {
+      "id": "promise@8.1.0",
+      "depends_on": [
+        "asap@2.0.6"
+      ]
+    }
+  ]
+}

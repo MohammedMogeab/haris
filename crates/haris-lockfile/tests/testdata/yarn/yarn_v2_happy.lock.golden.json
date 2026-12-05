@@ -1,0 +1,352 @@
+{
+  "patterns": {
+    "@types/color-name@1.1.1": [
+      "@types/color-name@^1.1.1"
+    ],
+    "abbrev@1.1.1": [
+      "abbrev@1"
+    ],
+    "ansi-styles@3.2.1": [
+      "ansi-styles@^3.2.0"
+    ],
+    "ansi-styles@4.2.1": [
+      "ansi-styles@^4.1.0"
+    ],
+    "assert-plus@1.0.0": [
+      "assert-plus@1.0.0",
+      "assert-plus@^1.0.0"
+    ],
+    "async@3.2.0": [
+      "async@^3.2.0"
+    ],
+    "color-convert@1.9.3": [
+      "color-convert@^1.9.0"
+    ],
+    "color-convert@2.0.1": [
+      "color-convert@^2.0.1"
+    ],
+    "color-name@1.1.3": [
+      "color-name@1.1.3"
+    ],
+    "color-name@1.1.4": [
+      "color-name@~1.1.4"
+    ],
+    "ipaddr.js@1.9.1": [
+      "ipaddr.js@1.9.1"
+    ],
+    "js-tokens@4.0.0": [
+      "js-tokens@^3.0.0 || ^4.0.0"
+    ],
+    "loose-envify@1.4.0": [
+      "loose-envify@^1.1.0",
+      "loose-envify@^1.4.0"
+    ],
+    "node-gyp@7.1.0": [
+      "node-gyp@latest"
+    ],
+    "once@1.4.0": [
+      "once@^1.3.0"
+    ],
+    "wrappy@1.0.2": [
+      "wrappy@1"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "@types/color-name@1.1.1",
+      "name": "@types/color-name",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          8,
+          13
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "abbrev@1.1.1",
+      "name": "abbrev",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          15,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ansi-styles@3.2.1",
+      "name": "ansi-styles",
+      "version": "3.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          22,
+          29
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ansi-styles@4.2.1",
+      "name": "ansi-styles",
+      "version": "4.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          31,
+          39
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "assert-plus@1.0.0",
+      "name": "assert-plus",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          41,
+          46
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "async@3.2.0",
+      "name": "async",
+      "version": "3.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          48,
+          53
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "color-convert@1.9.3",
+      "name": "color-convert",
+      "version": "1.9.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          63,
+          70
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "color-convert@2.0.1",
+      "name": "color-convert",
+      "version": "2.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          72,
+          79
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "color-name@1.1.3",
+      "name": "color-name",
+      "version": "1.1.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          81,
+          86
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "color-name@1.1.4",
+      "name": "color-name",
+      "version": "1.1.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          88,
+          93
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ipaddr.js@1.9.1",
+      "name": "ipaddr.js",
+      "version": "1.9.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          104,
+          109
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "js-tokens@4.0.0",
+      "name": "js-tokens",
+      "version": "4.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          111,
+          116
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "loose-envify@1.4.0",
+      "name": "loose-envify",
+      "version": "1.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          118,
+          127
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "node-gyp@7.1.0",
+      "name": "node-gyp",
+      "version": "7.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          129,
+          136
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "once@1.4.0",
+      "name": "once",
+      "version": "1.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          138,
+          145
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "wrappy@1.0.2",
+      "name": "wrappy",
+      "version": "1.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          147,
+          152
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "ansi-styles@3.2.1",
+      "depends_on": [
+        "color-convert@1.9.3"
+      ]
+    },
+    {
+      "id": "ansi-styles@4.2.1",
+      "depends_on": [
+        "@types/color-name@1.1.1",
+        "color-convert@2.0.1"
+      ]
+    },
+    {
+      "id": "color-convert@1.9.3",
+      "depends_on": [
+        "color-name@1.1.3"
+      ]
+    },
+    {
+      "id": "color-convert@2.0.1",
+      "depends_on": [
+        "color-name@1.1.4"
+      ]
+    },
+    {
+      "id": "loose-envify@1.4.0",
+      "depends_on": [
+        "js-tokens@4.0.0"
+      ]
+    },
+    {
+      "id": "once@1.4.0",
+      "depends_on": [
+        "wrappy@1.0.2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "testapp@1.0.0",
+      "name": "testapp",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          31
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "testapp"
+        ]
+      ]
+    },
+    {
+      "id": "lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          16,
+          21
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz"
+        ]
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "testapp@1.0.0",
+      "depends_on": [
+        "lodash@4.17.21"
+      ]
+    }
+  ]
+}

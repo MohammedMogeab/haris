@@ -1,0 +1,84 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "func1@1.0.0",
+      "name": "func1",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [
+        "ISC"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          15,
+          21
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "functions/func1"
+        ]
+      ]
+    },
+    {
+      "id": "debug@2.6.9",
+      "name": "debug",
+      "version": "2.6.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          22,
+          29
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "ms@2.0.0",
+      "name": "ms",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          34,
+          38
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz"
+        ]
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "debug@2.6.9",
+      "depends_on": [
+        "ms@2.0.0"
+      ]
+    },
+    {
+      "id": "func1@1.0.0",
+      "depends_on": [
+        "debug@2.6.9"
+      ]
+    }
+  ]
+}

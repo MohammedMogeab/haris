@@ -1,0 +1,27 @@
+{
+  "patterns": {
+    "jquery@3.6.0": [
+      "jquery@^3.6.0"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "jquery@3.6.0",
+      "name": "jquery",
+      "version": "3.6.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          4
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

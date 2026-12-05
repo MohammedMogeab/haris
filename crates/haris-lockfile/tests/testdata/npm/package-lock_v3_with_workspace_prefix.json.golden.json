@@ -1,0 +1,52 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "@acme/design-system@2.0.0",
+      "name": "@acme/design-system",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [
+        "ISC"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          29,
+          33
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "packages/ui-kit"
+        ]
+      ]
+    },
+    {
+      "id": "@acme/ui@1.0.0",
+      "name": "@acme/ui",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [
+        "ISC"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          24,
+          28
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "packages/ui"
+        ]
+      ]
+    }
+  ],
+  "dependencies": []
+}

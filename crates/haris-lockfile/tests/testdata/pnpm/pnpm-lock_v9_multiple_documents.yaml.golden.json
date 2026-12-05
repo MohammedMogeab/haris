@@ -1,0 +1,17 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "is-number@7.0.0",
+      "name": "is-number",
+      "version": "7.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,109 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "fsevents@1.2.9",
+      "name": "fsevents",
+      "version": "1.2.9",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          18,
+          37
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/fsevents/-/fsevents-1.2.9.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "minimist@0.0.8",
+      "name": "minimist",
+      "version": "0.0.8",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          38,
+          43
+        ],
+        [
+          68,
+          72
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/minimist/-/minimist-0.0.8.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "mkdirp@0.5.1",
+      "name": "mkdirp",
+      "version": "0.5.1",
+      "dev": true,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          44,
+          55
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "node-pre-gyp@0.12.0",
+      "name": "node-pre-gyp",
+      "version": "0.12.0",
+      "dev": true,
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          56,
+          67
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "fsevents@1.2.9",
+      "depends_on": [
+        "node-pre-gyp@0.12.0"
+      ]
+    },
+    {
+      "id": "mkdirp@0.5.1",
+      "depends_on": [
+        "minimist@0.0.8"
+      ]
+    },
+    {
+      "id": "node-pre-gyp@0.12.0",
+      "depends_on": [
+        "mkdirp@0.5.1"
+      ]
+    }
+  ]
+}

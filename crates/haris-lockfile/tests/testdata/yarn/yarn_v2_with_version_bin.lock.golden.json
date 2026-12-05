@@ -1,0 +1,27 @@
+{
+  "patterns": {
+    "versions@15.5.2": [
+      "versions@15.5.2"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "versions@15.5.2",
+      "name": "versions",
+      "version": "15.5.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          16,
+          23
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

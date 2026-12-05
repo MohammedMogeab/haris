@@ -1,0 +1,135 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          30,
+          36
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "winston-mail@2.0.0",
+      "name": "winston-mail",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          60,
+          74
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/winston-mail/-/winston-mail-2.0.0.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "mustache@2.3.2",
+      "name": "mustache",
+      "version": "2.3.2",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          18,
+          29
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/mustache/-/mustache-2.3.2.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "triple-beam@1.4.1",
+      "name": "triple-beam",
+      "version": "1.4.1",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          37,
+          46
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/triple-beam/-/triple-beam-1.4.1.tgz"
+        ]
+      ]
+    },
+    {
+      "id": "winston@3.17.0",
+      "name": "winston",
+      "version": "3.17.0",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          47,
+          59
+        ]
+      ],
+      "external_references": [
+        [
+          "other",
+          "https://registry.npmjs.org/winston/-/winston-3.17.0.tgz"
+        ]
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "winston-mail@2.0.0",
+      "depends_on": [
+        "mustache@2.3.2",
+        "winston@3.17.0"
+      ]
+    },
+    {
+      "id": "winston@3.17.0",
+      "depends_on": [
+        "triple-beam@1.4.1"
+      ]
+    }
+  ]
+}

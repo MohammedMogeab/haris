@@ -1,0 +1,72 @@
+{
+  "patterns": {
+    "asap@2.0.6": [
+      "asap@~2.0.6"
+    ],
+    "jquery@3.4.1": [
+      "jquery@^3.4.1"
+    ],
+    "promise@8.0.3": [
+      "promise@^8.0.3"
+    ]
+  },
+  "error": false,
+  "packages": [
+    {
+      "id": "asap@2.0.6",
+      "name": "asap",
+      "version": "2.0.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          8
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "jquery@3.4.1",
+      "name": "jquery",
+      "version": "3.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          10,
+          13
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "promise@8.0.3",
+      "name": "promise",
+      "version": "8.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          15,
+          20
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "promise@8.0.3",
+      "depends_on": [
+        "asap@2.0.6"
+      ]
+    }
+  ]
+}

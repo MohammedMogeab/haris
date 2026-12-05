@@ -1,0 +1,45 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "bundler@file:bundler-1.0.0.tgz",
+      "name": "bundler",
+      "version": "file:bundler-1.0.0.tgz",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.0.0",
+      "name": "ms",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          14,
+          18
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "bundler@file:bundler-1.0.0.tgz",
+      "depends_on": [
+        "ms@2.0.0"
+      ]
+    }
+  ]
+}
