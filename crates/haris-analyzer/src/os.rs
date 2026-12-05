@@ -1,0 +1,225 @@
+//! Detects the operating system of a file system: family (e.g. `debian`, `ubuntu`,
+//! `alpine`) and version.
+
+use std::path::Path;
+
+/// An operating system, e.g. family `debian`, name (version) `12.5`.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Os {
+    pub family: String,
+    pub name: String,
+}
+
+impl Os {
+    fn new(family: &str, name: &str) -> Os {
+        Os {
+            family: family.to_string(),
+            name: name.to_string(),
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.family.is_empty() && self.name.is_empty()
+    }
+
+    /// Merges a result from another file.
+    ///
+    /// A Debian or Red Hat result can be replaced by a more specific one (Ubuntu also ships
+    /// `/etc/debian_version`). Otherwise the first family is kept and the fullest version
+    /// wins (`7` → `7.9.2009`).
+    pub fn merge(&mut self, new: Os) {
+        if new.is_empty() {
+            return;
+        }
+        if (self.family == "redhat" || self.family == "debian") && !new.family.is_empty() {
+            *self = new;
+            return;
+        }
+        if self.family.is_empty() {
+            self.family = new.family.clone();
+        }
+        if self.name.is_empty()
+            || (self.family == new.family && new.name.starts_with(&format!("{}.", self.name)))
+        {
+            self.name = new.name;
+        }
+    }
+}
+
+/// The OS family for an `ID` in os-release, or `None` if unsupported.
+fn family_from_id(id: &str) -> Option<&'static str> {
+    Some(match id {
+        "activestate" => "activestate",
+        "rhel" => "redhat",
+        "centos" => "centos",
+        "rocky" => "rocky",
+        "almalinux" => "alma",
+        "ol" => "oracle",
+        "fedora" => "fedora",
+        "alpine" => "alpine",
+        "ubuntu" => "ubuntu",
+        "bottlerocket" => "bottlerocket",
+        "opensuse-tumbleweed" => "opensuse-tumbleweed",
+        "opensuse-leap" | "opensuse" => "opensuse-leap",
+        "sles" => "sles",
+        "sle-micro" | "sl-micro" | "sle-micro-rancher" => "slem",
+        "photon" => "photon",
+        "wolfi" => "wolfi",
+        "chainguard" => "chainguard",
+        "azurelinux" => "azurelinux",
+        "mariner" => "cbl-mariner",
+        "echo" => "echo",
+        "minimos" => "minimos",
+        "coreos" => "coreos",
+        _ => return None,
+    })
+}
+
+fn lines(text: &str) -> impl Iterator<Item = &str> {
+    text.split('\n').map(|l| l.strip_suffix('\r').unwrap_or(l))
+}
+
+/// Parses `/etc/os-release`. Debian is not identified here; see [`parse_debian_version`].
+pub fn parse_os_release(text: &str) -> Option<Os> {
+    let (mut id, mut name, mut version_id) = ("", "", "");
+    for line in lines(text) {
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        let value = value.trim().trim_matches(['"', '\'']);
+        match key.trim() {
+            "NAME" => name = value,
+            "ID" => id = value,
+            "VERSION_ID" => version_id = value,
+            _ => {}
+        }
+    }
+    let family = family_from_id(id)?;
+    if version_id.is_empty() {
+        return None;
+    }
+    let family = if family == "centos" && name == "CentOS Stream" {
+        "centos-stream"
+    } else {
+        family
+    };
+    Some(Os::new(family, version_id))
+}
+
+/// `/etc/debian_version`: the first line is the version (e.g. `12.5`, `bookworm/sid`).
+pub fn parse_debian_version(text: &str) -> Option<Os> {
+    first_line(text).map(|l| Os::new("debian", l))
+}
+
+/// `/etc/alpine-release`: the first line is the version (e.g. `3.19.1`).
+pub fn parse_alpine_release(text: &str) -> Option<Os> {
+    first_line(text).map(|l| Os::new("alpine", l))
+}
+
+/// `/etc/lsb-release` on Ubuntu: `DISTRIB_RELEASE` after `DISTRIB_ID=Ubuntu`.
+pub fn parse_lsb_release(text: &str) -> Option<Os> {
+    let mut is_ubuntu = false;
+    for line in lines(text) {
+        if line == "DISTRIB_ID=Ubuntu" {
+            is_ubuntu = true;
+        } else if is_ubuntu && let Some(v) = line.strip_prefix("DISTRIB_RELEASE=") {
+            return Some(Os::new("ubuntu", v.trim()));
+        }
+    }
+    None
+}
+
+fn first_line(text: &str) -> Option<&str> {
+    if text.is_empty() {
+        return None;
+    }
+    lines(text).next()
+}
+
+/// Detects the OS of the file system rooted at `root`. Returns `None` if no supported
+/// release file is found.
+pub fn detect(root: &Path) -> Option<Os> {
+    type ParseFn = fn(&str) -> Option<Os>;
+    let sources: [(&str, ParseFn); 5] = [
+        ("etc/debian_version", parse_debian_version),
+        ("etc/alpine-release", parse_alpine_release),
+        ("etc/lsb-release", parse_lsb_release),
+        ("etc/os-release", parse_os_release),
+        ("usr/lib/os-release", parse_os_release),
+    ];
+    let mut os = Os::default();
+    for (path, parse) in sources {
+        if let Ok(bytes) = std::fs::read(root.join(path))
+            && let Some(found) = parse(&String::from_utf8_lossy(&bytes))
+        {
+            os.merge(found);
+        }
+    }
+    (!os.family.is_empty()).then_some(os)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn os_release() {
+        let ubuntu = "NAME=\"Ubuntu\"\nID=ubuntu\nVERSION_ID=\"22.04\"\n";
+        assert_eq!(parse_os_release(ubuntu), Some(Os::new("ubuntu", "22.04")));
+        let stream = "NAME=\"CentOS Stream\"\nID=\"centos\"\nVERSION_ID='9'\n";
+        assert_eq!(
+            parse_os_release(stream),
+            Some(Os::new("centos-stream", "9"))
+        );
+        assert_eq!(parse_os_release("ID=debian\nVERSION_ID=\"12\"\n"), None);
+        assert_eq!(parse_os_release("ID=alpine\n"), None);
+    }
+
+    #[test]
+    fn single_line_files() {
+        assert_eq!(
+            parse_debian_version("12.5\n"),
+            Some(Os::new("debian", "12.5"))
+        );
+        assert_eq!(
+            parse_alpine_release("3.19.1\n"),
+            Some(Os::new("alpine", "3.19.1"))
+        );
+        assert_eq!(parse_alpine_release(""), None);
+        let lsb = "DISTRIB_ID=Ubuntu\nDISTRIB_RELEASE=20.04\n";
+        assert_eq!(parse_lsb_release(lsb), Some(Os::new("ubuntu", "20.04")));
+        assert_eq!(parse_lsb_release("DISTRIB_RELEASE=20.04\n"), None);
+    }
+
+    #[test]
+    fn merge_rules() {
+        // Ubuntu ships /etc/debian_version: the more specific result replaces Debian.
+        let mut os = Os::new("debian", "bookworm/sid");
+        os.merge(Os::new("ubuntu", "24.04"));
+        assert_eq!(os, Os::new("ubuntu", "24.04"));
+        // The fullest version wins within one family.
+        let mut os = Os::new("centos", "7");
+        os.merge(Os::new("centos", "7.9.2009"));
+        assert_eq!(os.name, "7.9.2009");
+        // Another family does not replace a non-Debian one.
+        let mut os = Os::new("alpine", "3.19.1");
+        os.merge(Os::new("ubuntu", "22.04"));
+        assert_eq!(os, Os::new("alpine", "3.19.1"));
+    }
+
+    #[test]
+    fn detects_from_a_file_system() {
+        let root = std::env::temp_dir().join(format!("haris-os-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("etc")).unwrap();
+        std::fs::write(root.join("etc/debian_version"), "bookworm/sid\n").unwrap();
+        std::fs::write(
+            root.join("etc/os-release"),
+            "ID=ubuntu\nVERSION_ID=\"24.04\"\n",
+        )
+        .unwrap();
+        let os = detect(&root);
+        std::fs::remove_dir_all(&root).unwrap();
+        assert_eq!(os, Some(Os::new("ubuntu", "24.04")));
+    }
+}
