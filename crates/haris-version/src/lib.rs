@@ -2,3 +2,4 @@
 
 pub mod generic;
 pub mod part;
+pub mod semver;
