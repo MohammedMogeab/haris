@@ -344,3 +344,45 @@ fn scans_installed_alpine_packages() {
         )]
     );
 }
+
+fn scan_ubuntu(dir: &str) -> Vec<(String, String, String)> {
+    let root = fixtures().join(dir);
+    let advisories = fixtures().join("ubuntu-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    findings(&serde_json::from_slice(&out.stdout).unwrap())
+}
+
+#[test]
+fn scans_installed_ubuntu_packages() {
+    // Real advisories: 22.04 is affected by CVE-2023-38545 but already has the
+    // CVE-2022-32221 fix (7.81.0-1ubuntu1.6).
+    let got = scan_ubuntu("rootfs-ubuntu");
+    let want = [
+        ("curl", "7.81.0-1ubuntu1.13", "UBUNTU-CVE-2023-38545"),
+        ("libcurl4", "7.81.0-1ubuntu1.13", "UBUNTU-CVE-2023-38545"),
+    ];
+    let want: Vec<_> = want
+        .iter()
+        .map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()))
+        .collect();
+    assert_eq!(got, want);
+}
+
+#[test]
+fn ubuntu_releases_without_standard_advisories_use_ubuntu_pro() {
+    // 16.04 only has Ubuntu Pro (ESM) advisories.
+    let got = scan_ubuntu("rootfs-ubuntu-esm");
+    assert_eq!(got.len(), 2);
+    assert!(
+        got.iter()
+            .all(|(_, v, id)| v == "7.47.0-1ubuntu2.19" && id == "UBUNTU-CVE-2022-32221")
+    );
+}

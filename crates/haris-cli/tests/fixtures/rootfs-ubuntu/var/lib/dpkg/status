@@ -1,0 +1,9 @@
+Package: curl
+Status: install ok installed
+Architecture: amd64
+Version: 7.81.0-1ubuntu1.13
+
+Package: libcurl4
+Status: install ok installed
+Source: curl
+Version: 7.81.0-1ubuntu1.13
