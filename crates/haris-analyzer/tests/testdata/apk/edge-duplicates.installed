@@ -1,0 +1,18 @@
+P:musl
+V:1.1.14-r10
+A:x86_64
+o:musl
+p:so:libc.musl-x86_64.so.1=1
+
+P:busybox
+V:1.24.2-r9
+D:!uclibc so:libc.musl-x86_64.so.1 musl>=1.0
+
+P:nover
+
+P:musl
+V:9.9-r0
+
+P:badver
+V:1.0bc
+o:origin-after-bad-version

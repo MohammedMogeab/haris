@@ -1,0 +1,12 @@
+[
+  {
+    "ID": "musl@1.1.14-r10",
+    "Name": "musl",
+    "Version": "1.1.14-r10",
+    "Arch": "x86_64",
+    "SrcName": "musl",
+    "SrcVersion": "1.1.14-r10",
+    "Maintainer": "Timo Teräs \u003ctimo.teras@iki.fi\u003e",
+    "DependsOn": []
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "ID": "musl@1.1.14-r10",
+    "Name": "musl",
+    "Version": "1.1.14-r10",
+    "Arch": "x86_64",
+    "SrcName": "musl",
+    "SrcVersion": "1.1.14-r10",
+    "Maintainer": "",
+    "DependsOn": []
+  },
+  {
+    "ID": "busybox@1.24.2-r9",
+    "Name": "busybox",
+    "Version": "1.24.2-r9",
+    "Arch": "",
+    "SrcName": "",
+    "SrcVersion": "",
+    "Maintainer": "",
+    "DependsOn": [
+      "musl@1.1.14-r10",
+      "musl@9.9-r0"
+    ]
+  }
+]
