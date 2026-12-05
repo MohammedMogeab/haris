@@ -1,0 +1,206 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "atomicwrites@1.4.1",
+      "name": "atomicwrites",
+      "version": "1.4.1",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "attrs@25.1.0",
+      "name": "attrs",
+      "version": "25.1.0",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "click@8.1.8",
+      "name": "click",
+      "version": "8.1.8",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "colorama@0.4.6",
+      "name": "colorama",
+      "version": "0.4.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "flask@1.0.3",
+      "name": "flask",
+      "version": "1.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "itsdangerous@2.2.0",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "jinja2@3.1.5",
+      "name": "jinja2",
+      "version": "3.1.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "markupsafe@3.0.2",
+      "name": "markupsafe",
+      "version": "3.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "more-itertools@10.6.0",
+      "name": "more-itertools",
+      "version": "10.6.0",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "packaging@24.2",
+      "name": "packaging",
+      "version": "24.2",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "pluggy@0.13.1",
+      "name": "pluggy",
+      "version": "0.13.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "py@1.11.0",
+      "name": "py",
+      "version": "1.11.0",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "pytest@5.4.3",
+      "name": "pytest",
+      "version": "5.4.3",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "wcwidth@0.2.13",
+      "name": "wcwidth",
+      "version": "0.2.13",
+      "dev": true,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "werkzeug@3.1.3",
+      "name": "werkzeug",
+      "version": "3.1.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "click@8.1.8",
+      "depends_on": [
+        "colorama@0.4.6"
+      ]
+    },
+    {
+      "id": "flask@1.0.3",
+      "depends_on": [
+        "click@8.1.8",
+        "itsdangerous@2.2.0",
+        "jinja2@3.1.5",
+        "werkzeug@3.1.3"
+      ]
+    },
+    {
+      "id": "jinja2@3.1.5",
+      "depends_on": [
+        "markupsafe@3.0.2"
+      ]
+    },
+    {
+      "id": "pytest@5.4.3",
+      "depends_on": [
+        "colorama@0.4.6",
+        "pluggy@0.13.1"
+      ]
+    },
+    {
+      "id": "werkzeug@3.1.3",
+      "depends_on": [
+        "markupsafe@3.0.2"
+      ]
+    }
+  ]
+}
