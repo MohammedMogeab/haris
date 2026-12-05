@@ -72,6 +72,8 @@ pub struct Package {
     pub src_epoch: i64,
     /// OS packages: the maintainer, as recorded by the package manager.
     pub maintainer: String,
+    /// RPM packages: the module stream they belong to, e.g. `nodejs:18:8090020240123:a75119d5`.
+    pub modularity_label: String,
     pub dev: bool,
     pub licenses: Vec<String>,
     pub relationship: Relationship,
