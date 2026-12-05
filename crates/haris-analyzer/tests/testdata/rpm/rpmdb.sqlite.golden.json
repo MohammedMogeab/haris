@@ -1,0 +1,165 @@
+[
+  {
+    "ID": "bash@5.1.8-2.fc35.x86_64",
+    "Name": "bash",
+    "Version": "5.1.8",
+    "Release": "2.fc35",
+    "Arch": "x86_64",
+    "SrcName": "bash",
+    "SrcVersion": "5.1.8",
+    "SrcRelease": "2.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "GPLv3+"
+    ],
+    "DependsOn": [
+      "glibc@2.34-8.fc35.x86_64",
+      "ncurses-libs@6.2-8.20210508.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "ncurses-libs@6.2-8.20210508.fc35.x86_64",
+    "Name": "ncurses-libs",
+    "Version": "6.2",
+    "Release": "8.20210508.fc35",
+    "Arch": "x86_64",
+    "SrcName": "ncurses",
+    "SrcVersion": "6.2",
+    "SrcRelease": "8.20210508.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "MIT"
+    ],
+    "DependsOn": [
+      "glibc@2.34-8.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "glibc-common@2.34-8.fc35.x86_64",
+    "Name": "glibc-common",
+    "Version": "2.34",
+    "Release": "8.fc35",
+    "Arch": "x86_64",
+    "SrcName": "glibc",
+    "SrcVersion": "2.34",
+    "SrcRelease": "8.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL"
+    ],
+    "DependsOn": [
+      "bash@5.1.8-2.fc35.x86_64",
+      "glibc@2.34-8.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "glibc@2.34-8.fc35.x86_64",
+    "Name": "glibc",
+    "Version": "2.34",
+    "Release": "8.fc35",
+    "Arch": "x86_64",
+    "SrcName": "glibc",
+    "SrcVersion": "2.34",
+    "SrcRelease": "8.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL"
+    ],
+    "DependsOn": [
+      "glibc-common@2.34-8.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "zlib@1.2.11-30.fc35.x86_64",
+    "Name": "zlib",
+    "Version": "1.2.11",
+    "Release": "30.fc35",
+    "Arch": "x86_64",
+    "SrcName": "zlib",
+    "SrcVersion": "1.2.11",
+    "SrcRelease": "30.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "zlib and Boost"
+    ],
+    "DependsOn": [
+      "glibc@2.34-8.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "xz-libs@5.2.5-7.fc35.x86_64",
+    "Name": "xz-libs",
+    "Version": "5.2.5",
+    "Release": "7.fc35",
+    "Arch": "x86_64",
+    "SrcName": "xz",
+    "SrcVersion": "5.2.5",
+    "SrcRelease": "7.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "Public Domain"
+    ],
+    "DependsOn": [
+      "glibc@2.34-8.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "libzstd@1.5.0-2.fc35.x86_64",
+    "Name": "libzstd",
+    "Version": "1.5.0",
+    "Release": "2.fc35",
+    "Arch": "x86_64",
+    "SrcName": "zstd",
+    "SrcVersion": "1.5.0",
+    "SrcRelease": "2.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "BSD and GPLv2"
+    ],
+    "DependsOn": [
+      "glibc@2.34-8.fc35.x86_64"
+    ]
+  },
+  {
+    "ID": "sqlite-libs@3.36.0-3.fc35.x86_64",
+    "Name": "sqlite-libs",
+    "Version": "3.36.0",
+    "Release": "3.fc35",
+    "Arch": "x86_64",
+    "SrcName": "sqlite",
+    "SrcVersion": "3.36.0",
+    "SrcRelease": "3.fc35",
+    "Maintainer": "Fedora Project",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "Public Domain"
+    ],
+    "DependsOn": [
+      "glibc@2.34-8.fc35.x86_64",
+      "zlib@1.2.11-30.fc35.x86_64"
+    ]
+  }
+]

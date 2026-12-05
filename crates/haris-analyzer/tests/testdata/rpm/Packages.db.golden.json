@@ -1,0 +1,60 @@
+[
+  {
+    "ID": "system-user-root@20190513-3.3.1.noarch",
+    "Name": "system-user-root",
+    "Version": "20190513",
+    "Release": "3.3.1",
+    "Arch": "noarch",
+    "SrcName": "system-user-root",
+    "SrcVersion": "20190513",
+    "SrcRelease": "3.3.1",
+    "Maintainer": "SUSE LLC \u003chttps://www.suse.com/\u003e",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "MIT"
+    ],
+    "DependsOn": []
+  },
+  {
+    "ID": "filesystem@15.0-11.3.2.x86_64",
+    "Name": "filesystem",
+    "Version": "15.0",
+    "Release": "11.3.2",
+    "Arch": "x86_64",
+    "SrcName": "filesystem",
+    "SrcVersion": "15.0",
+    "SrcRelease": "11.3.2",
+    "Maintainer": "SUSE LLC \u003chttps://www.suse.com/\u003e",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "MIT"
+    ],
+    "DependsOn": [
+      "system-user-root@20190513-3.3.1.noarch"
+    ]
+  },
+  {
+    "ID": "glibc@2.31-9.3.2.x86_64",
+    "Name": "glibc",
+    "Version": "2.31",
+    "Release": "9.3.2",
+    "Arch": "x86_64",
+    "SrcName": "glibc",
+    "SrcVersion": "2.31",
+    "SrcRelease": "9.3.2",
+    "Maintainer": "SUSE LLC \u003chttps://www.suse.com/\u003e",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND GPL-2.0-or-later"
+    ],
+    "DependsOn": [
+      "filesystem@15.0-11.3.2.x86_64"
+    ]
+  }
+]

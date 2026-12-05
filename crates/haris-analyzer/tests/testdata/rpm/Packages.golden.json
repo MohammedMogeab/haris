@@ -1,0 +1,20 @@
+[
+  {
+    "ID": "libuuid@2.32.1-42.el8_8.x86_64",
+    "Name": "libuuid",
+    "Version": "2.32.1",
+    "Release": "42.el8_8",
+    "Arch": "x86_64",
+    "SrcName": "util-linux",
+    "SrcVersion": "2.32.1",
+    "SrcRelease": "42.el8_8",
+    "Maintainer": "Red Hat, Inc.",
+    "Modularitylabel": "",
+    "Epoch": 0,
+    "SrcEpoch": 0,
+    "Licenses": [
+      "BSD"
+    ],
+    "DependsOn": []
+  }
+]
