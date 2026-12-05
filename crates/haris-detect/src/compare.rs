@@ -1,6 +1,7 @@
 //! Decides whether an installed version is affected by an advisory.
 
 use haris_version::generic::{BuildMetadataOrder, Constraints, Version};
+use haris_version::npm;
 
 /// The version ranges of one advisory for one package.
 ///
@@ -86,6 +87,42 @@ impl GenericComparer {
 }
 
 impl Comparer for GenericComparer {
+    fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
+        is_vulnerable(version, advisory, |v, c| self.matches(v, c))
+    }
+}
+
+/// Comparer for npm packages (npm, yarn, pnpm, bun). Pre-release versions are matched
+/// against every range, not only ranges that name a pre-release.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct NpmComparer {
+    with_build_metadata: bool,
+}
+
+impl NpmComparer {
+    pub fn new() -> Self {
+        NpmComparer::default()
+    }
+
+    /// Orders build metadata like node-semver's `compareBuild` when checking ranges.
+    pub fn with_build_metadata() -> Self {
+        NpmComparer {
+            with_build_metadata: true,
+        }
+    }
+
+    fn matches(&self, version: &str, constraint: &str) -> Option<bool> {
+        let v = npm::parse_version(version).ok()?;
+        let options = npm::Options {
+            include_pre_release: true,
+            include_build_metadata: self.with_build_metadata,
+        };
+        let c = npm::Constraints::parse_with(constraint, options).ok()?;
+        Some(c.check(&v))
+    }
+}
+
+impl Comparer for NpmComparer {
     fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
         is_vulnerable(version, advisory, |v, c| self.matches(v, c))
     }
@@ -211,6 +248,135 @@ mod tests {
                 "8.0.0+echo.1",
                 adv(&["<8.0.5"], &["8.0.0+echo.1"]),
                 false,
+            ),
+        ];
+        for (name, comparer, version, advisory, want) in cases {
+            assert_eq!(comparer.is_vulnerable(version, advisory), *want, "{name}");
+        }
+    }
+
+    #[test]
+    fn npm_comparer_reference_cases() {
+        let plain = NpmComparer::new();
+        let meta = NpmComparer::with_build_metadata();
+        let cases: &[(&str, NpmComparer, &str, Advisory, bool)] = &[
+            (
+                "happy path",
+                plain,
+                "1.0.0",
+                adv(&["<=1.0"], &[">=1.1"]),
+                true,
+            ),
+            (
+                "prerelease",
+                plain,
+                "1.45.1-lts.1",
+                adv(&[">=1.4.4-lts.1, <2.0.0"], &["2.0.0"]),
+                true,
+            ),
+            (
+                "no patch",
+                plain,
+                "1.2.3",
+                adv(&["<=99.999.99999"], &["<0.0.0"]),
+                true,
+            ),
+            (
+                "no patch with wildcard",
+                plain,
+                "1.2.3",
+                adv(&["*"], &[]),
+                true,
+            ),
+            (
+                "pre-release",
+                plain,
+                "1.2.3-alpha",
+                adv(&["<=1.2.2"], &[">=1.2.2"]),
+                false,
+            ),
+            (
+                "multiple constraints",
+                plain,
+                "2.0.0",
+                adv(
+                    &[
+                        ">=1.7.0 <1.7.16",
+                        ">=1.8.0 <1.8.8",
+                        ">=2.0.0 <2.0.8",
+                        ">=3.0.0-beta.1 <3.0.0-beta.7",
+                    ],
+                    &[
+                        ">=3.0.0-beta.7",
+                        ">=2.0.8 <3.0.0-beta.1",
+                        ">=1.8.8 <2.0.0",
+                        ">=1.7.16 <1.8.0",
+                    ],
+                ),
+                true,
+            ),
+            (
+                "x",
+                plain,
+                "2.0.1",
+                adv(&["2.0.x", "2.1.x"], &[">=2.2.x"]),
+                true,
+            ),
+            (
+                "exact versions",
+                plain,
+                "2.1.0-M1",
+                adv(&["2.1.0-M1", "2.1.0-M2"], &[">=2.1.0"]),
+                true,
+            ),
+            (
+                "caret",
+                plain,
+                "2.0.18",
+                adv(&["<2.0.18", "<3.0.16"], &["^2.0.18", "^3.0.16"]),
+                false,
+            ),
+            (
+                "invalid version",
+                plain,
+                "1.2..4",
+                adv(&["<1.0.0"], &[]),
+                false,
+            ),
+            (
+                "invalid constraint",
+                plain,
+                "1.2.4",
+                adv(&["!1.0.0"], &[]),
+                false,
+            ),
+            (
+                "build metadata ignored by default",
+                plain,
+                "1.2.3+build.1",
+                adv(&[">=1.2.3+build.1, <1.2.3+build.2"], &["1.2.3+build.2"]),
+                false,
+            ),
+            (
+                "metadata: patched build does not cover the release",
+                meta,
+                "1.2.3",
+                adv(&["<1.2.4"], &["1.2.3+echo.1"]),
+                true,
+            ),
+            (
+                "metadata: exact patched build is not vulnerable",
+                meta,
+                "1.2.3+echo.1",
+                adv(&["<1.2.4"], &["1.2.3+echo.1"]),
+                false,
+            ),
+            (
+                "metadata: build below the patched build",
+                meta,
+                "1.2.3+build.1",
+                adv(&[">=1.2.3+build.1, <1.2.3+build.2"], &["1.2.3+build.2"]),
+                true,
             ),
         ];
         for (name, comparer, version, advisory, want) in cases {
