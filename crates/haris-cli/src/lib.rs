@@ -2,3 +2,5 @@
 
 pub mod discover;
 pub mod osv;
+pub mod report;
+pub mod scan;
