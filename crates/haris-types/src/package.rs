@@ -65,8 +65,60 @@ pub struct Package {
     /// IDs of packages this package depends on.
     pub depends_on: Vec<String>,
     pub locations: Vec<Location>,
+    /// Where the package came from, such as a tarball URL or a git repository.
+    pub external_references: Vec<ExternalRef>,
     /// Path of the file holding the package's metadata (package databases only).
     pub file_path: String,
+}
+
+/// The kind of an [`ExternalRef`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum RefType {
+    /// A version control repository.
+    Vcs,
+    /// Anything else, such as a download URL.
+    Other,
+}
+
+impl RefType {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            RefType::Vcs => "vcs",
+            RefType::Other => "other",
+        }
+    }
+}
+
+impl fmt::Display for RefType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// A reference to where a package was obtained from.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct ExternalRef {
+    pub ref_type: RefType,
+    pub url: String,
+}
+
+impl ExternalRef {
+    pub fn new(ref_type: RefType, url: impl Into<String>) -> Self {
+        ExternalRef {
+            ref_type,
+            url: url.into(),
+        }
+    }
+}
+
+/// Sorts references by type name, then URL.
+pub fn sort_external_refs(refs: &mut [ExternalRef]) {
+    refs.sort_by(|a, b| {
+        a.ref_type
+            .as_str()
+            .cmp(b.ref_type.as_str())
+            .then_with(|| a.url.cmp(&b.url))
+    });
 }
 
 /// The dependencies of one package, by package ID.

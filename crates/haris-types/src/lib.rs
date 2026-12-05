@@ -4,4 +4,7 @@ mod lang;
 mod package;
 
 pub use lang::LangType;
-pub use package::{Dependency, Location, Package, Relationship, sort_dependencies, sort_packages};
+pub use package::{
+    Dependency, ExternalRef, Location, Package, RefType, Relationship, sort_dependencies,
+    sort_external_refs, sort_packages,
+};
