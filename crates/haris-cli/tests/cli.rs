@@ -281,3 +281,66 @@ fn db_update_rejects_unknown_ecosystems_before_downloading() {
             .contains("unsupported ecosystem: Maven")
     );
 }
+
+fn scan_json(dir: &str) -> serde_json::Value {
+    let root = fixtures().join(dir);
+    let advisories = fixtures().join("os-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    serde_json::from_slice(&out.stdout).expect("valid JSON")
+}
+
+fn findings(v: &serde_json::Value) -> Vec<(String, String, String)> {
+    v["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| {
+            (
+                f["package"].as_str().unwrap().to_string(),
+                f["version"].as_str().unwrap().to_string(),
+                f["advisory"].as_str().unwrap().to_string(),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn scans_installed_debian_packages() {
+    let v = scan_json("rootfs-debian");
+    assert_eq!(v["os"]["family"], "debian");
+    assert_eq!(v["os"]["version"], "12.5");
+    // Matched by source package (openssh, glibc) and Debian 12 only; the removed
+    // package and the Debian 11 advisory are not reported.
+    let want = [
+        ("libc6", "2.36-9+deb12u4", "HARIS-TEST-0103"),
+        ("openssh-client", "1:9.2p1-2+deb12u2", "HARIS-TEST-0101"),
+    ];
+    let want: Vec<_> = want
+        .iter()
+        .map(|(a, b, c)| (a.to_string(), b.to_string(), c.to_string()))
+        .collect();
+    assert_eq!(findings(&v), want);
+}
+
+#[test]
+fn scans_installed_alpine_packages() {
+    let v = scan_json("rootfs-alpine");
+    assert_eq!(v["os"]["family"], "alpine");
+    // busybox is newer than the fix and is not reported.
+    assert_eq!(
+        findings(&v),
+        [(
+            "musl".to_string(),
+            "1.2.4-r2".to_string(),
+            "HARIS-TEST-0104".to_string()
+        )]
+    );
+}

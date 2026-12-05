@@ -1,0 +1,53 @@
+[
+  {
+    "id": "HARIS-TEST-0101",
+    "summary": "Test advisory: openssh in Debian 12 before 1:9.2p1-2+deb12u3",
+    "database_specific": { "severity": "HIGH" },
+    "affected": [
+      {
+        "package": { "ecosystem": "Debian:12", "name": "openssh" },
+        "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "1:9.2p1-2+deb12u3" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0102",
+    "summary": "Test advisory: glibc in Debian 11 only (must not match Debian 12)",
+    "affected": [
+      {
+        "package": { "ecosystem": "Debian:11", "name": "glibc" },
+        "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "9.9-1" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0103",
+    "summary": "Test advisory: glibc in Debian 12, not fixed yet",
+    "affected": [
+      {
+        "package": { "ecosystem": "Debian:12", "name": "glibc" },
+        "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0104",
+    "summary": "Test advisory: musl in Alpine 3.19 before 1.2.4-r3",
+    "affected": [
+      {
+        "package": { "ecosystem": "Alpine:v3.19", "name": "musl" },
+        "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "1.2.4-r3" }] }]
+      }
+    ]
+  },
+  {
+    "id": "HARIS-TEST-0105",
+    "summary": "Test advisory: busybox in Alpine 3.19 before 1.36.1-r10 (installed is newer)",
+    "affected": [
+      {
+        "package": { "ecosystem": "Alpine:v3.19", "name": "busybox" },
+        "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0" }, { "fixed": "1.36.1-r10" }] }]
+      }
+    ]
+  }
+]

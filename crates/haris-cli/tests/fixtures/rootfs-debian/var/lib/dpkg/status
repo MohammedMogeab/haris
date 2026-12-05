@@ -1,0 +1,16 @@
+Package: openssh-client
+Status: install ok installed
+Source: openssh
+Version: 1:9.2p1-2+deb12u2
+Architecture: amd64
+Depends: libc6 (>= 2.36)
+
+Package: libc6
+Status: install ok installed
+Source: glibc
+Version: 2.36-9+deb12u4
+Architecture: amd64
+
+Package: removed-tool
+Status: deinstall ok config-files
+Version: 1.0-1
