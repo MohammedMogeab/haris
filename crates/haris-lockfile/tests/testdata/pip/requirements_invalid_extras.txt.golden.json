@@ -1,0 +1,86 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "click",
+      "version": "8.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "flask",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          3,
+          3
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "pyjwt",
+      "version": "2.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          7
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Jinja2",
+      "version": "3.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          10,
+          10
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "requests",
+      "version": "2.28.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          11
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

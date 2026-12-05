@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "pyjwt",
+      "version": "2.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "celery",
+      "version": "4.4.7",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          2,
+          2
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,22 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "Flask",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

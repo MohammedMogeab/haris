@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "FooProject",
+      "version": "1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Jinja2",
+      "version": "3.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

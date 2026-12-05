@@ -1,0 +1,70 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "click",
+      "version": "8.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Flask",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          5
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Jinja2",
+      "version": "3.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          6,
+          6
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "MarkupSafe",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          7
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

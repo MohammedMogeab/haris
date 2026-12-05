@@ -1,0 +1,102 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "keyring",
+      "version": "4.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Mopidy-Dirble",
+      "version": "1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          3,
+          3
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Django",
+      "version": "2.3.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "SomeProject",
+      "version": "5.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          5
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "numpy",
+      "version": "3.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          7
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "requests",
+      "version": "2.31.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          8,
+          8
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}
