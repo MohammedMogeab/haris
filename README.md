@@ -18,28 +18,31 @@ This repository holds the core of the engine. It is in early development.
 | `haris-analyzer` | OS, package and language analyzers | Planned |
 | `haris-artifact` | Filesystem, repository and image scanning | Planned |
 | `haris-sbom` | CycloneDX and SPDX | Planned |
-| `haris-cli` | The `haris` command | `scan` with OSV advisories done |
+| `haris-cli` | The `haris` command | `scan`, `db update`, `db status` done |
 
 ## Usage
 
 ```sh
-haris scan <path> --advisories <osv-file-or-dir> [--format table|json]
+haris db update          # download advisories from osv.dev (npm, Packagist, crates.io)
+haris scan [path]        # scan a project directory or one lockfile
 ```
 
-`<path>` is a project directory (searched recursively, skipping `node_modules`, `vendor`, `target` and `.git`) or a single lockfile. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`.
+`haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. `haris db status` shows what is stored.
 
-Advisories are read in the [OSV format](https://ossf.github.io/osv-schema/): one JSON file, a JSON array, or a directory of files. For example, [osv.dev](https://osv.dev) publishes a ZIP of every advisory per ecosystem, such as `npm`, `Packagist` and `crates.io`.
+`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target` and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
 
 ```text
-$ haris scan . --advisories advisories/
-Scanned 3 lockfiles and 50 packages. Found 4 vulnerable packages with 4 vulnerabilities.
+$ haris scan .
+Scanned 3 lockfiles and 50 packages. Found 8 vulnerable packages with 25 vulnerabilities.
 
-api/Cargo.lock (cargo)
-  PACKAGE  INSTALLED  ADVISORY         SEVERITY  FIXED IN  LINE
-  regex    1.7.3      HARIS-TEST-0002  HIGH      1.7.4     44
+web/package-lock.json (npm)
+  PACKAGE      INSTALLED  ADVISORY             SEVERITY  FIXED IN  LINE
+  body-parser  1.18.3     GHSA-qwcr-r2fm-qrc7  HIGH      1.20.3    38
+  ms           1.0.0      GHSA-w9mr-4mfr-499f  MODERATE  2.0.0     215
+  qs           6.5.2      GHSA-hrpp-h998-j3pp  HIGH      6.5.3     248
 ```
 
-Exit status: `0` nothing found, `1` vulnerable packages found, `2` a lockfile or the advisories could not be read.
+Exit status: `0` nothing found, `1` vulnerable packages found, `2` a lockfile, the advisories or the database could not be read.
 
 ## Build
 
@@ -48,7 +51,7 @@ cargo build
 cargo test
 ```
 
-Requires Rust 1.88 or later.
+Requires Rust 1.89 or later.
 
 ## Licence
 
