@@ -109,3 +109,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 Portions of crates/haris-version (RubyGems version comparison) are derived from
 go-gem-version (https://github.com/aquasecurity/go-gem-version), licensed under the
 Apache License, Version 2.0 (see LICENSE-APACHE-2.0).
+
+---
+
+Portions of crates/haris-version (Maven version comparison) are derived from
+go-mvn-version (https://github.com/masahiro331/go-mvn-version), licensed under the
+Apache License, Version 2.0 (see LICENSE-APACHE-2.0).
