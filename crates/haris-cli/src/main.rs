@@ -4,7 +4,9 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use haris_cli::{db, osv, report, scan};
+use haris_analyzer::os::Os;
+use haris_cli::discover::Lockfile;
+use haris_cli::{db, image, osv, report, scan};
 
 #[derive(Parser)]
 #[command(
@@ -27,6 +29,24 @@ enum Command {
     Scan {
         /// Directory or lockfile to scan.
         #[arg(default_value = ".")]
+        path: PathBuf,
+        /// Advisories in OSV format (a JSON file or a directory), instead of the database.
+        #[arg(short, long)]
+        advisories: Option<PathBuf>,
+        /// Database directory. Defaults to $HARIS_DB_DIR or the user cache directory.
+        #[arg(long)]
+        db_dir: Option<PathBuf>,
+        /// Output format.
+        #[arg(short, long, value_enum, default_value_t = Format::Table)]
+        format: Format,
+    },
+    /// Scan a container image saved to disk for vulnerable packages.
+    ///
+    /// Accepts a `docker save` archive (plain or gzipped) or an OCI image layout
+    /// directory (`dir`, `dir:tag` or `dir@sha256:...`). OS packages and `Cargo.lock` files
+    /// of the final image are scanned. Exit status as for `scan`.
+    Image {
+        /// Image archive or OCI layout directory, e.g. from `docker save app -o app.tar`.
         path: PathBuf,
         /// Advisories in OSV format (a JSON file or a directory), instead of the database.
         #[arg(short, long)]
@@ -100,6 +120,12 @@ fn main() -> ExitCode {
             db_dir,
             format,
         } => run_scan(&path, advisories.as_deref(), db_dir, format),
+        Command::Image {
+            path,
+            advisories,
+            db_dir,
+            format,
+        } => run_image(&path, advisories.as_deref(), db_dir, format),
         Command::Db {
             command:
                 DbCommand::Update {
@@ -129,39 +155,73 @@ fn run_scan(
         Ok(found) => found,
         Err(e) => return fail(format!("cannot scan {}: {e}", path.display())),
     };
-    let advisories = match advisories {
-        Some(file) => match osv::load(file) {
-            Ok(a) => a,
-            Err(e) => return fail(format!("cannot read advisories: {e}")),
-        },
-        None => {
-            let dir = match resolve_db_dir(db_dir) {
-                Ok(d) => d,
-                Err(e) => return fail(e),
-            };
-            let ecosystems = scan::ecosystems(&lockfiles, os.as_ref());
-            let mut needed: Vec<&str> = ecosystems.iter().map(|e| scan::database_name(e)).collect();
-            needed.sort();
-            needed.dedup();
-            match db::load(&dir, &needed) {
-                Ok((_, missing)) if !missing.is_empty() => {
-                    return fail(format!(
-                        "no advisories for {} in {}; run `haris db update --for {}` first",
-                        missing.join(", "),
-                        dir.display(),
-                        path.display()
-                    ));
-                }
-                Ok((a, _)) => a,
-                Err(e) => return fail(format!("cannot read the database: {e}")),
-            }
-        }
+    let advisories = match load_advisories(advisories, db_dir, &lockfiles, os.as_ref(), path) {
+        Ok(a) => a,
+        Err(e) => return fail(e),
     };
-
     let result = scan::scan_lockfiles(lockfiles, os, &advisories);
+    finish(&result, path, format)
+}
+
+/// Advisories from `--advisories`, else the databases needed for `lockfiles`.
+fn load_advisories(
+    advisories: Option<&Path>,
+    db_dir: Option<PathBuf>,
+    lockfiles: &[Lockfile],
+    os: Option<&Os>,
+    target: &Path,
+) -> Result<Vec<osv::Advisory>, String> {
+    if let Some(file) = advisories {
+        return osv::load(file).map_err(|e| format!("cannot read advisories: {e}"));
+    }
+    let dir = resolve_db_dir(db_dir)?;
+    let ecosystems = scan::ecosystems(lockfiles, os);
+    let mut needed: Vec<&str> = ecosystems.iter().map(|e| scan::database_name(e)).collect();
+    needed.sort();
+    needed.dedup();
+    match db::load(&dir, &needed) {
+        Ok((_, missing)) if !missing.is_empty() => Err(format!(
+            "no advisories for {} in {}; run `haris db update --for {}` first",
+            missing.join(", "),
+            dir.display(),
+            target.display()
+        )),
+        Ok((a, _)) => Ok(a),
+        Err(e) => Err(format!("cannot read the database: {e}")),
+    }
+}
+
+fn run_image(
+    path: &Path,
+    advisories: Option<&Path>,
+    db_dir: Option<PathBuf>,
+    format: Format,
+) -> ExitCode {
+    let contents = match image::analyze(path) {
+        Ok(c) => c,
+        Err(e) => return fail(format!("cannot read image {}: {e}", path.display())),
+    };
+    let lockfiles: Vec<Lockfile> = contents.parsed.iter().map(|(l, _)| l.clone()).collect();
+    let advisories =
+        match load_advisories(advisories, db_dir, &lockfiles, contents.os.as_ref(), path) {
+            Ok(a) => a,
+            Err(e) => return fail(e),
+        };
+    let mut result = scan::scan_parsed(contents.parsed, contents.os, &advisories);
+    result.image = Some(scan::ImageSummary {
+        name: contents.name,
+        repo_tags: contents.repo_tags,
+        layers: contents.layers,
+    });
+    // Paths inside the image are already relative to its root.
+    finish(&result, Path::new(""), format)
+}
+
+/// Prints the report and returns the exit status.
+fn finish(result: &scan::Report, root: &Path, format: Format) -> ExitCode {
     let output = match format {
-        Format::Table => report::table(&result, path),
-        Format::Json => report::json(&result, path),
+        Format::Table => report::table(result, root),
+        Format::Json => report::json(result, root),
     };
     print!("{output}");
     if !result.errors.is_empty() {
@@ -173,11 +233,16 @@ fn run_scan(
     }
 }
 
-/// The advisory databases needed to scan `path`.
+/// The advisory databases needed to scan `path` (a directory, lockfile or saved image).
 fn databases_for(path: &Path) -> Result<Vec<String>, String> {
-    scan::check_root(path).map_err(|e| format!("cannot scan {}: {e}", path.display()))?;
-    let (os, lockfiles) =
-        scan::discover_all(path).map_err(|e| format!("cannot scan {}: {e}", path.display()))?;
+    let (os, lockfiles) = if scan::check_root(path).is_ok() {
+        scan::discover_all(path).map_err(|e| format!("cannot scan {}: {e}", path.display()))?
+    } else {
+        let contents =
+            image::analyze(path).map_err(|e| format!("cannot scan {}: {e}", path.display()))?;
+        let lockfiles = contents.parsed.into_iter().map(|(l, _)| l).collect();
+        (contents.os, lockfiles)
+    };
     let mut names: Vec<String> = scan::ecosystems(&lockfiles, os.as_ref())
         .iter()
         .map(|e| scan::database_name(e).to_string())
