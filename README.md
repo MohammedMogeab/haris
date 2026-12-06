@@ -16,7 +16,7 @@ This repository holds the core of the engine. It is in early development.
 | `haris-purl` | Package URLs | Planned |
 | `haris-rpmdb` | RPM database reader | SQLite, NDB and BerkeleyDB (both byte orders) done |
 | `haris-analyzer` | OS detection and installed OS packages | Debian/Ubuntu (dpkg), Alpine (apk) and RPM package databases, OS detection done |
-| `haris-artifact` | Filesystem, repository and image scanning | Planned |
+| `haris-artifact` | Container images | Docker archives and OCI layouts, layer walking with whiteouts, layer merge done |
 | `haris-sbom` | CycloneDX and SPDX | Planned |
 | `haris-cli` | The `haris` command | `scan`, `db update`, `db status` done |
 
@@ -27,8 +27,11 @@ haris db update          # download advisories from osv.dev (npm, Packagist, cra
 haris db update -e Ubuntu   # Ubuntu advisories too (about 1 GB, so not downloaded by default)
 haris db update --for .  # only the ecosystems this project (or file system) needs
 haris db update --force  # download again even if osv.dev reports no change
+haris image app.tar      # scan a saved container image (docker save app -o app.tar)
 haris scan [path]        # scan a project directory, one lockfile, or a Linux root file system (e.g. /)
 ```
+
+`haris image` scans a container image saved with `docker save` (plain or gzipped) or an OCI image layout directory. Layers are merged as the container runtime would (deleted and replaced files are honoured), and the OS packages and `Cargo.lock` files of the final image are checked; build lockfiles such as `package-lock.json` are not read in images.
 
 `haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. Each export's ETag is remembered, so later updates skip exports osv.dev has not changed. `haris db status` shows what is stored and when it was last checked.
 
