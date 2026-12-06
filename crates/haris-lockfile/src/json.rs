@@ -125,6 +125,89 @@ pub fn parse(input: &[u8]) -> Result<Node, Error> {
     parse_text(text, false, false)
 }
 
+/// Converts JSON with comments (JSONC) to plain JSON of the same length: comments and
+/// trailing commas become spaces, so offsets and line numbers are unchanged.
+pub fn jsonc_to_json(src: &[u8]) -> Vec<u8> {
+    #[derive(PartialEq)]
+    enum State {
+        Normal,
+        Str,
+        LineComment,
+        BlockComment,
+    }
+    let preserved = |c: u8| matches!(c, b'\n' | b'\t' | b'\r');
+    let mut dst = src.to_vec();
+    let mut state = State::Normal;
+    let mut escaped = false;
+    let mut last = 0u8;
+    let mut i = 0;
+    while i < src.len() {
+        let b = src[i];
+        match state {
+            State::Str => {
+                if escaped {
+                    escaped = false;
+                } else if b == b'\\' {
+                    escaped = true;
+                } else if b == b'"' {
+                    state = State::Normal;
+                }
+            }
+            State::LineComment => {
+                if b == b'\n' {
+                    state = State::Normal;
+                } else if !preserved(b) {
+                    dst[i] = b' ';
+                }
+            }
+            State::BlockComment => {
+                if last == b'*' && b == b'/' {
+                    state = State::Normal;
+                    dst[i] = b' ';
+                } else if !preserved(b) {
+                    dst[i] = b' ';
+                }
+            }
+            State::Normal => match b {
+                b'"' => state = State::Str,
+                b'/' => {
+                    let Some(&next) = src.get(i + 1) else {
+                        break;
+                    };
+                    if next == b'/' || next == b'*' {
+                        state = if next == b'/' {
+                            State::LineComment
+                        } else {
+                            State::BlockComment
+                        };
+                        dst[i] = b' ';
+                        dst[i + 1] = b' ';
+                        last = next;
+                        i += 2;
+                        continue;
+                    }
+                }
+                b']' | b'}' => {
+                    // Blank out commas before the closing bracket, skipping whitespace.
+                    let mut j = i;
+                    while j > 0 {
+                        j -= 1;
+                        match dst[j] {
+                            b' ' | b'\t' | b'\n' | b'\r' => {}
+                            b',' => dst[j] = b' ',
+                            _ => break,
+                        }
+                    }
+                }
+                _ => {}
+            },
+        }
+        last = b;
+        i += 1;
+    }
+    dst
+}
+
 /// Parses the first JSON value with Go `encoding/json` decoder rules: invalid UTF-8 is
 /// replaced, duplicate keys are kept (read with [`Node::get_folded`], the last wins), and
 /// anything after the first value is ignored.
