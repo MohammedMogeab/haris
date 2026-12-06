@@ -515,3 +515,92 @@ fn summary_counts_os_package_databases_separately() {
         "{stdout}"
     );
 }
+
+fn image_fixture(name: &str) -> std::path::PathBuf {
+    std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../haris-artifact/tests/testdata")
+        .join(name)
+}
+
+fn scan_image(target: &str) -> (Option<i32>, serde_json::Value) {
+    let advisories = fixtures().join("image-advisories.json");
+    let out = haris(&[
+        "image",
+        target,
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    let report = serde_json::from_slice(&out.stdout).unwrap_or_else(|e| panic!("{e}: {stderr}"));
+    (out.status.code(), report)
+}
+
+fn image_findings(report: &serde_json::Value) -> Vec<(String, String, String)> {
+    let mut rows: Vec<_> = report["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| {
+            (
+                f["lockfile"].as_str().unwrap().to_string(),
+                f["package"].as_str().unwrap().to_string(),
+                f["advisory"].as_str().unwrap().to_string(),
+            )
+        })
+        .collect();
+    rows.sort();
+    rows
+}
+
+#[test]
+fn scans_the_final_file_system_of_an_image() {
+    for target in [
+        path_arg(&image_fixture("debian-app.tar")),
+        path_arg(&image_fixture("debian-app.tar.gz")),
+        path_arg(&image_fixture("debian-app-oci")),
+        format!("{}:1.0", path_arg(&image_fixture("debian-app-oci"))),
+    ] {
+        let (code, report) = scan_image(&target);
+        assert_eq!(code, Some(1), "{target}");
+        assert_eq!(report["os"]["family"], "debian", "{target}");
+        assert_eq!(report["image"]["layers"], 3, "{target}");
+        // The deleted app/ and hidden srv/old/ lockfiles are gone; curl is judged by the
+        // upgraded version in the top layer, so the deb12u5 fix does not apply.
+        assert_eq!(
+            image_findings(&report),
+            owned(&[
+                ("opt/tool/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
+                ("srv/new/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
+                ("var/lib/dpkg/status", "curl", "HARIS-TEST-0201"),
+                ("var/lib/dpkg/status", "libcurl4", "HARIS-TEST-0201"),
+            ]),
+            "{target}"
+        );
+    }
+}
+
+#[test]
+fn image_report_shows_tags_and_layers() {
+    let advisories = fixtures().join("image-advisories.json");
+    let out = haris(&[
+        "image",
+        &path_arg(&image_fixture("debian-app.tar")),
+        "--advisories",
+        &path_arg(&advisories),
+    ]);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(
+        stdout.contains("(example/debian-app:1.0), 3 layers"),
+        "{stdout}"
+    );
+}
+
+#[test]
+fn image_that_cannot_be_read_is_an_error() {
+    let out = haris(&["image", &path_arg(&fixtures().join("advisories.json"))]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("cannot read image"), "{stderr}");
+}
