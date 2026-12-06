@@ -1,10 +1,12 @@
 //! Lockfile and manifest parsers.
 
+pub mod dart;
 mod decode;
 pub mod dotnet;
 mod error;
 pub mod glob;
 pub mod golang;
+pub mod hex;
 mod id;
 pub mod java;
 pub mod json;
@@ -13,6 +15,8 @@ pub mod php;
 pub mod python;
 pub mod ruby;
 pub mod rust;
+pub mod swift;
+mod yaml;
 
 use haris_types::{Dependency, Package};
 
