@@ -1,15 +1,17 @@
 [package]
 name = "haris-artifact"
 version = "0.0.0"
-description = "Filesystem, repository and container image artifacts: walking, layer merge."
+description = "Container image artifacts: saved images, layer walking and merging."
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [dependencies]
-haris-analyzer.workspace = true
-haris-types.workspace = true
+flate2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tar.workspace = true
 
 [lints]
 workspace = true
