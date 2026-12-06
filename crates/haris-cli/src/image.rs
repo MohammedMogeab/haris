@@ -52,6 +52,17 @@ fn source_kind(path: &str) -> Option<LockfileKind> {
     if is_installed_gemspec(path) {
         return Some(LockfileKind::GemSpec);
     }
+    // .NET manifests describe what is deployed, so they are read in images too.
+    let name = path.rsplit('/').next().unwrap_or(path);
+    if let Some(
+        kind @ (LockfileKind::NugetLock
+        | LockfileKind::NugetConfig
+        | LockfileKind::PackagesProps
+        | LockfileKind::DotNetDeps),
+    ) = LockfileKind::from_file_name(name)
+    {
+        return Some(kind);
+    }
     None
 }
 
@@ -143,6 +154,14 @@ mod tests {
         );
         assert_eq!(source_kind("specifications/rack.gemspec"), None);
         assert_eq!(source_kind("app/Gemfile.lock"), None);
+        assert_eq!(
+            source_kind("app/MyApp.deps.json"),
+            Some(LockfileKind::DotNetDeps)
+        );
+        assert_eq!(
+            source_kind("src/packages.lock.json"),
+            Some(LockfileKind::NugetLock)
+        );
         // Lockfiles that describe a build, not an installation, are not read.
         assert_eq!(source_kind("app/package-lock.json"), None);
         assert_eq!(source_kind("app/composer.lock"), None);
