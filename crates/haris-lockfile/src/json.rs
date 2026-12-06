@@ -48,6 +48,19 @@ impl Node {
         }
     }
 
+    /// The member matching `key` case-insensitively, the last one if several do (Go
+    /// `encoding/json` field matching).
+    pub fn get_folded(&self, key: &str) -> Option<&Node> {
+        match &self.value {
+            Value::Object(members) => members
+                .iter()
+                .rev()
+                .find(|(k, _)| k.eq_ignore_ascii_case(key))
+                .map(|(_, v)| v),
+            _ => None,
+        }
+    }
+
     pub fn as_str(&self) -> Option<&str> {
         match &self.value {
             Value::String(s) => Some(s),
@@ -109,17 +122,30 @@ pub fn parse(input: &[u8]) -> Result<Node, Error> {
             message: "input is not valid UTF-8".into(),
         }
     })?;
+    parse_text(text, false, false)
+}
+
+/// Parses the first JSON value with Go `encoding/json` decoder rules: invalid UTF-8 is
+/// replaced, duplicate keys are kept (read with [`Node::get_folded`], the last wins), and
+/// anything after the first value is ignored.
+pub fn parse_lenient(input: &[u8]) -> Result<Node, Error> {
+    let text = String::from_utf8_lossy(input);
+    parse_text(&text, true, true)
+}
+
+fn parse_text(text: &str, allow_duplicates: bool, allow_trailing: bool) -> Result<Node, Error> {
     let mut p = Parser {
         s: text,
         b: text.as_bytes(),
         pos: 0,
         line: 1,
         depth: 0,
+        allow_duplicates,
     };
     p.skip_ws();
     let node = p.value()?;
     p.skip_ws();
-    if p.pos != p.b.len() {
+    if !allow_trailing && p.pos != p.b.len() {
         return Err(p.err("unexpected data after the top-level value"));
     }
     Ok(node)
@@ -131,6 +157,7 @@ struct Parser<'a> {
     pos: usize,
     line: usize,
     depth: usize,
+    allow_duplicates: bool,
 }
 
 impl Parser<'_> {
@@ -211,7 +238,7 @@ impl Parser<'_> {
                 return Err(self.err("expected a string key"));
             }
             let key = self.string()?;
-            if members.iter().any(|(k, _)| *k == key) {
+            if !self.allow_duplicates && members.iter().any(|(k, _)| *k == key) {
                 return Err(self.err(format!("duplicate key \"{key}\"")));
             }
             self.skip_ws();
