@@ -5,8 +5,8 @@ use std::path::{Path, PathBuf};
 
 use haris_analyzer::os::Os;
 use haris_detect::compare::{
-    Advisory as Ranges, Comparer, GenericComparer, NpmComparer, OsComparer, Pep440Comparer,
-    RubyGemsComparer,
+    Advisory as Ranges, Comparer, GenericComparer, MavenComparer, NpmComparer, OsComparer,
+    Pep440Comparer, RubyGemsComparer,
 };
 use haris_lockfile::Parser;
 use haris_lockfile::dotnet::{
@@ -14,6 +14,7 @@ use haris_lockfile::dotnet::{
     packages_props::PackagesPropsParser,
 };
 use haris_lockfile::golang::{GoModParser, merge_go_sum};
+use haris_lockfile::java::{gradle::GradleLockParser, sbt::SbtLockParser};
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
 use haris_lockfile::python::{
@@ -97,6 +98,7 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
         | LockfileKind::NugetConfig
         | LockfileKind::PackagesProps
         | LockfileKind::DotNetDeps => "NuGet".into(),
+        LockfileKind::GradleLock | LockfileKind::SbtLock => "Maven".into(),
         LockfileKind::Dpkg => {
             let os = os?;
             match os.family.as_str() {
@@ -201,6 +203,8 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::NugetConfig => NugetConfigParser::new().parse(data),
         LockfileKind::PackagesProps => PackagesPropsParser::new().parse(data),
         LockfileKind::DotNetDeps => CoreDepsParser::new().parse(data),
+        LockfileKind::GradleLock => GradleLockParser::new().parse(data),
+        LockfileKind::SbtLock => SbtLockParser::new().parse(data),
         LockfileKind::Dpkg => {
             return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
         }
@@ -288,6 +292,7 @@ fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
         "npm" => NpmComparer::new().is_vulnerable(version, ranges),
         "PyPI" => Pep440Comparer::new().is_vulnerable(version, ranges),
         "RubyGems" => RubyGemsComparer::new().is_vulnerable(version, ranges),
+        "Maven" => MavenComparer::new().is_vulnerable(version, ranges),
         e if e.starts_with("Debian") || e.starts_with("Ubuntu") => {
             OsComparer::new(Scheme::Deb).is_vulnerable(version, ranges)
         }
@@ -325,6 +330,10 @@ pub fn compare_versions(ecosystem: &str, a: &str, b: &str) -> std::cmp::Ordering
             haris_version::pep440::Version::parse(a).ok(),
             haris_version::pep440::Version::parse(b).ok(),
             |x, y| x.compare(y),
+        ),
+        "Maven" => Some(
+            haris_version::maven::Version::parse(a)
+                .compare(&haris_version::maven::Version::parse(b)),
         ),
         "RubyGems" => by(
             haris_version::gem::Version::parse(a).ok(),

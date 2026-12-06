@@ -18,6 +18,9 @@ pub enum LockfileKind {
     GoMod,
     Bundler,
     NugetLock,
+    /// `gradle.lockfile` (and `*gradle.lockfile`).
+    GradleLock,
+    SbtLock,
     NugetConfig,
     /// `Directory.Packages.props` and other `*packages.props` files.
     PackagesProps,
@@ -49,6 +52,8 @@ impl LockfileKind {
             "go.mod" => LockfileKind::GoMod,
             "Gemfile.lock" => LockfileKind::Bundler,
             "packages.lock.json" => LockfileKind::NugetLock,
+            "build.sbt.lock" => LockfileKind::SbtLock,
+            n if n.ends_with("gradle.lockfile") => LockfileKind::GradleLock,
             "packages.config" => LockfileKind::NugetConfig,
             n if n.to_lowercase().ends_with("packages.props") => LockfileKind::PackagesProps,
             n if n.ends_with(".deps.json") => LockfileKind::DotNetDeps,
@@ -78,6 +83,8 @@ impl LockfileKind {
             LockfileKind::GoMod => "gomod",
             LockfileKind::Bundler => "bundler",
             LockfileKind::NugetLock | LockfileKind::NugetConfig => "nuget",
+            LockfileKind::GradleLock => "gradle",
+            LockfileKind::SbtLock => "sbt",
             LockfileKind::PackagesProps => "packages-props",
             LockfileKind::DotNetDeps => "dotnet-core",
             LockfileKind::GemSpec => "gemspec",
