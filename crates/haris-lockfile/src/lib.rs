@@ -1,5 +1,6 @@
 //! Lockfile and manifest parsers.
 
+pub mod conan;
 pub mod dart;
 mod decode;
 pub mod dotnet;
@@ -10,6 +11,7 @@ pub mod hex;
 mod id;
 pub mod java;
 pub mod json;
+pub mod julia;
 pub mod nodejs;
 pub mod php;
 pub mod python;

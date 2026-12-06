@@ -7,6 +7,7 @@ use regex::Regex;
 pub mod pip;
 pub mod pipenv;
 pub mod poetry;
+pub mod pylock;
 pub mod uv;
 
 static NAME_SEPARATORS: LazyLock<Regex> =
