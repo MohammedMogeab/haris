@@ -5,6 +5,7 @@ pub mod deb;
 pub mod gem;
 pub mod generic;
 pub mod gosemver;
+pub mod maven;
 pub mod npm;
 pub mod os;
 pub mod part;
