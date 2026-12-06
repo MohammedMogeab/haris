@@ -1,0 +1,81 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "AppCenter@4.2.0",
+      "name": "AppCenter",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "AppCenter/Analytics@4.2.0",
+      "name": "AppCenter/Analytics",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "AppCenter/Core@4.2.0",
+      "name": "AppCenter/Core",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "AppCenter/Crashes@4.2.0",
+      "name": "AppCenter/Crashes",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "KeychainAccess@4.2.1",
+      "name": "KeychainAccess",
+      "version": "4.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "AppCenter/Analytics@4.2.0",
+      "depends_on": [
+        "AppCenter/Core@4.2.0"
+      ]
+    },
+    {
+      "id": "AppCenter/Crashes@4.2.0",
+      "depends_on": [
+        "AppCenter/Core@4.2.0"
+      ]
+    },
+    {
+      "id": "AppCenter@4.2.0",
+      "depends_on": [
+        "AppCenter/Analytics@4.2.0",
+        "AppCenter/Crashes@4.2.0"
+      ]
+    }
+  ]
+}

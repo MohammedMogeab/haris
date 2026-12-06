@@ -1,0 +1,35 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "AppCenter@4.2.0",
+      "name": "AppCenter",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "AppCenter/Core@4.2.0",
+      "name": "AppCenter/Core",
+      "version": "4.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "AppCenter@4.2.0",
+      "depends_on": [
+        "AppCenter/Core@4.2.0"
+      ]
+    }
+  ]
+}

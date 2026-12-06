@@ -1,0 +1,22 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "github.com/a/b@main",
+      "name": "github.com/a/b",
+      "version": "main",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          1
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,22 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "a@1.2.3",
+      "name": "a",
+      "version": "1.2.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          2,
+          2
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "github.com/Quick/Nimble@9.2.1",
+      "name": "github.com/Quick/Nimble",
+      "version": "9.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          12
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/ReactiveCocoa/ReactiveSwift@7.1.1",
+      "name": "github.com/ReactiveCocoa/ReactiveSwift",
+      "version": "7.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          13,
+          21
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,1 @@
+{"version":2,"pins":[{"identity":"x","location":"https://github.com/a/b.git//","state":{"branch":"main"}},{"location":"https://github.com/c/d","state":{"revision":"abc"}}]}

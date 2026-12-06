@@ -1,0 +1,28 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "a@1.0.0",
+      "name": "a",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "b@2",
+      "name": "b",
+      "version": "2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

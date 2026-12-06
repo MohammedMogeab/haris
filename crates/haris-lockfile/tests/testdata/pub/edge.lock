@@ -1,0 +1,9 @@
+packages:
+  a:
+    dependency: "direct main"
+    description: {name: a}
+    source: hosted
+    version: "1.0.0"
+  b:
+    dependency: transitive
+    version: 2

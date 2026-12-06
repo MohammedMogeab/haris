@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "github.com/apple/swift-numerics@1.1.1",
+      "name": "github.com/apple/swift-numerics",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          12,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/sparkle-project/Sparkle@2.9.6",
+      "name": "github.com/sparkle-project/Sparkle",
+      "version": "2.9.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          3,
+          11
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

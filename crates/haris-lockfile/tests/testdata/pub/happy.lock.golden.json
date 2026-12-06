@@ -1,0 +1,39 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "flutter_test@0.0.0",
+      "name": "flutter_test",
+      "version": "0.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "uuid@3.0.6",
+      "name": "uuid",
+      "version": "3.0.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "crypto@3.0.2",
+      "name": "crypto",
+      "version": "3.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

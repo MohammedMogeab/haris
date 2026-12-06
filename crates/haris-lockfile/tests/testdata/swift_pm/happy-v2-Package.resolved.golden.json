@@ -1,0 +1,102 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "github.com/Quick/Nimble@9.2.1",
+      "name": "github.com/Quick/Nimble",
+      "version": "9.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          21,
+          29
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/Quick/Quick@7.2.0",
+      "name": "github.com/Quick/Quick",
+      "version": "7.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          30,
+          38
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/ReactiveCocoa/ReactiveSwift@7.1.1",
+      "name": "github.com/ReactiveCocoa/ReactiveSwift",
+      "version": "7.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          39,
+          47
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/element-hq/swift-ogg@0.0.1",
+      "name": "github.com/element-hq/swift-ogg",
+      "version": "0.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          48,
+          56
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/mattgallagher/CwlCatchException@2.1.2",
+      "name": "github.com/mattgallagher/CwlCatchException",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          3,
+          11
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "github.com/mattgallagher/CwlPreconditionTesting@2.1.2",
+      "name": "github.com/mattgallagher/CwlPreconditionTesting",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          12,
+          20
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}
