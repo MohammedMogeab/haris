@@ -3,6 +3,7 @@
 //! `haris db update` downloads `<source>/<ecosystem>/all.zip` for each ecosystem and
 //! converts it into one compact JSON file per ecosystem, plus `metadata.json`.
 //! ZIP entries are read in memory and never extracted, and their sizes are capped.
+//! Each export's ETag is remembered, so an unchanged export is not downloaded again.
 
 use std::collections::BTreeMap;
 use std::fs::File;
@@ -63,9 +64,32 @@ pub struct EcosystemInfo {
     pub advisories: usize,
     /// Entries that were not valid OSV or were too large.
     pub skipped: usize,
-    /// Seconds since the Unix epoch.
+    /// When the advisories last changed, in seconds since the Unix epoch.
     pub updated_at: u64,
     pub source: String,
+    /// The export's ETag, sent back to skip unchanged downloads.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    /// When the export was last checked, in seconds since the Unix epoch.
+    #[serde(default)]
+    pub checked_at: u64,
+}
+
+/// The result of fetching an export.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Fetched {
+    /// Written to the output file, with the server's ETag if it sent one.
+    Downloaded { etag: Option<String> },
+    /// The server reported that the export matches the ETag sent.
+    NotModified,
+}
+
+/// What `update` did.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Updated {
+    pub metadata: Metadata,
+    /// Ecosystems whose export had not changed and were not downloaded.
+    pub unchanged: Vec<String>,
 }
 
 /// The database's `metadata.json`.
@@ -159,11 +183,12 @@ pub fn convert_zip<R: Read + Seek>(reader: R) -> Result<(Vec<Advisory>, usize), 
     Ok((advisories, skipped))
 }
 
-/// Downloads `url` into `out`, returning the number of bytes written.
+/// Downloads `url` into `out`. With `etag`, the server may answer that the export is
+/// unchanged instead of sending it.
 ///
 /// A failed transfer (e.g. a dropped connection) is retried up to [`ATTEMPTS`] times,
 /// starting the file over each time.
-pub fn download(url: &str, out: &mut File) -> Result<u64, String> {
+pub fn download(url: &str, etag: Option<&str>, out: &mut File) -> Result<Fetched, String> {
     let config = ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(30)))
         .user_agent(concat!("haris/", env!("CARGO_PKG_VERSION")))
@@ -177,8 +202,8 @@ pub fn download(url: &str, out: &mut File) -> Result<u64, String> {
         out.set_len(0).map_err(|e| e.to_string())?;
         out.seek(std::io::SeekFrom::Start(0))
             .map_err(|e| e.to_string())?;
-        match download_once(&agent, url, out) {
-            Ok(n) => return Ok(n),
+        match download_once(&agent, url, etag, out) {
+            Ok(fetched) => return Ok(fetched),
             // Too large is final; anything else may be a transient network error.
             Err(Failure::Final(e)) => return Err(e),
             Err(Failure::Retry(e)) => last_error = e,
@@ -195,12 +220,29 @@ enum Failure {
     Final(String),
 }
 
-fn download_once(agent: &ureq::Agent, url: &str, out: &mut File) -> Result<u64, Failure> {
-    let response = agent.get(url).call().map_err(|e| match e {
+fn download_once(
+    agent: &ureq::Agent,
+    url: &str,
+    etag: Option<&str>,
+    out: &mut File,
+) -> Result<Fetched, Failure> {
+    let mut request = agent.get(url);
+    if let Some(etag) = etag {
+        request = request.header("If-None-Match", etag);
+    }
+    let response = request.call().map_err(|e| match e {
         // An HTTP error status (e.g. 404) will not change on retry.
         ureq::Error::StatusCode(code) => Failure::Final(format!("{url}: HTTP {code}")),
         e => Failure::Retry(format!("{url}: {e}")),
     })?;
+    if response.status() == 304 {
+        return Ok(Fetched::NotModified);
+    }
+    let new_etag = response
+        .headers()
+        .get("etag")
+        .and_then(|v| v.to_str().ok())
+        .map(str::to_string);
     let mut body = response.into_body().into_reader().take(MAX_DOWNLOAD + 1);
     let n = std::io::copy(&mut body, out).map_err(|e| Failure::Retry(format!("{url}: {e}")))?;
     if n > MAX_DOWNLOAD {
@@ -208,7 +250,7 @@ fn download_once(agent: &ureq::Agent, url: &str, out: &mut File) -> Result<u64, 
             "{url}: download exceeds the size limit"
         )));
     }
-    Ok(n)
+    Ok(Fetched::Downloaded { etag: new_etag })
 }
 
 fn now() -> u64 {
@@ -218,16 +260,18 @@ fn now() -> u64 {
 }
 
 /// Updates the database in `dir` for `ecosystems`, fetching each export with `fetch`.
-/// `progress` is called before each download.
+/// `progress` is called before each download. Unless `force` is set, the stored ETag is
+/// sent so that unchanged exports are skipped.
 pub fn update<F, P>(
     dir: &Path,
     ecosystems: &[&str],
     source: &str,
+    force: bool,
     fetch: F,
     mut progress: P,
-) -> Result<Metadata, String>
+) -> Result<Updated, String>
 where
-    F: Fn(&str, &mut File) -> Result<u64, String>,
+    F: Fn(&str, Option<&str>, &mut File) -> Result<Fetched, String>,
     P: FnMut(&str, &str),
 {
     for eco in ecosystems {
@@ -238,6 +282,7 @@ where
     std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let mut metadata = read_metadata(dir).unwrap_or_default();
     metadata.schema = SCHEMA;
+    let mut unchanged = Vec::new();
 
     for eco in ecosystems {
         // Ecosystem names can contain spaces (`Rocky Linux`).
@@ -247,29 +292,57 @@ where
             eco.replace(' ', "%20")
         );
         progress(eco, &url);
+        // Only trust the ETag if the converted file is still there and from this source.
+        let previous = metadata.ecosystems.get(*eco).cloned();
+        let etag = previous
+            .as_ref()
+            .filter(|p| !force && p.source == url && ecosystem_file(dir, eco).is_file())
+            .and_then(|p| p.etag.clone());
         let part = dir.join(format!(".{eco}.zip.part"));
         let result = (|| {
             let mut file = File::create(&part).map_err(|e| format!("{}: {e}", part.display()))?;
-            fetch(&url, &mut file)?;
+            let new_etag = match fetch(&url, etag.as_deref(), &mut file)? {
+                Fetched::Downloaded { etag } => etag,
+                Fetched::NotModified => {
+                    let mut info = previous.clone().ok_or_else(|| {
+                        format!("{url}: server reported no change for an unknown export")
+                    })?;
+                    info.checked_at = now();
+                    return Ok::<_, String>((info, false));
+                }
+            };
             drop(file);
             let file = File::open(&part).map_err(|e| format!("{}: {e}", part.display()))?;
             let (advisories, skipped) =
                 convert_zip(std::io::BufReader::new(file)).map_err(|e| format!("{url}: {e}"))?;
             let json = serde_json::to_vec(&advisories).map_err(|e| e.to_string())?;
             write_atomic(&ecosystem_file(dir, eco), &json)?;
-            Ok::<_, String>(EcosystemInfo {
-                advisories: advisories.len(),
-                skipped,
-                updated_at: now(),
-                source: url.clone(),
-            })
+            let time = now();
+            Ok((
+                EcosystemInfo {
+                    advisories: advisories.len(),
+                    skipped,
+                    updated_at: time,
+                    source: url.clone(),
+                    etag: new_etag,
+                    checked_at: time,
+                },
+                true,
+            ))
         })();
         let _ = std::fs::remove_file(&part);
-        metadata.ecosystems.insert(eco.to_string(), result?);
+        let (info, changed) = result?;
+        if !changed {
+            unchanged.push(eco.to_string());
+        }
+        metadata.ecosystems.insert(eco.to_string(), info);
         let json = serde_json::to_vec_pretty(&metadata).map_err(|e| e.to_string())?;
         write_atomic(&dir.join(METADATA_FILE), &json)?;
     }
-    Ok(metadata)
+    Ok(Updated {
+        metadata,
+        unchanged,
+    })
 }
 
 /// Loads the stored advisories for `ecosystems`. Ecosystems never downloaded are reported
@@ -365,13 +438,15 @@ mod tests {
             &dir,
             &["npm"],
             "https://example.invalid/",
-            |_, file| {
+            false,
+            |_, _, file| {
                 file.write_all(&zip).map_err(|e| e.to_string())?;
-                Ok(zip.len() as u64)
+                Ok(Fetched::Downloaded { etag: None })
             },
             |eco, url| urls.push(format!("{eco} {url}")),
         )
-        .unwrap();
+        .unwrap()
+        .metadata;
         assert_eq!(urls, ["npm https://example.invalid/npm/all.zip"]);
         assert_eq!(meta.ecosystems["npm"].advisories, 1);
         assert_eq!(read_metadata(&dir).unwrap(), meta);
@@ -392,8 +467,62 @@ mod tests {
     #[test]
     fn rejects_unknown_ecosystem() {
         let dir = std::env::temp_dir().join("haris-db-unused");
-        let err = update(&dir, &["../evil"], DEFAULT_SOURCE, |_, _| Ok(0), |_, _| {});
+        let err = update(
+            &dir,
+            &["../evil"],
+            DEFAULT_SOURCE,
+            false,
+            |_, _, _| Ok(Fetched::NotModified),
+            |_, _| {},
+        );
         assert!(err.unwrap_err().contains("unsupported ecosystem"));
+    }
+
+    #[test]
+    fn unchanged_exports_are_not_downloaded_again() {
+        let dir = std::env::temp_dir().join(format!("haris-db-etag-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let zip = make_zip(&[("T-1.json", MS)]);
+        let sent = std::cell::RefCell::new(Vec::new());
+        // A server that answers 304 when the ETag matches.
+        let server = |_: &str, etag: Option<&str>, file: &mut File| {
+            sent.borrow_mut().push(etag.map(str::to_string));
+            if etag == Some("\"v1\"") {
+                return Ok(Fetched::NotModified);
+            }
+            file.write_all(&zip).map_err(|e| e.to_string())?;
+            Ok(Fetched::Downloaded {
+                etag: Some("\"v1\"".into()),
+            })
+        };
+        let run = |force: bool| update(&dir, &["npm"], DEFAULT_SOURCE, force, server, |_, _| {});
+
+        let first = run(false).unwrap();
+        assert!(first.unchanged.is_empty());
+        assert_eq!(
+            first.metadata.ecosystems["npm"].etag.as_deref(),
+            Some("\"v1\"")
+        );
+        let second = run(false).unwrap();
+        assert_eq!(second.unchanged, ["npm"]);
+        assert_eq!(second.metadata.ecosystems["npm"].advisories, 1);
+        // Forced, or with the converted file gone, the export is downloaded in full.
+        assert!(run(true).unwrap().unchanged.is_empty());
+        std::fs::remove_file(dir.join("npm.json")).unwrap();
+        assert!(run(false).unwrap().unchanged.is_empty());
+        assert_eq!(load(&dir, &["npm"]).unwrap().0.len(), 1);
+        std::fs::remove_dir_all(&dir).unwrap();
+        let sent = sent.borrow();
+        assert_eq!(*sent, [None, Some("\"v1\"".to_string()), None, None]);
+    }
+
+    #[test]
+    fn old_metadata_without_etags_still_loads() {
+        let old = r#"{"schema":1,"ecosystems":{"npm":{"advisories":2,"skipped":0,
+            "updated_at":5,"source":"https://x/npm/all.zip"}}}"#;
+        let meta: Metadata = serde_json::from_str(old).unwrap();
+        assert_eq!(meta.ecosystems["npm"].etag, None);
+        assert_eq!(meta.ecosystems["npm"].checked_at, 0);
     }
 
     #[test]
