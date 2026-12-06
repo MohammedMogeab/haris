@@ -22,9 +22,12 @@ fn merged(name: &str) -> (archive::Image, Vec<File>) {
         let mut files = Vec::new();
         let wh = layer::walk(
             image.open_layer(i).unwrap(),
-            |_| true,
-            |path, content| {
-                files.push((path.to_string(), (i, String::from_utf8(content).unwrap())));
+            |_, _| true,
+            |path, _, content| {
+                files.push((
+                    path.to_string(),
+                    (i, String::from_utf8_lossy(&content).into_owned()),
+                ));
                 Ok(())
             },
         )
@@ -51,6 +54,7 @@ fn check(name: &str) {
             ("etc/debian_version", 0),
             ("opt/tool/Cargo.lock", 1),
             ("srv/new/Cargo.lock", 1),
+            ("usr/bin/rtool", 0),
             ("usr/lib/node_modules/lodash/package.json", 0),
             ("usr/lib/os-release", 0),
             (
@@ -61,6 +65,8 @@ fn check(name: &str) {
                 "usr/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec",
                 0
             ),
+            ("usr/local/bin/app", 0),
+            ("usr/share/doc/not-executable", 0),
             ("var/lib/dpkg/status", 1),
             ("var/www/vendor/composer/installed.json", 0),
         ],
@@ -109,7 +115,7 @@ fn not_an_image() {
 #[test]
 fn walker_reports_whiteouts() {
     let image = archive::open(&testdata("debian-app.tar")).unwrap();
-    let wh = layer::walk(image.open_layer(1).unwrap(), |_| false, |_, _| Ok(())).unwrap();
+    let wh = layer::walk(image.open_layer(1).unwrap(), |_, _| false, |_, _, _| Ok(())).unwrap();
     assert_eq!(wh.files, ["app"]);
     assert_eq!(wh.opaque_dirs, ["srv/"]);
 }

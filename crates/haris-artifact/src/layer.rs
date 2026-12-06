@@ -49,12 +49,13 @@ pub fn clean_path(name: &str) -> String {
     parts.join("/")
 }
 
-/// Walks a layer's tar stream. For each regular file for which `wanted` returns true,
-/// `on_file` gets its path (relative, `/`-separated) and content.
+/// Walks a layer's tar stream. For each regular file for which `wanted` returns true
+/// (given its path, relative and `/`-separated, and its permission bits), `on_file` gets its
+/// path, permission bits and content.
 pub fn walk(
     layer: impl Read,
-    mut wanted: impl FnMut(&str) -> bool,
-    mut on_file: impl FnMut(&str, Vec<u8>) -> Result<(), Error>,
+    mut wanted: impl FnMut(&str, u32) -> bool,
+    mut on_file: impl FnMut(&str, u32, Vec<u8>) -> Result<(), Error>,
 ) -> Result<Whiteouts, Error> {
     let mut out = Whiteouts::default();
     let mut skipped_dirs: Vec<String> = Vec::new();
@@ -94,7 +95,8 @@ pub fn walk(
         {
             continue;
         }
-        if !wanted(&file_path) {
+        let mode = entry.header().mode().unwrap_or(0);
+        if !wanted(&file_path, mode) {
             continue;
         }
         let size = entry.size();
@@ -105,7 +107,7 @@ pub fn walk(
         entry
             .read_to_end(&mut content)
             .map_err(|e| Error(format!("{file_path}: {e}")))?;
-        on_file(&file_path, content)?;
+        on_file(&file_path, mode, content)?;
     }
     Ok(out)
 }
