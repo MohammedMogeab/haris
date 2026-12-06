@@ -1,0 +1,61 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "pkga/0.0.1",
+      "name": "pkga",
+      "version": "0.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          13,
+          22
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "pkgb/system",
+      "name": "pkgb",
+      "version": "system",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          23,
+          29
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "pkgc/0.1.1",
+      "name": "pkgc",
+      "version": "0.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          30,
+          35
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pkga/0.0.1",
+      "depends_on": [
+        "pkgb/system"
+      ]
+    }
+  ]
+}

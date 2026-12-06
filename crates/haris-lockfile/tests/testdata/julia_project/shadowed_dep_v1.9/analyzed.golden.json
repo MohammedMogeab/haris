@@ -1,0 +1,23 @@
+[
+  {
+    "ID": "ead4f63c-334e-11e9-00e6-e7f0a5f21b60",
+    "Name": "A",
+    "Version": "1.9.0",
+    "Relationship": "direct",
+    "Dev": false
+  },
+  {
+    "ID": "edca9bc6-334e-11e9-3554-9595dbb4349c",
+    "Name": "B",
+    "Version": "1.9.0",
+    "Relationship": "direct",
+    "Dev": false
+  },
+  {
+    "ID": "f41f7b98-334e-11e9-1257-49272045fb24",
+    "Name": "B",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  }
+]

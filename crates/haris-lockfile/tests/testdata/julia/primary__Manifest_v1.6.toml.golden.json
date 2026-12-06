@@ -1,0 +1,130 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "ade2ca70-3891-5945-98fb-dc099432e06a",
+      "name": "Dates",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          3,
+          5
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "682c06a0-de6a-54ab-a142-c8b1cf79cde6",
+      "name": "JSON",
+      "version": "0.21.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          11
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "a63ad114-7e13-5084-954f-fe012c677804",
+      "name": "Mmap",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          13,
+          14
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+      "name": "Parsers",
+      "version": "2.4.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          16,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+      "name": "Printf",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          22,
+          24
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+      "name": "Unicode",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          27
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "682c06a0-de6a-54ab-a142-c8b1cf79cde6",
+      "depends_on": [
+        "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+        "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+        "a63ad114-7e13-5084-954f-fe012c677804",
+        "ade2ca70-3891-5945-98fb-dc099432e06a"
+      ]
+    },
+    {
+      "id": "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+      "depends_on": [
+        "ade2ca70-3891-5945-98fb-dc099432e06a"
+      ]
+    },
+    {
+      "id": "ade2ca70-3891-5945-98fb-dc099432e06a",
+      "depends_on": [
+        "de0858da-6303-5e67-8744-51eddeeeb8d7"
+      ]
+    },
+    {
+      "id": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+      "depends_on": [
+        "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
+      ]
+    }
+  ]
+}

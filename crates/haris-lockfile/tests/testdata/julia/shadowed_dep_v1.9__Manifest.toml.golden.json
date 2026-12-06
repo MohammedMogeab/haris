@@ -1,0 +1,61 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "ead4f63c-334e-11e9-00e6-e7f0a5f21b60",
+      "name": "A",
+      "version": "1.9.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          8
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "edca9bc6-334e-11e9-3554-9595dbb4349c",
+      "name": "B",
+      "version": "1.9.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          15,
+          16
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "f41f7b98-334e-11e9-1257-49272045fb24",
+      "name": "B",
+      "version": "1.9.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          13,
+          14
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "ead4f63c-334e-11e9-00e6-e7f0a5f21b60",
+      "depends_on": [
+        "f41f7b98-334e-11e9-1257-49272045fb24"
+      ]
+    }
+  ]
+}

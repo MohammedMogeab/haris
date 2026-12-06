@@ -1,0 +1,107 @@
+[
+  {
+    "ID": "ade2ca70-3891-5945-98fb-dc099432e06a",
+    "Name": "Dates",
+    "Version": "1.9.0",
+    "Relationship": "direct",
+    "Dev": false
+  },
+  {
+    "ID": "d9a60922-03b4-4a1b-81be-b8d05b827236",
+    "Name": "DevDep",
+    "Version": "1.0.0",
+    "Relationship": "direct",
+    "Dev": true
+  },
+  {
+    "ID": "682c06a0-de6a-54ab-a142-c8b1cf79cde6",
+    "Name": "JSON",
+    "Version": "0.21.4",
+    "Relationship": "direct",
+    "Dev": false
+  },
+  {
+    "ID": "b637660b-5035-4894-8335-b3805a4b50d8",
+    "Name": "IndirectDevDep",
+    "Version": "2.0.0",
+    "Relationship": "indirect",
+    "Dev": true
+  },
+  {
+    "ID": "a63ad114-7e13-5084-954f-fe012c677804",
+    "Name": "Mmap",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+    "Name": "Parsers",
+    "Version": "2.5.10",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "aea7be01-6a6a-4083-8856-8a6e6704d82a",
+    "Name": "PrecompileTools",
+    "Version": "1.1.1",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "21216c6a-2e73-6563-6e65-726566657250",
+    "Name": "Preferences",
+    "Version": "1.4.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+    "Name": "Printf",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "9a3f8284-a2c9-5f02-9a11-845980a1fd5c",
+    "Name": "Random",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+    "Name": "SHA",
+    "Version": "0.7.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "9e88b42a-f829-5b0c-bbe9-9e923198166b",
+    "Name": "Serialization",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+    "Name": "TOML",
+    "Version": "1.0.3",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "cf7118a7-6976-5b1a-9a39-7adc72f591a4",
+    "Name": "UUIDs",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  },
+  {
+    "ID": "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+    "Name": "Unicode",
+    "Version": "1.9.0",
+    "Relationship": "indirect",
+    "Dev": false
+  }
+]

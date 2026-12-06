@@ -1,0 +1,276 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "ade2ca70-3891-5945-98fb-dc099432e06a",
+      "name": "Dates",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          9
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "682c06a0-de6a-54ab-a142-c8b1cf79cde6",
+      "name": "JSON",
+      "version": "0.21.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          15
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "a63ad114-7e13-5084-954f-fe012c677804",
+      "name": "Mmap",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          17,
+          18
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+      "name": "Parsers",
+      "version": "2.5.10",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          20,
+          24
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "aea7be01-6a6a-4083-8856-8a6e6704d82a",
+      "name": "PrecompileTools",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          30
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "21216c6a-2e73-6563-6e65-726566657250",
+      "name": "Preferences",
+      "version": "1.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          32,
+          36
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+      "name": "Printf",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          38,
+          40
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "9a3f8284-a2c9-5f02-9a11-845980a1fd5c",
+      "name": "Random",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          42,
+          44
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ea8e919c-243c-51af-8825-aaa63cd721ce",
+      "name": "SHA",
+      "version": "0.7.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          46,
+          48
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "9e88b42a-f829-5b0c-bbe9-9e923198166b",
+      "name": "Serialization",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          50,
+          51
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+      "name": "TOML",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          53,
+          56
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "cf7118a7-6976-5b1a-9a39-7adc72f591a4",
+      "name": "UUIDs",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          58,
+          60
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+      "name": "Unicode",
+      "version": "1.8.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          62,
+          63
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "21216c6a-2e73-6563-6e65-726566657250",
+      "depends_on": [
+        "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+      ]
+    },
+    {
+      "id": "682c06a0-de6a-54ab-a142-c8b1cf79cde6",
+      "depends_on": [
+        "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5",
+        "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+        "a63ad114-7e13-5084-954f-fe012c677804",
+        "ade2ca70-3891-5945-98fb-dc099432e06a"
+      ]
+    },
+    {
+      "id": "69de0a69-1ddd-5017-9359-2bf0b02dc9f0",
+      "depends_on": [
+        "ade2ca70-3891-5945-98fb-dc099432e06a",
+        "aea7be01-6a6a-4083-8856-8a6e6704d82a",
+        "cf7118a7-6976-5b1a-9a39-7adc72f591a4"
+      ]
+    },
+    {
+      "id": "9a3f8284-a2c9-5f02-9a11-845980a1fd5c",
+      "depends_on": [
+        "9e88b42a-f829-5b0c-bbe9-9e923198166b",
+        "ea8e919c-243c-51af-8825-aaa63cd721ce"
+      ]
+    },
+    {
+      "id": "ade2ca70-3891-5945-98fb-dc099432e06a",
+      "depends_on": [
+        "de0858da-6303-5e67-8744-51eddeeeb8d7"
+      ]
+    },
+    {
+      "id": "aea7be01-6a6a-4083-8856-8a6e6704d82a",
+      "depends_on": [
+        "21216c6a-2e73-6563-6e65-726566657250"
+      ]
+    },
+    {
+      "id": "cf7118a7-6976-5b1a-9a39-7adc72f591a4",
+      "depends_on": [
+        "9a3f8284-a2c9-5f02-9a11-845980a1fd5c",
+        "ea8e919c-243c-51af-8825-aaa63cd721ce"
+      ]
+    },
+    {
+      "id": "de0858da-6303-5e67-8744-51eddeeeb8d7",
+      "depends_on": [
+        "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
+      ]
+    },
+    {
+      "id": "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+      "depends_on": [
+        "ade2ca70-3891-5945-98fb-dc099432e06a"
+      ]
+    }
+  ]
+}

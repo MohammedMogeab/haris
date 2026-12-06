@@ -1,0 +1,115 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "2a550a13-6bab-4a91-a4ee-dff34d6b99d0",
+      "name": "Bar",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          12,
+          14
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "6801f525-dc68-44e8-a4e8-cabd286279e7",
+      "name": "Baz",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          19,
+          21
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "6f418443-bd2e-4783-b551-cdbac608adf2",
+      "name": "Foo",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          10
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "767738be-2f1f-45a9-b806-0234f3164144",
+      "name": "Foo",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          1,
+          5
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "b5ec9b9c-e354-47fd-b367-a348bdc8f909",
+      "name": "Qux",
+      "version": "unknown",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          28
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "2a550a13-6bab-4a91-a4ee-dff34d6b99d0",
+      "depends_on": [
+        "6801f525-dc68-44e8-a4e8-cabd286279e7",
+        "6f418443-bd2e-4783-b551-cdbac608adf2"
+      ]
+    },
+    {
+      "id": "6801f525-dc68-44e8-a4e8-cabd286279e7",
+      "depends_on": [
+        "6f418443-bd2e-4783-b551-cdbac608adf2",
+        "b5ec9b9c-e354-47fd-b367-a348bdc8f909"
+      ]
+    },
+    {
+      "id": "6f418443-bd2e-4783-b551-cdbac608adf2",
+      "depends_on": [
+        "b5ec9b9c-e354-47fd-b367-a348bdc8f909"
+      ]
+    },
+    {
+      "id": "767738be-2f1f-45a9-b806-0234f3164144",
+      "depends_on": [
+        "2a550a13-6bab-4a91-a4ee-dff34d6b99d0",
+        "6801f525-dc68-44e8-a4e8-cabd286279e7",
+        "b5ec9b9c-e354-47fd-b367-a348bdc8f909"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "sound32/1.0",
+      "name": "sound32",
+      "version": "1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "matrix/1.3",
+      "name": "matrix",
+      "version": "1.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          5
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

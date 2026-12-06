@@ -1,0 +1,112 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "attrs@25.4.0",
+      "name": "attrs",
+      "version": "25.4.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "certifi@2025.10.5",
+      "name": "certifi",
+      "version": "2025.10.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "charset-normalizer@3.4.3",
+      "name": "charset-normalizer",
+      "version": "3.4.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "ham@3.0.0",
+      "name": "ham",
+      "version": "3.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "idna@3.10",
+      "name": "idna",
+      "version": "3.10",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "requests@2.32.5",
+      "name": "requests",
+      "version": "2.32.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "spam@1.0.0",
+      "name": "spam",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "spam@1.1.0",
+      "name": "spam",
+      "version": "1.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "urllib3@2.5.0",
+      "name": "urllib3",
+      "version": "2.5.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "ham@3.0.0",
+      "depends_on": [
+        "spam@1.1.0"
+      ]
+    }
+  ]
+}
