@@ -498,3 +498,20 @@ fn db_update_for_and_ecosystem_are_exclusive() {
     let stderr = String::from_utf8_lossy(&out.stderr);
     assert!(stderr.contains("cannot be used with"), "{stderr}");
 }
+
+#[test]
+fn summary_counts_os_package_databases_separately() {
+    let root = fixtures().join("rootfs-rocky");
+    let advisories = fixtures().join("rpm-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+    ]);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(
+        stdout.starts_with("Scanned 1 OS package database and 3 packages."),
+        "{stdout}"
+    );
+}
