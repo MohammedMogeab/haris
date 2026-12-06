@@ -448,3 +448,27 @@ fn os_packages_without_advisories_are_reported_as_not_checked() {
         serde_json::json!(["var/lib/rpm/rpmdb.sqlite"])
     );
 }
+
+#[test]
+fn scans_go_modules_with_go_sum_for_old_go_versions() {
+    // go 1.16: golang.org/x/text is only listed in go.sum. Real advisories.
+    let root = fixtures().join("go-project");
+    let advisories = fixtures().join("go-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        findings(&report),
+        owned(&[
+            ("golang.org/x/text", "v0.3.7", "GO-2022-1059"),
+            ("google.golang.org/grpc", "v1.56.2", "GO-2023-2153"),
+        ])
+    );
+}
