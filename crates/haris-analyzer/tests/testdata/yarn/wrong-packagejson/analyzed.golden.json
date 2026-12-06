@@ -1,0 +1,12 @@
+{
+ "yarn.lock": [
+  {
+   "ID": "js-tokens@2.0.0",
+   "Name": "js-tokens",
+   "Version": "2.0.0",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

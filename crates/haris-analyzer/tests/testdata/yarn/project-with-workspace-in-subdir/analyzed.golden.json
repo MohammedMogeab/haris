@@ -1,0 +1,32 @@
+{
+ "foo/yarn.lock": [
+  {
+   "ID": "@test/foo@1.0.0",
+   "Name": "@test/foo",
+   "Version": "1.0.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "@test/bar-generators@0.0.1"
+   ]
+  },
+  {
+   "ID": "@test/bar-generators@0.0.1",
+   "Name": "@test/bar-generators",
+   "Version": "0.0.1",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "hoek@6.1.3"
+   ]
+  },
+  {
+   "ID": "hoek@6.1.3",
+   "Name": "hoek",
+   "Version": "6.1.3",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

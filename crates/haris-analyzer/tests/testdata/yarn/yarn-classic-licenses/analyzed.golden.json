@@ -1,0 +1,78 @@
+{
+ "yarn.lock": [
+  {
+   "ID": "package.json",
+   "Name": "",
+   "Version": "",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "@vue/compiler-sfc@2.7.14"
+   ]
+  },
+  {
+   "ID": "@vue/compiler-sfc@2.7.14",
+   "Name": "@vue/compiler-sfc",
+   "Version": "2.7.14",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "@babel/parser@7.22.7",
+    "postcss@8.4.27",
+    "source-map@0.6.1"
+   ]
+  },
+  {
+   "ID": "@babel/parser@7.22.7",
+   "Name": "@babel/parser",
+   "Version": "7.22.7",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "nanoid@3.3.6",
+   "Name": "nanoid",
+   "Version": "3.3.6",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "picocolors@1.0.0",
+   "Name": "picocolors",
+   "Version": "1.0.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "postcss@8.4.27",
+   "Name": "postcss",
+   "Version": "8.4.27",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "nanoid@3.3.6",
+    "picocolors@1.0.0",
+    "source-map-js@1.0.2"
+   ]
+  },
+  {
+   "ID": "source-map@0.6.1",
+   "Name": "source-map",
+   "Version": "0.6.1",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "source-map-js@1.0.2",
+   "Name": "source-map-js",
+   "Version": "1.0.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

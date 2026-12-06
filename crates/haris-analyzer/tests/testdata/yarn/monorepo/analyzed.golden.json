@@ -1,0 +1,157 @@
+{
+ "yarn.lock": [
+  {
+   "ID": "yarn-workspace-test@1.0.0",
+   "Name": "yarn-workspace-test",
+   "Version": "1.0.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "c@0.0.0",
+    "package1@0.0.0",
+    "packages/package2/package.json",
+    "prettier@2.8.8",
+    "util1@0.0.0"
+   ]
+  },
+  {
+   "ID": "packages/package2/package.json",
+   "Name": "",
+   "Version": "",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "is-odd@3.0.1"
+   ]
+  },
+  {
+   "ID": "c@0.0.0",
+   "Name": "c",
+   "Version": "0.0.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "is-number@7.0.0"
+   ]
+  },
+  {
+   "ID": "package1@0.0.0",
+   "Name": "package1",
+   "Version": "0.0.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "scheduler@0.23.0"
+   ]
+  },
+  {
+   "ID": "util1@0.0.0",
+   "Name": "util1",
+   "Version": "0.0.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "js-tokens@8.0.1",
+    "prop-types@15.8.1"
+   ]
+  },
+  {
+   "ID": "is-number@7.0.0",
+   "Name": "is-number",
+   "Version": "7.0.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "is-odd@3.0.1",
+   "Name": "is-odd",
+   "Version": "3.0.1",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "is-number@6.0.0"
+   ]
+  },
+  {
+   "ID": "js-tokens@8.0.1",
+   "Name": "js-tokens",
+   "Version": "8.0.1",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "prettier@2.8.8",
+   "Name": "prettier",
+   "Version": "2.8.8",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "prop-types@15.8.1",
+   "Name": "prop-types",
+   "Version": "15.8.1",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": [
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "react-is@16.13.1"
+   ]
+  },
+  {
+   "ID": "scheduler@0.23.0",
+   "Name": "scheduler",
+   "Version": "0.23.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "loose-envify@1.4.0"
+   ]
+  },
+  {
+   "ID": "is-number@6.0.0",
+   "Name": "is-number",
+   "Version": "6.0.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "js-tokens@4.0.0",
+   "Name": "js-tokens",
+   "Version": "4.0.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "loose-envify@1.4.0",
+   "Name": "loose-envify",
+   "Version": "1.4.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "js-tokens@4.0.0"
+   ]
+  },
+  {
+   "ID": "object-assign@4.1.1",
+   "Name": "object-assign",
+   "Version": "4.1.1",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "react-is@16.13.1",
+   "Name": "react-is",
+   "Version": "16.13.1",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "yarn.lock": [
+  {
+   "ID": "package.json",
+   "Name": "",
+   "Version": "",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "debug@4.3.5",
+    "js-tokens@9.0.0"
+   ]
+  },
+  {
+   "ID": "debug@4.3.5",
+   "Name": "debug",
+   "Version": "4.3.5",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "ms@2.1.2"
+   ]
+  },
+  {
+   "ID": "js-tokens@9.0.0",
+   "Name": "js-tokens",
+   "Version": "9.0.0",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "ms@2.1.2",
+   "Name": "ms",
+   "Version": "2.1.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

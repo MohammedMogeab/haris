@@ -1,0 +1,41 @@
+{
+ "yarn.lock": [
+  {
+   "ID": "yarn-3-licenses@1.0.0",
+   "Name": "yarn-3-licenses",
+   "Version": "1.0.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "is-callable@1.2.7",
+    "is-odd@3.0.1"
+   ]
+  },
+  {
+   "ID": "is-callable@1.2.7",
+   "Name": "is-callable",
+   "Version": "1.2.7",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "is-odd@3.0.1",
+   "Name": "is-odd",
+   "Version": "3.0.1",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "is-number@6.0.0"
+   ]
+  },
+  {
+   "ID": "is-number@6.0.0",
+   "Name": "is-number",
+   "Version": "6.0.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

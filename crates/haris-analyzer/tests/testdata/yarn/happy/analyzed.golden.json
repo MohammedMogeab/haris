@@ -1,0 +1,81 @@
+{
+ "yarn.lock": [
+  {
+   "ID": "90@1.0.0",
+   "Name": "90",
+   "Version": "1.0.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "js-tokens@2.0.0",
+    "prop-types@15.7.2",
+    "scheduler@0.13.6"
+   ]
+  },
+  {
+   "ID": "js-tokens@2.0.0",
+   "Name": "js-tokens",
+   "Version": "2.0.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "prop-types@15.7.2",
+   "Name": "prop-types",
+   "Version": "15.7.2",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": [
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1",
+    "react-is@16.13.1"
+   ]
+  },
+  {
+   "ID": "scheduler@0.13.6",
+   "Name": "scheduler",
+   "Version": "0.13.6",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "loose-envify@1.4.0",
+    "object-assign@4.1.1"
+   ]
+  },
+  {
+   "ID": "js-tokens@4.0.0",
+   "Name": "js-tokens",
+   "Version": "4.0.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "loose-envify@1.4.0",
+   "Name": "loose-envify",
+   "Version": "1.4.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "js-tokens@4.0.0"
+   ]
+  },
+  {
+   "ID": "object-assign@4.1.1",
+   "Name": "object-assign",
+   "Version": "4.1.1",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "react-is@16.13.1",
+   "Name": "react-is",
+   "Version": "16.13.1",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  }
+ ]
+}
