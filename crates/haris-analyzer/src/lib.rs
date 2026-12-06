@@ -2,5 +2,6 @@
 
 pub mod apk;
 pub mod dpkg;
+pub mod language;
 pub mod os;
 pub mod rpm;
