@@ -31,7 +31,7 @@ haris image app.tar      # scan a saved container image (docker save app -o app.
 haris scan [path]        # scan a project directory, one lockfile, or a Linux root file system (e.g. /)
 ```
 
-`haris image` scans a container image saved with `docker save` (plain or gzipped) or an OCI image layout directory. Layers are merged as the container runtime would (deleted and replaced files are honoured), and the OS packages, installed packages (npm `node_modules`, Python `site-packages`, Composer `vendor`, Ruby gems), .NET manifests and `Cargo.lock` files of the final image are checked; build lockfiles such as `package-lock.json` are not read in images.
+`haris image` scans a container image saved with `docker save` (plain or gzipped) or an OCI image layout directory. Layers are merged as the container runtime would (deleted and replaced files are honoured), and the OS packages, installed packages (npm `node_modules`, Python `site-packages`, Composer `vendor`, Ruby gems), Go binaries (their embedded module list), Rust binaries built with `cargo auditable`, .NET manifests and `Cargo.lock` files of the final image are checked; build lockfiles such as `package-lock.json` are not read in images.
 
 `haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. Each export's ETag is remembered, so later updates skip exports osv.dev has not changed. `haris db status` shows what is stored and when it was last checked.
 
