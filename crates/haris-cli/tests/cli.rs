@@ -573,6 +573,11 @@ fn scans_the_final_file_system_of_an_image() {
             owned(&[
                 ("opt/tool/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
                 ("srv/new/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
+                (
+                    "usr/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec",
+                    "rack",
+                    "HARIS-TEST-0204",
+                ),
                 ("var/lib/dpkg/status", "curl", "HARIS-TEST-0201"),
                 ("var/lib/dpkg/status", "libcurl4", "HARIS-TEST-0201"),
             ]),
@@ -603,4 +608,29 @@ fn image_that_cannot_be_read_is_an_error() {
     assert_eq!(out.status.code(), Some(2));
     let stderr = String::from_utf8_lossy(&out.stderr);
     assert!(stderr.contains("cannot read image"), "{stderr}");
+}
+
+#[test]
+fn scans_gemfile_lock_with_rubygems_versions() {
+    // Real advisory: rack 2.2.3 is in the 2.2 branch, fixed in the four-part 2.2.3.1.
+    let root = fixtures().join("ruby-project");
+    let advisories = fixtures().join("ruby-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        findings(&report),
+        owned(&[("rack", "2.2.3", "GHSA-wq4h-7r42-5hrr")])
+    );
+    assert_eq!(
+        report["findings"][0]["fixed"],
+        serde_json::json!(["2.2.3.1"])
+    );
 }

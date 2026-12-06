@@ -1,1 +1,1 @@
-{"schemaVersion": 2, "manifests": [{"mediaType": "application/vnd.oci.image.index.v1+json", "digest": "sha256:046cfabdb0acf8f97842570b473f2c1119bd351566feb2d2da5d0f40671c3684", "size": 194, "annotations": {"org.opencontainers.image.ref.name": "1.0"}}]}
+{"schemaVersion": 2, "manifests": [{"mediaType": "application/vnd.oci.image.index.v1+json", "digest": "sha256:556a81d49975a0a7c4d2e5e7054acbdc76f3c26c4fd953148d0b9cb9051ca0f9", "size": 194, "annotations": {"org.opencontainers.image.ref.name": "1.0"}}]}

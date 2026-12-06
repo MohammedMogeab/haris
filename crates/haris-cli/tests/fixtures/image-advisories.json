@@ -1,11 +1,102 @@
 [
-  {"id": "HARIS-TEST-0201", "summary": "curl issue fixed in deb12u6",
-   "affected": [{"package": {"ecosystem": "Debian:12", "name": "curl"},
-     "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "7.88.1-10+deb12u6"}]}]}]},
-  {"id": "HARIS-TEST-0202", "summary": "curl issue fixed in deb12u5 (only the lower layer had it)",
-   "affected": [{"package": {"ecosystem": "Debian:12", "name": "curl"},
-     "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "7.88.1-10+deb12u5"}]}]}]},
-  {"id": "HARIS-TEST-0203", "summary": "smallvec issue",
-   "affected": [{"package": {"ecosystem": "crates.io", "name": "smallvec"},
-     "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "1.6.1"}]}]}]}
+ {
+  "id": "HARIS-TEST-0201",
+  "summary": "curl issue fixed in deb12u6",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Debian:12",
+     "name": "curl"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "7.88.1-10+deb12u6"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HARIS-TEST-0202",
+  "summary": "curl issue fixed in deb12u5 (only the lower layer had it)",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Debian:12",
+     "name": "curl"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "7.88.1-10+deb12u5"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HARIS-TEST-0203",
+  "summary": "smallvec issue",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "smallvec"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.6.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HARIS-TEST-0204",
+  "summary": "rack issue",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "RubyGems",
+     "name": "rack"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "2.2"
+       },
+       {
+        "fixed": "2.2.3.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 ]
