@@ -634,3 +634,24 @@ fn scans_gemfile_lock_with_rubygems_versions() {
         serde_json::json!(["2.2.3.1"])
     );
 }
+
+#[test]
+fn scans_nuget_lockfiles() {
+    // Real advisory: Newtonsoft.Json before 13.0.1.
+    let root = fixtures().join("dotnet-project");
+    let advisories = fixtures().join("dotnet-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        findings(&report),
+        owned(&[("Newtonsoft.Json", "12.0.3", "GHSA-5crp-9r3c-p9vr")])
+    );
+}
