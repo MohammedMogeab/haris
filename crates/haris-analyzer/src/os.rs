@@ -143,30 +143,40 @@ fn first_line(text: &str) -> Option<&str> {
     lines(text).next()
 }
 
+type ParseFn = fn(&str) -> Option<Os>;
+
+/// Release files that identify the OS, relative to the root, with their parsers.
+pub const RELEASE_FILES: [(&str, ParseFn); 14] = [
+    ("etc/redhat-release", parse_redhat_release),
+    ("etc/centos-release", parse_centos_release),
+    ("etc/rocky-release", parse_rocky_release),
+    ("etc/almalinux-release", parse_alma_release),
+    ("etc/oracle-release", parse_oracle_release),
+    ("etc/fedora-release", parse_fedora_release),
+    ("usr/lib/fedora-release", parse_fedora_release),
+    ("etc/system-release", parse_system_release),
+    ("usr/lib/system-release", parse_system_release),
+    ("etc/debian_version", parse_debian_version),
+    ("etc/alpine-release", parse_alpine_release),
+    ("etc/lsb-release", parse_lsb_release),
+    ("etc/os-release", parse_os_release),
+    ("usr/lib/os-release", parse_os_release),
+];
+
+/// Parses a release file found at `path` (relative to the root, `/`-separated).
+/// `None` if the path is not a release file or its content does not identify an OS.
+pub fn parse_release_file(path: &str, content: &[u8]) -> Option<Os> {
+    let (_, parse) = RELEASE_FILES.iter().find(|(p, _)| *p == path)?;
+    parse(&String::from_utf8_lossy(content))
+}
+
 /// Detects the OS of the file system rooted at `root`. Returns `None` if no supported
 /// release file is found.
 pub fn detect(root: &Path) -> Option<Os> {
-    type ParseFn = fn(&str) -> Option<Os>;
-    let sources: [(&str, ParseFn); 14] = [
-        ("etc/redhat-release", parse_redhat_release),
-        ("etc/centos-release", parse_centos_release),
-        ("etc/rocky-release", parse_rocky_release),
-        ("etc/almalinux-release", parse_alma_release),
-        ("etc/oracle-release", parse_oracle_release),
-        ("etc/fedora-release", parse_fedora_release),
-        ("usr/lib/fedora-release", parse_fedora_release),
-        ("etc/system-release", parse_system_release),
-        ("usr/lib/system-release", parse_system_release),
-        ("etc/debian_version", parse_debian_version),
-        ("etc/alpine-release", parse_alpine_release),
-        ("etc/lsb-release", parse_lsb_release),
-        ("etc/os-release", parse_os_release),
-        ("usr/lib/os-release", parse_os_release),
-    ];
     let mut os = Os::default();
-    for (path, parse) in sources {
+    for (path, _) in RELEASE_FILES {
         if let Ok(bytes) = std::fs::read(root.join(path))
-            && let Some(found) = parse(&String::from_utf8_lossy(&bytes))
+            && let Some(found) = parse_release_file(path, &bytes)
         {
             os.merge(found);
         }
