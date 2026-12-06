@@ -335,6 +335,36 @@ impl GoModParser {
     }
 }
 
+/// Adds modules listed only in `go.sum` as indirect dependencies (needed before Go 1.17,
+/// when `go.mod` did not list them). The highest version of each module is used.
+pub fn merge_go_sum(packages: &mut Vec<Package>, entries: &[super::gosum::Entry]) {
+    if entries.is_empty() {
+        return;
+    }
+    let mut latest: HashMap<&str, &str> = HashMap::new();
+    for e in entries {
+        let v = latest.entry(e.path.as_str()).or_insert(e.version.as_str());
+        if semver::compare(&e.version, v).is_gt() {
+            *v = e.version.as_str();
+        }
+    }
+    let known: std::collections::HashSet<String> =
+        packages.iter().map(|p| p.name.clone()).collect();
+    for (name, version) in latest {
+        if known.contains(name) {
+            continue;
+        }
+        packages.push(Package {
+            id: id(name, version),
+            name: name.to_string(),
+            version: version.to_string(),
+            relationship: Relationship::Indirect,
+            ..Package::default()
+        });
+    }
+    sort_packages(packages);
+}
+
 impl Parser for GoModParser {
     fn parse(&self, input: &[u8]) -> Result<ParseResult, Error> {
         self.parse_go_mod(input).map(|(r, _)| r)
@@ -365,6 +395,39 @@ mod tests {
         assert_eq!(toolchain_version(None, Some("1.21rc2")), "1.21rc2");
         assert_eq!(toolchain_version(None, Some("1.20")), "");
         assert_eq!(toolchain_version(None, None), "");
+    }
+
+    #[test]
+    fn go_sum_adds_missing_modules_at_their_highest_version() {
+        let (mut r, skip) = GoModParser::new(true, false)
+            .parse_go_mod(
+                b"module m
+go 1.16
+require a.com/x v1.0.0
+",
+            )
+            .unwrap();
+        assert!(skip);
+        let sum = super::super::gosum::parse(
+            b"a.com/x v0.9.0 h1:a=
+b.com/y v1.2.0 h1:b=
+b.com/y v1.10.0/go.mod h1:c=
+",
+        );
+        merge_go_sum(&mut r.packages, &sum);
+        let got: Vec<(&str, &str, Relationship)> = r
+            .packages
+            .iter()
+            .map(|p| (p.name.as_str(), p.version.as_str(), p.relationship))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("m", "", Relationship::Root),
+                ("a.com/x", "v1.0.0", Relationship::Direct),
+                ("b.com/y", "v1.10.0", Relationship::Indirect),
+            ]
+        );
     }
 
     #[test]

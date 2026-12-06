@@ -4,4 +4,4 @@ pub mod gomod;
 pub mod gosum;
 pub mod modfile;
 
-pub use gomod::GoModParser;
+pub use gomod::{GoModParser, merge_go_sum};
