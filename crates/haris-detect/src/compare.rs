@@ -1,7 +1,7 @@
 //! Decides whether an installed version is affected by an advisory.
 
 use haris_version::generic::{BuildMetadataOrder, Constraints, Version};
-use haris_version::{gem, npm, os, pep440};
+use haris_version::{gem, maven, npm, os, pep440};
 
 /// The version ranges of one advisory for one package.
 ///
@@ -164,6 +164,28 @@ impl Comparer for Pep440Comparer {
     }
 }
 
+/// Comparer for Maven (`>= 1.0, < 2.0` or ranges such as `[1.0,2.0)`).
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct MavenComparer;
+
+impl MavenComparer {
+    pub fn new() -> Self {
+        MavenComparer
+    }
+
+    fn matches(version: &str, constraint: &str) -> Option<bool> {
+        let v = maven::Version::parse(version);
+        let c = maven::Constraints::parse(constraint).ok()?;
+        Some(c.check(&v))
+    }
+}
+
+impl Comparer for MavenComparer {
+    fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
+        is_vulnerable(version, advisory, Self::matches)
+    }
+}
+
 /// Comparer for RubyGems (`~> 2.1`, `>= 1.0, < 2.0`).
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct RubyGemsComparer;
@@ -224,6 +246,18 @@ mod tests {
             patched_versions: patched.iter().map(|s| s.to_string()).collect(),
             unaffected_versions: Vec::new(),
         }
+    }
+
+    #[test]
+    fn maven_qualifiers() {
+        let c = MavenComparer::new();
+        let a = adv(&[">= 2.13.0, < 2.13.4.2"], &[]);
+        assert!(c.is_vulnerable("2.13.4.1", &a));
+        assert!(c.is_vulnerable("2.13.4", &a));
+        assert!(!c.is_vulnerable("2.13.4.2", &a));
+        // A release candidate sorts before its release.
+        assert!(c.is_vulnerable("2.13.0", &a));
+        assert!(!c.is_vulnerable("2.13.0-rc1", &a));
     }
 
     #[test]
