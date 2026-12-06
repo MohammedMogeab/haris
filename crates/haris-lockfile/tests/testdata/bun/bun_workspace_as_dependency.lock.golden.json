@@ -1,0 +1,67 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "ms@2.0.0",
+      "name": "ms",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          24,
+          24
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "debug@2.6.9",
+      "name": "debug",
+      "version": "2.6.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          20,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "minimist@1.2.8",
+      "name": "minimist",
+      "version": "1.2.8",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          22,
+          22
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "debug@2.6.9",
+      "depends_on": [
+        "ms@2.0.0"
+      ]
+    },
+    {
+      "id": "ms@2.0.0",
+      "depends_on": [
+        "minimist@1.2.8"
+      ]
+    }
+  ]
+}

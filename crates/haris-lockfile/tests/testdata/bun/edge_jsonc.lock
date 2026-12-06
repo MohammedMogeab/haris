@@ -1,0 +1,10 @@
+{
+  // comment
+  "lockfileVersion": 1,
+  "workspaces": {"": {"name": "app", "dependencies": {"a": "^1"},},},
+  /* block */ "packages": {
+    "a": ["a@1.0.0", "", {"dependencies": {"b": "2"}}, "sha"],
+    "b": ["b@2.0.0-notsemver.01", {}],
+    "a/b": ["b@2.1.0"],
+  },
+}

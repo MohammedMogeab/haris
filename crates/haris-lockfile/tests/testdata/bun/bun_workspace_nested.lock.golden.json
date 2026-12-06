@@ -1,0 +1,593 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "a@1.0.0",
+      "name": "a",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          38,
+          38
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "b@1.0.0",
+      "name": "b",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          40,
+          40
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "debug@2.6.9",
+      "name": "debug",
+      "version": "2.6.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          76,
+          76
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "debug@4.3.4",
+      "name": "debug",
+      "version": "4.3.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          42,
+          42
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "lodash@4.17.15",
+      "name": "lodash",
+      "version": "4.17.15",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          78,
+          78
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          60,
+          60
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "minimist@0.0.10",
+      "name": "minimist",
+      "version": "0.0.10",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          86,
+          86
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "minimist@0.0.8",
+      "name": "minimist",
+      "version": "0.0.8",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          80,
+          80
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "minimist@1.2.8",
+      "name": "minimist",
+      "version": "1.2.8",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          64,
+          64
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@0.7.1",
+      "name": "ms",
+      "version": "0.7.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          82,
+          82
+        ],
+        [
+          92,
+          92
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.1.3",
+      "name": "ms",
+      "version": "2.1.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          66,
+          66
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "send@0.13.0",
+      "name": "send",
+      "version": "0.13.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          84,
+          84
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "send@0.13.2",
+      "name": "send",
+      "version": "0.13.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          72,
+          72
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "debug@2.2.0",
+      "name": "debug",
+      "version": "2.2.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          90,
+          90
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "depd@1.0.1",
+      "name": "depd",
+      "version": "1.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          98,
+          98
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "depd@1.1.2",
+      "name": "depd",
+      "version": "1.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          44,
+          44
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "destroy@1.0.3",
+      "name": "destroy",
+      "version": "1.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          100,
+          100
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "destroy@1.0.4",
+      "name": "destroy",
+      "version": "1.0.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          46,
+          46
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ee-first@1.1.1",
+      "name": "ee-first",
+      "version": "1.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          48,
+          48
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "escape-html@1.0.2",
+      "name": "escape-html",
+      "version": "1.0.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          102,
+          102
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "escape-html@1.0.3",
+      "name": "escape-html",
+      "version": "1.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          50,
+          50
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "etag@1.7.0",
+      "name": "etag",
+      "version": "1.7.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          52,
+          52
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "fresh@0.3.0",
+      "name": "fresh",
+      "version": "0.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          54,
+          54
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "http-errors@1.3.1",
+      "name": "http-errors",
+      "version": "1.3.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          56,
+          56
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "inherits@2.0.4",
+      "name": "inherits",
+      "version": "2.0.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          58,
+          58
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "mime@1.3.4",
+      "name": "mime",
+      "version": "1.3.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          62,
+          62
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.0.0",
+      "name": "ms",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          94,
+          94
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "ms@2.1.2",
+      "name": "ms",
+      "version": "2.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          88,
+          88
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "on-finished@2.3.0",
+      "name": "on-finished",
+      "version": "2.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          68,
+          68
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "range-parser@1.0.3",
+      "name": "range-parser",
+      "version": "1.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          70,
+          70
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "statuses@1.2.1",
+      "name": "statuses",
+      "version": "1.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          74,
+          74
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "a@1.0.0",
+      "depends_on": [
+        "debug@2.6.9",
+        "lodash@4.17.15",
+        "minimist@0.0.8",
+        "ms@0.7.1",
+        "send@0.13.0"
+      ]
+    },
+    {
+      "id": "b@1.0.0",
+      "depends_on": [
+        "a@1.0.0",
+        "minimist@0.0.10"
+      ]
+    },
+    {
+      "id": "debug@2.2.0",
+      "depends_on": [
+        "ms@0.7.1"
+      ]
+    },
+    {
+      "id": "debug@2.6.9",
+      "depends_on": [
+        "ms@2.0.0"
+      ]
+    },
+    {
+      "id": "debug@4.3.4",
+      "depends_on": [
+        "ms@2.1.2"
+      ]
+    },
+    {
+      "id": "http-errors@1.3.1",
+      "depends_on": [
+        "inherits@2.0.4",
+        "statuses@1.2.1"
+      ]
+    },
+    {
+      "id": "on-finished@2.3.0",
+      "depends_on": [
+        "ee-first@1.1.1"
+      ]
+    },
+    {
+      "id": "send@0.13.0",
+      "depends_on": [
+        "debug@2.2.0",
+        "depd@1.0.1",
+        "destroy@1.0.3",
+        "escape-html@1.0.2",
+        "etag@1.7.0",
+        "fresh@0.3.0",
+        "http-errors@1.3.1",
+        "mime@1.3.4",
+        "ms@0.7.1",
+        "on-finished@2.3.0",
+        "range-parser@1.0.3",
+        "statuses@1.2.1"
+      ]
+    },
+    {
+      "id": "send@0.13.2",
+      "depends_on": [
+        "debug@2.2.0",
+        "depd@1.1.2",
+        "destroy@1.0.4",
+        "escape-html@1.0.3",
+        "etag@1.7.0",
+        "fresh@0.3.0",
+        "http-errors@1.3.1",
+        "mime@1.3.4",
+        "ms@0.7.1",
+        "on-finished@2.3.0",
+        "range-parser@1.0.3",
+        "statuses@1.2.1"
+      ]
+    }
+  ]
+}

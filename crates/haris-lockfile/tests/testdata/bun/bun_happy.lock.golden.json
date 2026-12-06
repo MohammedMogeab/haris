@@ -1,0 +1,127 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "@types/bun@1.2.13",
+      "name": "@types/bun",
+      "version": "1.2.13",
+      "dev": true,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          18,
+          18
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "typescript@5.8.3",
+      "name": "typescript",
+      "version": "5.8.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          24,
+          24
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "zod@3.24.4",
+      "name": "zod",
+      "version": "3.24.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          28,
+          28
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "@types/node@22.15.18",
+      "name": "@types/node",
+      "version": "22.15.18",
+      "dev": true,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          20,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "bun-types@1.2.13",
+      "name": "bun-types",
+      "version": "1.2.13",
+      "dev": true,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          22,
+          22
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "undici-types@6.21.0",
+      "name": "undici-types",
+      "version": "6.21.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          26
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "@types/bun@1.2.13",
+      "depends_on": [
+        "bun-types@1.2.13"
+      ]
+    },
+    {
+      "id": "@types/node@22.15.18",
+      "depends_on": [
+        "undici-types@6.21.0"
+      ]
+    },
+    {
+      "id": "bun-types@1.2.13",
+      "depends_on": [
+        "@types/node@22.15.18"
+      ]
+    },
+    {
+      "id": "zod@3.24.4",
+      "depends_on": [
+        "undici-types@6.21.0"
+      ]
+    }
+  ]
+}

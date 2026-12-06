@@ -1,0 +1,83 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "my-app@1.0.0",
+      "name": "my-app",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          27,
+          27
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "my-lib@1.0.0",
+      "name": "my-lib",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          29,
+          29
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "chalk@5.0.1",
+      "name": "chalk",
+      "version": "5.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          23,
+          23
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          25,
+          25
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "my-app@1.0.0",
+      "depends_on": [
+        "lodash@4.17.21"
+      ]
+    },
+    {
+      "id": "my-lib@1.0.0",
+      "depends_on": [
+        "chalk@5.0.1"
+      ]
+    }
+  ]
+}

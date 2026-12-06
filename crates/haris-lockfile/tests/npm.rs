@@ -19,3 +19,8 @@ fn installed_package_json_reference_files() {
         &haris_lockfile::nodejs::packagejson::InstalledPackageParser::new(),
     );
 }
+
+#[test]
+fn bun_reference_files() {
+    golden::check_all("bun", &haris_lockfile::nodejs::bun::BunParser::new());
+}
