@@ -59,6 +59,19 @@ pub fn table(report: &Report, root: &Path) -> String {
         plural(report.findings.len(), "vulnerability", "vulnerabilities"),
     );
 
+    if let Some(image) = &report.image {
+        let tags = if image.repo_tags.is_empty() {
+            String::new()
+        } else {
+            format!(" ({})", image.repo_tags.join(", "))
+        };
+        let _ = writeln!(
+            out,
+            "Image: {}{tags}, {}",
+            image.name,
+            plural(image.layers, "layer", "layers")
+        );
+    }
     if let Some(os) = &report.os {
         let _ = writeln!(out, "Detected OS: {} {}", os.family, os.name);
     }
@@ -186,7 +199,12 @@ pub fn json(report: &Report, root: &Path) -> String {
         .iter()
         .map(|p| display_path(p, root))
         .collect();
+    let image = report
+        .image
+        .as_ref()
+        .map(|i| json!({ "name": i.name, "repo_tags": i.repo_tags, "layers": i.layers }));
     let value = json!({
+        "image": image,
         "os": os,
         "unchecked": unchecked,
         "lockfiles": lockfiles,
