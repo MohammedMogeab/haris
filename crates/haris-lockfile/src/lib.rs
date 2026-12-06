@@ -6,6 +6,7 @@ mod error;
 pub mod glob;
 pub mod golang;
 mod id;
+pub mod java;
 pub mod json;
 pub mod nodejs;
 pub mod php;
