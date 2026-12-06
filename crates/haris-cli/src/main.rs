@@ -69,9 +69,9 @@ enum Command {
 enum DbCommand {
     /// Download the latest advisories from osv.dev.
     Update {
-        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI, Go, RubyGems, Debian, Alpine,
-        /// "Red Hat", AlmaLinux, "Rocky Linux",
-        /// Ubuntu. Defaults to all except Ubuntu (about 1 GB), which must be named.
+        /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI, Go, RubyGems,
+        /// NuGet, Debian, Alpine, "Red Hat", AlmaLinux, "Rocky Linux", Ubuntu. Defaults to all
+        /// except Ubuntu (about 1 GB), which must be named.
         #[arg(short, long = "ecosystem", conflicts_with = "for_path")]
         ecosystems: Vec<String>,
         /// Update only the ecosystems needed to scan this path (a project directory,

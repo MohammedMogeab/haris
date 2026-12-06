@@ -17,6 +17,12 @@ pub enum LockfileKind {
     Uv,
     GoMod,
     Bundler,
+    NugetLock,
+    NugetConfig,
+    /// `Directory.Packages.props` and other `*packages.props` files.
+    PackagesProps,
+    /// A built .NET application's `*.deps.json`.
+    DotNetDeps,
     /// An installed gem's specification (read in images only).
     GemSpec,
     /// The dpkg status database of a Debian or Ubuntu file system.
@@ -42,6 +48,10 @@ impl LockfileKind {
             "uv.lock" => LockfileKind::Uv,
             "go.mod" => LockfileKind::GoMod,
             "Gemfile.lock" => LockfileKind::Bundler,
+            "packages.lock.json" => LockfileKind::NugetLock,
+            "packages.config" => LockfileKind::NugetConfig,
+            n if n.to_lowercase().ends_with("packages.props") => LockfileKind::PackagesProps,
+            n if n.ends_with(".deps.json") => LockfileKind::DotNetDeps,
             _ => return None,
         })
     }
@@ -67,6 +77,9 @@ impl LockfileKind {
             LockfileKind::Uv => "uv",
             LockfileKind::GoMod => "gomod",
             LockfileKind::Bundler => "bundler",
+            LockfileKind::NugetLock | LockfileKind::NugetConfig => "nuget",
+            LockfileKind::PackagesProps => "packages-props",
+            LockfileKind::DotNetDeps => "dotnet-core",
             LockfileKind::GemSpec => "gemspec",
             LockfileKind::Dpkg => "dpkg",
             LockfileKind::Apk => "apk",

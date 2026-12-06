@@ -9,6 +9,10 @@ use haris_detect::compare::{
     RubyGemsComparer,
 };
 use haris_lockfile::Parser;
+use haris_lockfile::dotnet::{
+    core_deps::CoreDepsParser, nuget_config::NugetConfigParser, nuget_lock::NugetLockParser,
+    packages_props::PackagesPropsParser,
+};
 use haris_lockfile::golang::{GoModParser, merge_go_sum};
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
@@ -89,6 +93,10 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
         }
         LockfileKind::GoMod => "Go".into(),
         LockfileKind::Bundler | LockfileKind::GemSpec => "RubyGems".into(),
+        LockfileKind::NugetLock
+        | LockfileKind::NugetConfig
+        | LockfileKind::PackagesProps
+        | LockfileKind::DotNetDeps => "NuGet".into(),
         LockfileKind::Dpkg => {
             let os = os?;
             match os.family.as_str() {
@@ -189,6 +197,10 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::Uv => UvParser::new().parse(data),
         LockfileKind::Bundler => BundlerParser::new().parse(data),
         LockfileKind::GemSpec => GemspecParser::new().parse(data),
+        LockfileKind::NugetLock => NugetLockParser::new().parse(data),
+        LockfileKind::NugetConfig => NugetConfigParser::new().parse(data),
+        LockfileKind::PackagesProps => PackagesPropsParser::new().parse(data),
+        LockfileKind::DotNetDeps => CoreDepsParser::new().parse(data),
         LockfileKind::Dpkg => {
             return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
         }
