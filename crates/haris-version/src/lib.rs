@@ -2,6 +2,7 @@
 
 pub mod apk;
 pub mod deb;
+pub mod gem;
 pub mod generic;
 pub mod gosemver;
 pub mod npm;
