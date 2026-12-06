@@ -104,9 +104,29 @@ fn is_release_file(path: &str) -> bool {
     os::RELEASE_FILES.iter().any(|(p, _)| *p == path)
 }
 
-type Parsed = (LockfileKind, Result<Vec<Package>, String>);
+type Parsed = (LockfileKind, Vec<Package>);
 
-/// Reads the image at `path` and analyzes its layers.
+/// Executables are checked for embedded Go and Rust dependency lists: `.exe` files and
+/// files with an execute permission bit.
+fn is_executable(path: &str, mode: u32) -> bool {
+    path.ends_with(".exe") || mode & 0o111 != 0
+}
+
+/// Every kind of package source at `path` (an executable is tried as both binaries).
+fn kinds(path: &str, mode: u32) -> Vec<LockfileKind> {
+    let mut kinds: Vec<LockfileKind> = source_kind(path).into_iter().collect();
+    if kinds.is_empty() && is_executable(path, mode) {
+        kinds.extend([LockfileKind::GoBinary, LockfileKind::RustBinary]);
+    }
+    kinds
+}
+
+/// Merged results are keyed `<path>/type:<kind>`, so that deleting a path also deletes
+/// the results found in it.
+const TYPE_SEPARATOR: &str = "/type:";
+
+/// Reads the image at `path` and analyzes its layers. Files that cannot be analyzed are
+/// skipped, as are executables without dependency information.
 pub fn analyze(path: &Path) -> Result<ImageContents, String> {
     let image = archive::open(path).map_err(|e| e.to_string())?;
     let mut merged: Merged<Parsed> = Merged::default();
@@ -119,13 +139,16 @@ pub fn analyze(path: &Path) -> Result<ImageContents, String> {
         let mut layer_os = Os::default();
         let whiteouts = layer::walk(
             reader,
-            |p| is_release_file(p) || source_kind(p).is_some(),
-            |p, content| {
+            |p, mode| is_release_file(p) || !kinds(p, mode).is_empty(),
+            |p, mode, content| {
                 if let Some(found) = os::parse_release_file(p, &content) {
                     layer_os.merge(found);
                 }
-                if let Some(kind) = source_kind(p) {
-                    results.push((p.to_string(), (kind, parse_content(kind, &content))));
+                for kind in kinds(p, mode) {
+                    if let Ok(packages) = parse_content(kind, &content) {
+                        let key = format!("{p}{TYPE_SEPARATOR}{}", kind.as_str());
+                        results.push((key, (kind, packages)));
+                    }
                 }
                 Ok(())
             },
@@ -137,13 +160,16 @@ pub fn analyze(path: &Path) -> Result<ImageContents, String> {
     let parsed = merged
         .into_results()
         .into_iter()
-        .map(|(p, (kind, packages))| {
+        .map(|(key, (kind, packages))| {
+            let p = key
+                .rsplit_once(TYPE_SEPARATOR)
+                .map_or(key.as_str(), |(p, _)| p);
             (
                 Lockfile {
                     path: PathBuf::from(p),
                     kind,
                 },
-                packages,
+                Ok(packages),
             )
         })
         .collect();

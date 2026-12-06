@@ -40,6 +40,10 @@ pub enum LockfileKind {
     PythonPkg,
     /// Composer's `vendor/composer/installed.json` (read in images only).
     ComposerVendor,
+    /// A Go executable's embedded module list (read in images only).
+    GoBinary,
+    /// A Rust executable built with `cargo auditable` (read in images only).
+    RustBinary,
     /// An installed gem's specification (read in images only).
     GemSpec,
     /// The dpkg status database of a Debian or Ubuntu file system.
@@ -126,6 +130,8 @@ impl LockfileKind {
             LockfileKind::NodePkg => "node-pkg",
             LockfileKind::PythonPkg => "python-pkg",
             LockfileKind::ComposerVendor => "composer-vendor",
+            LockfileKind::GoBinary => "gobinary",
+            LockfileKind::RustBinary => "rustbinary",
             LockfileKind::Dpkg => "dpkg",
             LockfileKind::Apk => "apk",
             LockfileKind::Rpm => "rpm",

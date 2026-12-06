@@ -15,6 +15,7 @@ use haris_lockfile::dotnet::{
     core_deps::CoreDepsParser, nuget_config::NugetConfigParser, nuget_lock::NugetLockParser,
     packages_props::PackagesPropsParser,
 };
+use haris_lockfile::golang::binary::GoBinaryParser;
 use haris_lockfile::golang::{GoModParser, merge_go_sum};
 use haris_lockfile::hex::MixLockParser;
 use haris_lockfile::java::{gradle::GradleLockParser, sbt::SbtLockParser};
@@ -28,6 +29,7 @@ use haris_lockfile::python::{
     normalize_pkg_name, pip::PipParser, pipenv::PipenvParser, poetry::PoetryParser, uv::UvParser,
 };
 use haris_lockfile::ruby::{bundler::BundlerParser, gemspec::GemspecParser};
+use haris_lockfile::rust::binary::RustBinaryParser;
 use haris_lockfile::rust::cargo::CargoParser;
 use haris_lockfile::swift::{CocoaPodsParser, SwiftParser};
 use haris_types::Package;
@@ -102,7 +104,8 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
         LockfileKind::Pip | LockfileKind::Pipenv | LockfileKind::Poetry | LockfileKind::Uv => {
             "PyPI".into()
         }
-        LockfileKind::GoMod => "Go".into(),
+        LockfileKind::GoMod | LockfileKind::GoBinary => "Go".into(),
+        LockfileKind::RustBinary => "crates.io".into(),
         LockfileKind::Bundler | LockfileKind::GemSpec => "RubyGems".into(),
         LockfileKind::NugetLock
         | LockfileKind::NugetConfig
@@ -219,6 +222,8 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::NodePkg => InstalledPackageParser::new().parse(data),
         LockfileKind::PythonPkg => PackagingParser::new().parse(data),
         LockfileKind::ComposerVendor => ComposerParser::new().parse(data),
+        LockfileKind::GoBinary => GoBinaryParser::new().parse(data),
+        LockfileKind::RustBinary => RustBinaryParser::new().parse(data),
         LockfileKind::NugetLock => NugetLockParser::new().parse(data),
         LockfileKind::NugetConfig => NugetConfigParser::new().parse(data),
         LockfileKind::PackagesProps => PackagesPropsParser::new().parse(data),
