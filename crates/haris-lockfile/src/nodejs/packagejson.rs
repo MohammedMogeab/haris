@@ -73,6 +73,88 @@ pub fn parse_workspaces(node: Option<&Node>) -> Vec<String> {
         .unwrap_or_default()
 }
 
+/// A project's `package.json`: the package and its declared dependencies.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct PackageJson {
+    /// `name@version` when both are set, else empty.
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub licenses: Vec<String>,
+    /// Name → version range, in file order (a later duplicate replaces an earlier one).
+    pub dependencies: Vec<(String, String)>,
+    pub optional_dependencies: Vec<(String, String)>,
+    pub dev_dependencies: Vec<(String, String)>,
+    pub workspaces: Vec<String>,
+}
+
+fn folded_map(obj: &Node, key: &str) -> Result<Vec<(String, String)>, crate::Error> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    match obj.get_folded(key).map(|n| (n, &n.value)) {
+        None | Some((_, Value::Null)) => {}
+        Some((_, Value::Object(members))) => {
+            for (k, v) in members {
+                let value = match &v.value {
+                    Value::String(s) => s.clone(),
+                    Value::Null => String::new(),
+                    _ => {
+                        return Err(crate::Error::format(
+                            v,
+                            format!("\"{key}\" values must be strings"),
+                        ));
+                    }
+                };
+                match out.iter_mut().find(|(name, _)| name == k) {
+                    Some(entry) => entry.1 = value,
+                    None => out.push((k.clone(), value)),
+                }
+            }
+        }
+        Some((n, _)) => {
+            return Err(crate::Error::format(
+                n,
+                format!("\"{key}\" must be an object"),
+            ));
+        }
+    }
+    Ok(out)
+}
+
+/// Parses a project `package.json` with Go `encoding/json` rules (see
+/// [`InstalledPackageParser`]).
+pub fn parse_package_json(input: &[u8]) -> Result<PackageJson, crate::Error> {
+    let root = crate::json::parse_lenient(input)?;
+    if !matches!(root.value, Value::Object(_) | Value::Null) {
+        return Err(crate::Error::format(
+            &root,
+            "package.json must be an object",
+        ));
+    }
+    let name = folded_str(&root, "name")?;
+    let version = folded_str(&root, "version")?;
+    let pkg = PackageJson {
+        dependencies: folded_map(&root, "dependencies")?,
+        optional_dependencies: folded_map(&root, "optionalDependencies")?,
+        dev_dependencies: folded_map(&root, "devDependencies")?,
+        workspaces: parse_workspaces(root.get_folded("workspaces")),
+        licenses: license_names(root.get_folded("license")),
+        id: if name.is_empty() || version.is_empty() {
+            String::new()
+        } else {
+            crate::package_id(haris_types::LangType::NodePkg, &name, &version)
+        },
+        name,
+        version,
+    };
+    if !is_valid_name(&pkg.name) {
+        return Err(crate::Error::format(
+            &root,
+            "Name can only contain URL-friendly characters",
+        ));
+    }
+    Ok(pkg)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
