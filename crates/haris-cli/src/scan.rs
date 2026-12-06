@@ -274,6 +274,47 @@ fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
     }
 }
 
+/// Orders two versions of an ecosystem's packages. Versions that do not parse sort after
+/// those that do, and among themselves as text.
+pub fn compare_versions(ecosystem: &str, a: &str, b: &str) -> std::cmp::Ordering {
+    use std::cmp::Ordering;
+    fn by<T>(a: Option<T>, b: Option<T>, cmp: impl Fn(&T, &T) -> Ordering) -> Option<Ordering> {
+        match (a, b) {
+            (Some(x), Some(y)) => Some(cmp(&x, &y)),
+            (Some(_), None) => Some(Ordering::Less),
+            (None, Some(_)) => Some(Ordering::Greater),
+            (None, None) => None,
+        }
+    }
+    let os = |scheme| haris_version::os::compare(scheme, a, b).ok();
+    let ordering = match ecosystem {
+        "npm" => by(
+            haris_version::npm::parse_version(a).ok(),
+            haris_version::npm::parse_version(b).ok(),
+            |x, y| x.compare(y),
+        ),
+        "PyPI" => by(
+            haris_version::pep440::Version::parse(a).ok(),
+            haris_version::pep440::Version::parse(b).ok(),
+            |x, y| x.compare(y),
+        ),
+        e if e.starts_with("Debian") || e.starts_with("Ubuntu") => os(Scheme::Deb),
+        e if e.starts_with("Alpine") => os(Scheme::Apk),
+        e if e.starts_with("Red Hat")
+            || e.starts_with("AlmaLinux")
+            || e.starts_with("Rocky Linux") =>
+        {
+            os(Scheme::Rpm)
+        }
+        _ => by(
+            haris_version::generic::Version::parse(a).ok(),
+            haris_version::generic::Version::parse(b).ok(),
+            |x, y| x.cmp(y),
+        ),
+    };
+    ordering.filter(|o| o.is_ne()).unwrap_or_else(|| a.cmp(b))
+}
+
 /// An advisory's ranges for one package, with its fixed versions.
 type Candidate<'a> = (&'a Advisory, Ranges, Vec<String>);
 
@@ -419,6 +460,12 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
     report.os = os;
     report.lockfiles = lockfiles;
     report.findings = merge_aliases(std::mem::take(&mut report.findings));
+    // Fixed versions in version order (`9.1.0` before `10.0.0`), not text order.
+    for f in &mut report.findings {
+        if let Some(eco) = ecosystem(f.kind, report.os.as_ref()) {
+            f.fixed.sort_by(|a, b| compare_versions(&eco, a, b));
+        }
+    }
     report.findings.sort_by(|a, b| {
         (&a.lockfile, &a.package, &a.version, &a.advisory_id).cmp(&(
             &b.lockfile,
@@ -492,6 +539,43 @@ pub fn check_root(root: &Path) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fixed_versions_sort_by_ecosystem_rules() {
+        fn sorted<'a>(eco: &str, list: &[&'a str]) -> Vec<&'a str> {
+            let mut v = list.to_vec();
+            v.sort_by(|a, b| compare_versions(eco, a, b));
+            v
+        }
+        assert_eq!(
+            sorted("npm", &["10.0.0", "9.1.0", "9.1.0-rc.1"]),
+            ["9.1.0-rc.1", "9.1.0", "10.0.0"]
+        );
+        assert_eq!(
+            sorted("PyPI", &["2.0", "1.10", "1.9.post1"]),
+            ["1.9.post1", "1.10", "2.0"]
+        );
+        assert_eq!(
+            sorted("Debian:12", &["1:1.0-1", "2.0-1", "1.10-1"]),
+            ["1.10-1", "2.0-1", "1:1.0-1"]
+        );
+        assert_eq!(
+            sorted(
+                "Rocky Linux:9",
+                &["0:7.76.1-40.el9_8.10", "0:7.76.1-40.el9_8.9"]
+            ),
+            ["0:7.76.1-40.el9_8.9", "0:7.76.1-40.el9_8.10"]
+        );
+        assert_eq!(
+            sorted("Go", &["1.57.1", "1.56.10", "1.56.3"]),
+            ["1.56.3", "1.56.10", "1.57.1"]
+        );
+        // Versions that do not parse go last.
+        assert_eq!(
+            sorted("npm", &["not-a-version", "1.0.0"]),
+            ["1.0.0", "not-a-version"]
+        );
+    }
 
     #[test]
     fn rpm_release_ecosystems() {
