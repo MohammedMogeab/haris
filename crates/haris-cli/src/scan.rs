@@ -268,6 +268,21 @@ fn parse_go_mod(path: &Path) -> Result<Vec<Package>, String> {
     Ok(packages)
 }
 
+/// Packages from `yarn.lock`, with direct, indirect and dev packages marked from the
+/// `package.json` next to it (and its workspaces) when there is one.
+fn parse_yarn(path: &Path) -> Result<Vec<Package>, String> {
+    let data = std::fs::read(path).map_err(|e| e.to_string())?;
+    let (result, patterns) = YarnParser::new()
+        .parse_with_patterns(&data)
+        .map_err(|e| e.to_string())?;
+    let dir = path.parent().unwrap_or(Path::new("."));
+    match haris_analyzer::language::yarn::apply_package_json(dir, ".", &result, &patterns) {
+        Ok(Some(packages)) => Ok(packages),
+        // Without a usable package.json the lockfile's packages are kept as they are.
+        _ => Ok(result.packages),
+    }
+}
+
 /// Packages from Julia's `Manifest.toml`; with a `Project.toml` next to it, only the
 /// packages the project reaches are kept.
 fn parse_julia(path: &Path) -> Result<Vec<Package>, String> {
@@ -484,6 +499,8 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
                 parse_go_mod(&lockfile.path)
             } else if lockfile.kind == LockfileKind::JuliaManifest {
                 parse_julia(&lockfile.path)
+            } else if lockfile.kind == LockfileKind::Yarn {
+                parse_yarn(&lockfile.path)
             } else {
                 std::fs::read(&lockfile.path)
                     .map_err(|e| e.to_string())
