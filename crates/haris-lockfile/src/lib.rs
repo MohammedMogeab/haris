@@ -5,6 +5,7 @@ pub mod dart;
 mod decode;
 pub mod dotnet;
 mod error;
+pub mod exe;
 pub mod glob;
 pub mod golang;
 pub mod hex;
