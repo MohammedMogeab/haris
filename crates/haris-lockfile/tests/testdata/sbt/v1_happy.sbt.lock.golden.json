@@ -1,0 +1,54 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "org.apache.commons:commons-lang3:3.9",
+      "name": "org.apache.commons:commons-lang3",
+      "version": "3.9",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          10,
+          25
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "org.scala-lang:scala-library:2.12.10",
+      "name": "org.scala-lang:scala-library",
+      "version": "2.12.10",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          41
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "org.typelevel:cats-core_2.12:2.9.0",
+      "name": "org.typelevel:cats-core_2.12",
+      "version": "2.9.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          42,
+          57
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

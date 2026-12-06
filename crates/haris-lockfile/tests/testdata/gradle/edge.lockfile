@@ -1,0 +1,6 @@
+a:b:1.0=testRuntimeClasspath, testCompileClasspath
+a:c:2.0=
+not:enough
+a:b:1.0=compileClasspath
+	a:d:3.0=testX
+x:y:z:w=classpath

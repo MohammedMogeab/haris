@@ -1,0 +1,1 @@
+{"lockVersion":1,"dependencies":[{"org":"o","name":"n","version":"1","configurations":["test"]},{"org":"o","name":"m","version":"2","configurations":["runtime","test"]}]}
