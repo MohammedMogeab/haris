@@ -49,7 +49,18 @@ fn source_kind(path: &str) -> Option<LockfileKind> {
     if path.rsplit('/').next() == Some("Cargo.lock") {
         return Some(LockfileKind::Cargo);
     }
+    if is_installed_gemspec(path) {
+        return Some(LockfileKind::GemSpec);
+    }
     None
+}
+
+/// `<anything>/specifications/<name>.gemspec`, where RubyGems records installed gems.
+fn is_installed_gemspec(path: &str) -> bool {
+    path.find("/specifications/").is_some_and(|i| {
+        let rest = &path[i + "/specifications/".len()..];
+        rest.len() > ".gemspec".len() && rest.ends_with(".gemspec")
+    })
 }
 
 fn is_release_file(path: &str) -> bool {
@@ -126,6 +137,12 @@ mod tests {
             Some(LockfileKind::Rpm)
         );
         assert_eq!(source_kind("app/Cargo.lock"), Some(LockfileKind::Cargo));
+        assert_eq!(
+            source_kind("usr/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec"),
+            Some(LockfileKind::GemSpec)
+        );
+        assert_eq!(source_kind("specifications/rack.gemspec"), None);
+        assert_eq!(source_kind("app/Gemfile.lock"), None);
         // Lockfiles that describe a build, not an installation, are not read.
         assert_eq!(source_kind("app/package-lock.json"), None);
         assert_eq!(source_kind("app/composer.lock"), None);
