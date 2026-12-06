@@ -10,7 +10,7 @@ This repository holds the core of the engine. It is in early development.
 |---|---|---|
 | `haris-types` | Shared data model: packages, dependencies, locations | Usable |
 | `haris-version` | Version parsing and constraint checks per ecosystem | Generic (Composer, Cargo, Go, NuGet), npm, PEP 440 (Python), semver, Debian, RPM and Alpine done |
-| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `Pipfile.lock`, `poetry.lock`, `uv.lock` done |
+| `haris-lockfile` | Lockfile and manifest parsers | `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `Pipfile.lock`, `poetry.lock`, `uv.lock`, `go.mod`, `go.sum` done |
 | `haris-detect` | Decides whether a package version is affected by an advisory | Generic, npm and PEP 440 comparers done |
 | `haris-licensing` | Licence string handling | Licence splitting done |
 | `haris-purl` | Package URLs | Planned |
@@ -23,14 +23,14 @@ This repository holds the core of the engine. It is in early development.
 ## Usage
 
 ```sh
-haris db update          # download advisories from osv.dev (npm, Packagist, crates.io, PyPI, Debian, Alpine, Red Hat, AlmaLinux, Rocky Linux)
+haris db update          # download advisories from osv.dev (npm, Packagist, crates.io, PyPI, Go, Debian, Alpine, Red Hat, AlmaLinux, Rocky Linux)
 haris db update -e Ubuntu   # Ubuntu advisories too (about 1 GB, so not downloaded by default)
 haris scan [path]        # scan a project directory, one lockfile, or a Linux root file system (e.g. /)
 ```
 
 `haris db update` downloads the [osv.dev](https://osv.dev) export for each ecosystem and stores a compact copy in the user cache directory (or `$HARIS_DB_DIR`, or `--db-dir`). Choose ecosystems with `-e npm -e Packagist`; point `--source` at a mirror for offline networks. `haris db status` shows what is stored.
 
-`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`. When the path is the root of a Debian, Ubuntu, Alpine, Red Hat Enterprise Linux, AlmaLinux or Rocky Linux file system (`/` on a server, or an unpacked container image), Haris detects the OS and also scans the installed packages in `var/lib/dpkg/status`, `lib/apk/db/installed` or the rpm database (SQLite, NDB or BerkeleyDB). Other RPM systems (Amazon Linux, Oracle, CentOS, Fedora, SUSE) are detected and their packages listed, but reported as not checked until an advisory source is added. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
+`haris scan` searches the path recursively, skipping `node_modules`, `vendor`, `target`, virtual environments (`.venv`, `venv`) and `.git`. Supported lockfiles: `composer.lock`, `Cargo.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt` (pinned `==` versions), `Pipfile.lock`, `poetry.lock`, `uv.lock`, `go.mod` (with `go.sum` for Go 1.16 and earlier). When the path is the root of a Debian, Ubuntu, Alpine, Red Hat Enterprise Linux, AlmaLinux or Rocky Linux file system (`/` on a server, or an unpacked container image), Haris detects the OS and also scans the installed packages in `var/lib/dpkg/status`, `lib/apk/db/installed` or the rpm database (SQLite, NDB or BerkeleyDB). Other RPM systems (Amazon Linux, Oracle, CentOS, Fedora, SUSE) are detected and their packages listed, but reported as not checked until an advisory source is added. Use `--format json` for machine-readable output, or `--advisories <file-or-dir>` to scan against your own [OSV](https://ossf.github.io/osv-schema/) files instead of the database.
 
 ```text
 $ haris scan .
