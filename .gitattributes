@@ -7,3 +7,6 @@ crates/haris-rpmdb/tests/testdata/Packages.db binary
 
 # go.mod fixtures keep their exact bytes (CRLF and NUL cases)
 crates/haris-lockfile/tests/testdata/gomod/*.mod -text
+
+# Image fixtures are binary
+crates/haris-artifact/tests/testdata/** binary
