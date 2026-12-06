@@ -1,0 +1,21 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "test-unit",
+      "version": "3.3.7",
+      "dev": false,
+      "licenses": [
+        "Ruby",
+        "BSDL",
+        "PSFL"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

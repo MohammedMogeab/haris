@@ -1,0 +1,36 @@
+GIT
+  remote: https://github.com/rails/rails.git
+  revision: abc123
+  specs:
+    rails (7.1.0.alpha)
+      activesupport (= 7.1.0.alpha)
+    activesupport (7.1.0.alpha)
+
+PATH
+  remote: engines/billing
+  specs:
+    billing (0.1.0)
+      nokogiri
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    nokogiri (1.13.6-x86_64-linux)
+      racc (~> 1.4)
+    nokogiri (1.13.6-arm64-darwin)
+      racc (~> 1.4)
+    racc (1.6.0)
+    weird line with too many fields
+    activesupport (6.0.0)
+
+PLATFORMS
+  arm64-darwin
+  x86_64-linux
+
+DEPENDENCIES
+  billing!
+  nokogiri
+  rails!
+
+BUNDLED WITH
+   2.4.10

@@ -1,0 +1,61 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "i18n@1.6.0",
+      "name": "i18n",
+      "version": "1.6.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          5
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "rake@13.0.1",
+      "name": "rake",
+      "version": "13.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          8,
+          8
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "concurrent-ruby@1.1.5",
+      "name": "concurrent-ruby",
+      "version": "1.1.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "i18n@1.6.0",
+      "depends_on": [
+        "concurrent-ruby@1.1.5"
+      ]
+    }
+  ]
+}

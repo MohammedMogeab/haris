@@ -1,0 +1,6 @@
+DEPENDENCIES
+  rack
+
+GEM
+  specs:
+    rack (2.2.3)

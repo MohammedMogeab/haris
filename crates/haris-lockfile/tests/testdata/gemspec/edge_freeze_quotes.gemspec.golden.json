@@ -1,0 +1,20 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "rack",
+      "version": "2.2.3",
+      "dev": false,
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

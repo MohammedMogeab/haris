@@ -1,0 +1,111 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "nokogiri@1.13.6",
+      "name": "nokogiri",
+      "version": "1.13.6",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          20,
+          20
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "activesupport@6.0.0",
+      "name": "activesupport",
+      "version": "6.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          23,
+          23
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "billing@0.1.0",
+      "name": "billing",
+      "version": "0.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          12,
+          12
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "racc@1.6.0",
+      "name": "racc",
+      "version": "1.6.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          22,
+          22
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "rails@7.1.0.alpha",
+      "name": "rails",
+      "version": "7.1.0.alpha",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          5
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "rails@7.1.0.alpha",
+      "depends_on": [
+        "activesupport@6.0.0"
+      ]
+    },
+    {
+      "id": "billing@0.1.0",
+      "depends_on": [
+        "nokogiri@1.13.6"
+      ]
+    },
+    {
+      "id": "nokogiri@1.13.6",
+      "depends_on": [
+        "racc@1.6.0"
+      ]
+    },
+    {
+      "id": "nokogiri@1.13.6",
+      "depends_on": [
+        "racc@1.6.0"
+      ]
+    }
+  ]
+}

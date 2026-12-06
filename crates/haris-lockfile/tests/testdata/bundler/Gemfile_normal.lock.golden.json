@@ -1,0 +1,138 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "dotenv@2.7.2",
+      "name": "dotenv",
+      "version": "2.7.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          6,
+          6
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "faker@1.9.3",
+      "name": "faker",
+      "version": "1.9.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          7,
+          7
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "pry@0.12.2",
+      "name": "pry",
+      "version": "0.12.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          12,
+          12
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "coderay@1.1.2",
+      "name": "coderay",
+      "version": "1.1.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "concurrent-ruby@1.1.5",
+      "name": "concurrent-ruby",
+      "version": "1.1.5",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          5
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "i18n@1.6.0",
+      "name": "i18n",
+      "version": "1.6.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          9,
+          9
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "method_source@0.9.2",
+      "name": "method_source",
+      "version": "0.9.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          11
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "faker@1.9.3",
+      "depends_on": [
+        "i18n@1.6.0"
+      ]
+    },
+    {
+      "id": "i18n@1.6.0",
+      "depends_on": [
+        "concurrent-ruby@1.1.5"
+      ]
+    },
+    {
+      "id": "pry@0.12.2",
+      "depends_on": [
+        "coderay@1.1.2",
+        "method_source@0.9.2"
+      ]
+    }
+  ]
+}

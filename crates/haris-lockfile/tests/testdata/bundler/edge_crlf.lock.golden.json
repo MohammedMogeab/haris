@@ -1,0 +1,22 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "rack@2.2.3",
+      "name": "rack",
+      "version": "2.2.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          4,
+          4
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}
