@@ -15,6 +15,7 @@ pub enum LockfileKind {
     Pipenv,
     Poetry,
     Uv,
+    GoMod,
     /// The dpkg status database of a Debian or Ubuntu file system.
     Dpkg,
     /// The apk installed database of an Alpine file system.
@@ -36,6 +37,7 @@ impl LockfileKind {
             "Pipfile.lock" => LockfileKind::Pipenv,
             "poetry.lock" => LockfileKind::Poetry,
             "uv.lock" => LockfileKind::Uv,
+            "go.mod" => LockfileKind::GoMod,
             _ => return None,
         })
     }
@@ -51,6 +53,7 @@ impl LockfileKind {
             LockfileKind::Pipenv => "pipenv",
             LockfileKind::Poetry => "poetry",
             LockfileKind::Uv => "uv",
+            LockfileKind::GoMod => "gomod",
             LockfileKind::Dpkg => "dpkg",
             LockfileKind::Apk => "apk",
             LockfileKind::Rpm => "rpm",
