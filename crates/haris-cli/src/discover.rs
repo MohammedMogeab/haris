@@ -16,6 +16,9 @@ pub enum LockfileKind {
     Poetry,
     Uv,
     GoMod,
+    Bundler,
+    /// An installed gem's specification (read in images only).
+    GemSpec,
     /// The dpkg status database of a Debian or Ubuntu file system.
     Dpkg,
     /// The apk installed database of an Alpine file system.
@@ -38,6 +41,7 @@ impl LockfileKind {
             "poetry.lock" => LockfileKind::Poetry,
             "uv.lock" => LockfileKind::Uv,
             "go.mod" => LockfileKind::GoMod,
+            "Gemfile.lock" => LockfileKind::Bundler,
             _ => return None,
         })
     }
@@ -62,6 +66,8 @@ impl LockfileKind {
             LockfileKind::Poetry => "poetry",
             LockfileKind::Uv => "uv",
             LockfileKind::GoMod => "gomod",
+            LockfileKind::Bundler => "bundler",
+            LockfileKind::GemSpec => "gemspec",
             LockfileKind::Dpkg => "dpkg",
             LockfileKind::Apk => "apk",
             LockfileKind::Rpm => "rpm",

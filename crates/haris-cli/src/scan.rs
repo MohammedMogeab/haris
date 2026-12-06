@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use haris_analyzer::os::Os;
 use haris_detect::compare::{
     Advisory as Ranges, Comparer, GenericComparer, NpmComparer, OsComparer, Pep440Comparer,
+    RubyGemsComparer,
 };
 use haris_lockfile::Parser;
 use haris_lockfile::golang::{GoModParser, merge_go_sum};
@@ -14,6 +15,7 @@ use haris_lockfile::php::composer::ComposerParser;
 use haris_lockfile::python::{
     normalize_pkg_name, pip::PipParser, pipenv::PipenvParser, poetry::PoetryParser, uv::UvParser,
 };
+use haris_lockfile::ruby::{bundler::BundlerParser, gemspec::GemspecParser};
 use haris_lockfile::rust::cargo::CargoParser;
 use haris_types::Package;
 use haris_version::os::Scheme;
@@ -86,6 +88,7 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
             "PyPI".into()
         }
         LockfileKind::GoMod => "Go".into(),
+        LockfileKind::Bundler | LockfileKind::GemSpec => "RubyGems".into(),
         LockfileKind::Dpkg => {
             let os = os?;
             match os.family.as_str() {
@@ -184,6 +187,8 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::Pipenv => PipenvParser::new().parse(data),
         LockfileKind::Poetry => PoetryParser::new().parse(data),
         LockfileKind::Uv => UvParser::new().parse(data),
+        LockfileKind::Bundler => BundlerParser::new().parse(data),
+        LockfileKind::GemSpec => GemspecParser::new().parse(data),
         LockfileKind::Dpkg => {
             return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
         }
@@ -270,6 +275,7 @@ fn is_vulnerable(ecosystem: &str, version: &str, ranges: &Ranges) -> bool {
     match ecosystem {
         "npm" => NpmComparer::new().is_vulnerable(version, ranges),
         "PyPI" => Pep440Comparer::new().is_vulnerable(version, ranges),
+        "RubyGems" => RubyGemsComparer::new().is_vulnerable(version, ranges),
         e if e.starts_with("Debian") || e.starts_with("Ubuntu") => {
             OsComparer::new(Scheme::Deb).is_vulnerable(version, ranges)
         }
@@ -306,6 +312,11 @@ pub fn compare_versions(ecosystem: &str, a: &str, b: &str) -> std::cmp::Ordering
         "PyPI" => by(
             haris_version::pep440::Version::parse(a).ok(),
             haris_version::pep440::Version::parse(b).ok(),
+            |x, y| x.compare(y),
+        ),
+        "RubyGems" => by(
+            haris_version::gem::Version::parse(a).ok(),
+            haris_version::gem::Version::parse(b).ok(),
             |x, y| x.compare(y),
         ),
         e if e.starts_with("Debian") || e.starts_with("Ubuntu") => os(Scheme::Deb),
