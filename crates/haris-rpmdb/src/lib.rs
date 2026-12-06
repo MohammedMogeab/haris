@@ -42,11 +42,56 @@ pub fn list_packages(path: &Path) -> Result<Vec<PackageInfo>, Error> {
     let data = std::fs::read(path)?;
     let blobs = if sqlite::is_sqlite(&data)? {
         sqlite::read(path)?
-    } else if let Some(blobs) = ndb::read(&data)? {
-        blobs
     } else {
-        bdb::read(&data)?
+        read_blobs(&data)?
     };
+    packages(&blobs)
+}
+
+/// Lists the packages in a database held in memory (e.g. read from an image layer).
+/// SQLite databases are written to a temporary file to be opened.
+pub fn list_packages_from_bytes(data: &[u8]) -> Result<Vec<PackageInfo>, Error> {
+    if !sqlite::is_sqlite(data)? {
+        return packages(&read_blobs(data)?);
+    }
+    let dir = temp_dir()?;
+    let path = dir.join("rpmdb.sqlite");
+    let result = std::fs::write(&path, data)
+        .map_err(Error::from)
+        .and_then(|()| sqlite::read(&path));
+    let _ = std::fs::remove_dir_all(&dir);
+    packages(&result?)
+}
+
+/// A new private directory under the system temporary directory.
+fn temp_dir() -> Result<std::path::PathBuf, Error> {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let base = std::env::temp_dir();
+    for _ in 0..100 {
+        let n = COUNTER.fetch_add(1, Ordering::Relaxed);
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.subsec_nanos());
+        let dir = base.join(format!("haris-rpmdb-{}-{n}-{nanos}", std::process::id()));
+        // create_dir fails if it exists, so the directory is ours alone.
+        match std::fs::create_dir(&dir) {
+            Ok(()) => return Ok(dir),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.into()),
+        }
+    }
+    Err(Error("could not create a temporary directory".into()))
+}
+
+fn read_blobs(data: &[u8]) -> Result<Vec<Vec<u8>>, Error> {
+    match ndb::read(data)? {
+        Some(blobs) => Ok(blobs),
+        None => bdb::read(data),
+    }
+}
+
+fn packages(blobs: &[Vec<u8>]) -> Result<Vec<PackageInfo>, Error> {
     blobs
         .iter()
         .map(|blob| {

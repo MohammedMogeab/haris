@@ -60,3 +60,17 @@ fn header_needs_tags() {
     assert!(haris_rpmdb::header::import(&[0, 0, 0, 0, 0, 0, 0, 0]).is_err());
     assert!(haris_rpmdb::header::import(&[0, 0]).is_err());
 }
+
+#[test]
+fn reads_databases_from_memory() {
+    for name in ["rpmdb.sqlite", "Packages", "Packages.db"] {
+        let path = testdata(name);
+        let from_file = haris_rpmdb::list_packages(&path).unwrap();
+        let bytes = std::fs::read(&path).unwrap();
+        assert_eq!(
+            haris_rpmdb::list_packages_from_bytes(&bytes).unwrap(),
+            from_file,
+            "{name}"
+        );
+    }
+}
