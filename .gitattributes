@@ -15,3 +15,4 @@ crates/haris-artifact/tests/testdata/** binary
 crates/haris-lockfile/tests/testdata/**/edge_crlf* -text
 crates/haris-lockfile/tests/testdata/nuget_lock/* -text
 crates/haris-lockfile/tests/testdata/**/edge* -text
+crates/haris-lockfile/tests/testdata/node_pkg/edge_bad_utf8.json binary

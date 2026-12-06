@@ -1,0 +1,17 @@
+{
+  "dependencies": [],
+  "error": false,
+  "packages": [
+    {
+      "id": "null-license@1.0.0",
+      "name": "null-license",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ]
+}

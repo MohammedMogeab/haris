@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "error": false,
+  "packages": [
+    {
+      "id": "@scope/pkg@3.0.0",
+      "name": "@scope/pkg",
+      "version": "3.0.0",
+      "dev": false,
+      "licenses": [
+        "ISC"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ]
+}

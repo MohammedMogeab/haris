@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "error": false,
+  "packages": [
+    {
+      "id": "x@2.0.0",
+      "name": "x",
+      "version": "2.0.0",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ]
+}

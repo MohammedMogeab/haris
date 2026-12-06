@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "error": false,
+  "packages": [
+    {
+      "id": "bootstrap@5.0.2",
+      "name": "bootstrap",
+      "version": "5.0.2",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ]
+}

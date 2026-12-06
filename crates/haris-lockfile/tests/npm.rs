@@ -11,3 +11,11 @@ fn npm_reference_files() {
 fn npm_edge_cases() {
     golden::check_all("npm/edge", &NpmParser::new());
 }
+
+#[test]
+fn installed_package_json_reference_files() {
+    golden::check_all(
+        "node_pkg",
+        &haris_lockfile::nodejs::packagejson::InstalledPackageParser::new(),
+    );
+}

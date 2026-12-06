@@ -1,0 +1,17 @@
+{
+  "dependencies": [],
+  "error": false,
+  "packages": [
+    {
+      "id": "b@1.0.0",
+      "name": "b",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "error": false,
+  "packages": [
+    {
+      "id": "mixed-array-license@1.0.0",
+      "name": "mixed-array-license",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [
+        "MIT"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ]
+}
