@@ -1,6 +1,7 @@
 //! Lockfile and manifest parsers.
 
 mod decode;
+pub mod dotnet;
 mod error;
 pub mod glob;
 pub mod golang;

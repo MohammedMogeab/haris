@@ -41,6 +41,7 @@ clap = { version = "4", features = ["derive"] }
 ureq = "3"
 flate2 = "1"
 tar = "0.4"
+roxmltree = "0.20"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 yaml-rust2 = "0.13"
 
