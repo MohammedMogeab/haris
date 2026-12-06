@@ -1,0 +1,4 @@
+# This is a Gradle generated file for dependency locking.
+com.fasterxml.jackson.core:jackson-databind:2.13.4=compileClasspath,runtimeClasspath
+junit:junit:4.13.2=testCompileClasspath,testRuntimeClasspath
+empty=annotationProcessor

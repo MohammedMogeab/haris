@@ -272,13 +272,20 @@ fn db_status_on_an_empty_database() {
 #[test]
 fn db_update_rejects_unknown_ecosystems_before_downloading() {
     let empty = temp_dir("db-bad-eco");
-    let out = haris(&["db", "update", "-e", "Maven", "--db-dir", &path_arg(&empty)]);
+    let out = haris(&[
+        "db",
+        "update",
+        "-e",
+        "Hackage",
+        "--db-dir",
+        &path_arg(&empty),
+    ]);
     std::fs::remove_dir_all(&empty).unwrap();
     assert_eq!(out.status.code(), Some(2));
     assert!(
         String::from_utf8(out.stderr)
             .unwrap()
-            .contains("unsupported ecosystem: Maven")
+            .contains("unsupported ecosystem: Hackage")
     );
 }
 
@@ -654,4 +661,31 @@ fn scans_nuget_lockfiles() {
         findings(&report),
         owned(&[("Newtonsoft.Json", "12.0.3", "GHSA-5crp-9r3c-p9vr")])
     );
+}
+
+#[test]
+fn scans_gradle_lockfiles_with_maven_versions() {
+    // Real advisory: jackson-databind 2.13.4 is fixed in the four-part 2.13.4.2.
+    let root = fixtures().join("gradle-project");
+    let advisories = fixtures().join("maven-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        findings(&report),
+        owned(&[(
+            "com.fasterxml.jackson.core:jackson-databind",
+            "2.13.4",
+            "GHSA-jjjh-jjxp-wpff"
+        )])
+    );
+    // junit is test-only.
+    assert_eq!(report["findings"][0]["dev"], false);
 }
