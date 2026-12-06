@@ -3,6 +3,7 @@
 mod decode;
 mod error;
 pub mod glob;
+pub mod golang;
 mod id;
 pub mod json;
 pub mod nodejs;
