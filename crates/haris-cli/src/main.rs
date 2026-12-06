@@ -52,8 +52,15 @@ enum DbCommand {
         /// Ecosystem to update (repeatable): npm, Packagist, crates.io, PyPI, Go, Debian, Alpine,
         /// "Red Hat", AlmaLinux, "Rocky Linux",
         /// Ubuntu. Defaults to all except Ubuntu (about 1 GB), which must be named.
-        #[arg(short, long = "ecosystem")]
+        #[arg(short, long = "ecosystem", conflicts_with = "for_path")]
         ecosystems: Vec<String>,
+        /// Update only the ecosystems needed to scan this path (a project directory,
+        /// lockfile, or file system root). Includes Ubuntu when the path is an Ubuntu system.
+        #[arg(long = "for", value_name = "PATH")]
+        for_path: Option<PathBuf>,
+        /// Download every export even if it has not changed since the last update.
+        #[arg(long)]
+        force: bool,
         /// Database directory. Defaults to $HARIS_DB_DIR or the user cache directory.
         #[arg(long)]
         db_dir: Option<PathBuf>,
@@ -97,10 +104,12 @@ fn main() -> ExitCode {
             command:
                 DbCommand::Update {
                     ecosystems,
+                    for_path,
+                    force,
                     db_dir,
                     source,
                 },
-        } => run_update(ecosystems, db_dir, &source),
+        } => run_update(ecosystems, for_path.as_deref(), force, db_dir, &source),
         Command::Db {
             command: DbCommand::Status { db_dir },
         } => run_status(db_dir),
@@ -137,9 +146,10 @@ fn run_scan(
             match db::load(&dir, &needed) {
                 Ok((_, missing)) if !missing.is_empty() => {
                     return fail(format!(
-                        "no advisories for {} in {}; run `haris db update` first",
+                        "no advisories for {} in {}; run `haris db update --for {}` first",
                         missing.join(", "),
-                        dir.display()
+                        dir.display(),
+                        path.display()
                     ));
                 }
                 Ok((a, _)) => a,
@@ -163,24 +173,57 @@ fn run_scan(
     }
 }
 
-fn run_update(ecosystems: Vec<String>, db_dir: Option<PathBuf>, source: &str) -> ExitCode {
+/// The advisory databases needed to scan `path`.
+fn databases_for(path: &Path) -> Result<Vec<String>, String> {
+    scan::check_root(path).map_err(|e| format!("cannot scan {}: {e}", path.display()))?;
+    let (os, lockfiles) =
+        scan::discover_all(path).map_err(|e| format!("cannot scan {}: {e}", path.display()))?;
+    let mut names: Vec<String> = scan::ecosystems(&lockfiles, os.as_ref())
+        .iter()
+        .map(|e| scan::database_name(e).to_string())
+        .collect();
+    names.sort();
+    names.dedup();
+    Ok(names)
+}
+
+fn run_update(
+    ecosystems: Vec<String>,
+    for_path: Option<&Path>,
+    force: bool,
+    db_dir: Option<PathBuf>,
+    source: &str,
+) -> ExitCode {
     let dir = match resolve_db_dir(db_dir) {
         Ok(d) => d,
         Err(e) => return fail(e),
     };
-    let selected: Vec<&str> = if ecosystems.is_empty() {
-        db::DEFAULT_ECOSYSTEMS.to_vec()
-    } else {
-        ecosystems.iter().map(String::as_str).collect()
+    let needed = match for_path.map(databases_for).transpose() {
+        Ok(n) => n,
+        Err(e) => return fail(e),
     };
-    let result = db::update(&dir, &selected, source, db::download, |eco, url| {
-        eprintln!("Downloading {eco} advisories from {url}");
+    let selected: Vec<&str> = match &needed {
+        Some(names) => names.iter().map(String::as_str).collect(),
+        None if ecosystems.is_empty() => db::DEFAULT_ECOSYSTEMS.to_vec(),
+        None => ecosystems.iter().map(String::as_str).collect(),
+    };
+    if selected.is_empty() {
+        println!("Nothing to update: no supported lockfiles or OS packages found.");
+        return ExitCode::SUCCESS;
+    }
+    let result = db::update(&dir, &selected, source, force, db::download, |eco, url| {
+        eprintln!("Checking {eco} advisories at {url}");
     });
     match result {
-        Ok(meta) => {
+        Ok(updated) => {
             for eco in &selected {
-                let info = &meta.ecosystems[*eco];
-                println!("{eco}: {} advisories", info.advisories);
+                let info = &updated.metadata.ecosystems[*eco];
+                let note = if updated.unchanged.iter().any(|u| u == eco) {
+                    " (unchanged)"
+                } else {
+                    ""
+                };
+                println!("{eco}: {} advisories{note}", info.advisories);
             }
             println!("Database: {}", dir.display());
             ExitCode::SUCCESS
@@ -204,8 +247,13 @@ fn run_status(db_dir: Option<PathBuf>) -> ExitCode {
         return ExitCode::SUCCESS;
     }
     for (eco, info) in &meta.ecosystems {
+        let checked = if info.checked_at > info.updated_at {
+            format!(", checked {}", db::format_time(info.checked_at))
+        } else {
+            String::new()
+        };
         println!(
-            "{eco}: {} advisories, updated {}",
+            "{eco}: {} advisories, updated {}{checked}",
             info.advisories,
             db::format_time(info.updated_at)
         );
