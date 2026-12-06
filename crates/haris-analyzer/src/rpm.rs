@@ -33,7 +33,15 @@ fn split_file_name(file_name: &str) -> Option<(&str, &str, &str)> {
 /// Dependencies (`Requires`) are resolved to package IDs through each package's
 /// `Provides`; unresolved ones are dropped.
 pub fn parse_database(path: &Path) -> Result<Vec<Package>, Error> {
-    let infos = haris_rpmdb::list_packages(path)?;
+    to_packages(haris_rpmdb::list_packages(path)?)
+}
+
+/// Like [`parse_database`], for a database held in memory.
+pub fn parse_database_bytes(data: &[u8]) -> Result<Vec<Package>, Error> {
+    to_packages(haris_rpmdb::list_packages_from_bytes(data)?)
+}
+
+fn to_packages(infos: Vec<haris_rpmdb::PackageInfo>) -> Result<Vec<Package>, Error> {
     let mut pkgs = Vec::with_capacity(infos.len());
     let mut requires = Vec::with_capacity(infos.len());
     // Capability → ID of the package providing it (the last one wins).
