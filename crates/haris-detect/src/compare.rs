@@ -1,7 +1,7 @@
 //! Decides whether an installed version is affected by an advisory.
 
 use haris_version::generic::{BuildMetadataOrder, Constraints, Version};
-use haris_version::{npm, os, pep440};
+use haris_version::{gem, npm, os, pep440};
 
 /// The version ranges of one advisory for one package.
 ///
@@ -164,6 +164,28 @@ impl Comparer for Pep440Comparer {
     }
 }
 
+/// Comparer for RubyGems (`~> 2.1`, `>= 1.0, < 2.0`).
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct RubyGemsComparer;
+
+impl RubyGemsComparer {
+    pub fn new() -> Self {
+        RubyGemsComparer
+    }
+
+    fn matches(version: &str, constraint: &str) -> Option<bool> {
+        let v = gem::Version::parse(version).ok()?;
+        let c = gem::Constraints::parse(constraint).ok()?;
+        Some(c.check(&v))
+    }
+}
+
+impl Comparer for RubyGemsComparer {
+    fn is_vulnerable(&self, version: &str, advisory: &Advisory) -> bool {
+        is_vulnerable(version, advisory, Self::matches)
+    }
+}
+
 /// Comparer for OS packages (Debian/Ubuntu, Alpine, RPM-based distributions).
 /// Constraint alternatives are separated by `||`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -202,6 +224,19 @@ mod tests {
             patched_versions: patched.iter().map(|s| s.to_string()).collect(),
             unaffected_versions: Vec::new(),
         }
+    }
+
+    #[test]
+    fn rubygems_pessimistic_and_prerelease() {
+        let c = RubyGemsComparer::new();
+        let a = adv(&[], &["~> 6.1.7, >= 6.1.7.1", ">= 7.0.4.1"]);
+        assert!(c.is_vulnerable("6.1.7", &a));
+        assert!(!c.is_vulnerable("6.1.7.1", &a));
+        assert!(c.is_vulnerable("7.0.4", &a));
+        assert!(!c.is_vulnerable("7.1.0", &a));
+        // A prerelease sorts before its release.
+        assert!(c.is_vulnerable("7.0.4.1.rc1", &a));
+        assert!(!c.is_vulnerable("not a version", &a));
     }
 
     #[test]
