@@ -13,3 +13,4 @@ crates/haris-artifact/tests/testdata/** binary
 
 # Line-ending test fixtures keep their exact bytes
 crates/haris-lockfile/tests/testdata/**/edge_crlf* -text
+crates/haris-lockfile/tests/testdata/nuget_lock/* -text
