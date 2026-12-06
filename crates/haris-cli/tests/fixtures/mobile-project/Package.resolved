@@ -1,0 +1,1 @@
+{"pins":[{"identity":"vapor","kind":"remoteSourceControl","location":"https://github.com/vapor/vapor.git","state":{"revision":"abc","version":"4.70.0"}}],"version":2}

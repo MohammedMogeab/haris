@@ -689,3 +689,42 @@ fn scans_gradle_lockfiles_with_maven_versions() {
     // junit is test-only.
     assert_eq!(report["findings"][0]["dev"], false);
 }
+
+#[test]
+fn scans_dart_elixir_and_swift_and_reports_cocoapods_as_unchecked() {
+    let root = fixtures().join("mobile-project");
+    let advisories = fixtures().join("mobile-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        findings(&report),
+        owned(&[
+            // Grouped by file: Package.resolved, mix.lock, pubspec.lock.
+            ("github.com/vapor/vapor", "4.70.0", "HARIS-TEST-0303"),
+            ("plug", "1.14.0", "HARIS-TEST-0302"),
+            ("http", "0.13.5", "HARIS-TEST-0301"),
+        ])
+    );
+    assert_eq!(report["unchecked"], serde_json::json!(["Podfile.lock"]));
+    let table = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+    ]);
+    let stdout = String::from_utf8_lossy(&table.stdout);
+    assert!(
+        stdout.contains(
+            "Not checked: Podfile.lock (no advisories are available for this ecosystem yet)"
+        ),
+        "{stdout}"
+    );
+}
