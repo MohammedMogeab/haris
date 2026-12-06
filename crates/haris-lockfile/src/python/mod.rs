@@ -4,6 +4,7 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
+pub mod packaging;
 pub mod pip;
 pub mod pipenv;
 pub mod poetry;
