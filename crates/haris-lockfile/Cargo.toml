@@ -11,6 +11,7 @@ publish.workspace = true
 haris-types.workspace = true
 haris-version.workspace = true
 haris-licensing.workspace = true
+flate2.workspace = true
 regex.workspace = true
 roxmltree.workspace = true
 serde.workspace = true

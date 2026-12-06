@@ -639,7 +639,7 @@ static TOOLCHAIN_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^default$|^go1($|\.)").expect("valid regex"));
 
 /// Unquotes a Go double-quoted string literal.
-fn unquote(s: &str) -> std::result::Result<String, String> {
+pub(crate) fn unquote(s: &str) -> std::result::Result<String, String> {
     let invalid = || "invalid syntax".to_string();
     let body = s
         .strip_prefix('"')
