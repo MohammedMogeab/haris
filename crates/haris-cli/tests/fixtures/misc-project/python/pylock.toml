@@ -1,0 +1,6 @@
+lock-version = "1.0"
+created-by = "pip"
+
+[[packages]]
+name = "Jinja2"
+version = "3.1.2"

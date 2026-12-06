@@ -728,3 +728,28 @@ fn scans_dart_elixir_and_swift_and_reports_cocoapods_as_unchecked() {
         "{stdout}"
     );
 }
+
+#[test]
+fn scans_julia_pylock_and_lists_conan_as_unchecked() {
+    let root = fixtures().join("misc-project");
+    let advisories = fixtures().join("misc-advisories.json");
+    let out = haris(&[
+        "scan",
+        &path_arg(&root),
+        "--advisories",
+        &path_arg(&advisories),
+        "--format",
+        "json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    // Julia's Project.toml does not reach "Unused", so it is not reported.
+    assert_eq!(
+        findings(&report),
+        owned(&[
+            ("HTTP", "1.5.0", "HARIS-TEST-0401"),
+            ("jinja2", "3.1.2", "HARIS-TEST-0403"),
+        ])
+    );
+    assert_eq!(report["unchecked"], serde_json::json!(["cpp/conan.lock"]));
+}
