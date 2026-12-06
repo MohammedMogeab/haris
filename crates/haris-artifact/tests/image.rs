@@ -51,12 +51,18 @@ fn check(name: &str) {
             ("etc/debian_version", 0),
             ("opt/tool/Cargo.lock", 1),
             ("srv/new/Cargo.lock", 1),
+            ("usr/lib/node_modules/lodash/package.json", 0),
             ("usr/lib/os-release", 0),
+            (
+                "usr/lib/python3/dist-packages/requests-2.25.0.dist-info/METADATA",
+                0
+            ),
             (
                 "usr/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec",
                 0
             ),
             ("var/lib/dpkg/status", 1),
+            ("var/www/vendor/composer/installed.json", 0),
         ],
         "{name}"
     );

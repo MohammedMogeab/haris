@@ -581,12 +581,27 @@ fn scans_the_final_file_system_of_an_image() {
                 ("opt/tool/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
                 ("srv/new/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
                 (
+                    "usr/lib/node_modules/lodash/package.json",
+                    "lodash",
+                    "HARIS-TEST-0205",
+                ),
+                (
+                    "usr/lib/python3/dist-packages/requests-2.25.0.dist-info/METADATA",
+                    "requests",
+                    "HARIS-TEST-0206",
+                ),
+                (
                     "usr/lib/ruby/gems/3.1.0/specifications/rack-2.2.3.gemspec",
                     "rack",
                     "HARIS-TEST-0204",
                 ),
                 ("var/lib/dpkg/status", "curl", "HARIS-TEST-0201"),
                 ("var/lib/dpkg/status", "libcurl4", "HARIS-TEST-0201"),
+                (
+                    "var/www/vendor/composer/installed.json",
+                    "guzzlehttp/psr7",
+                    "HARIS-TEST-0207",
+                ),
             ]),
             "{target}"
         );

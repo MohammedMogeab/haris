@@ -98,5 +98,80 @@
     ]
    }
   ]
+ },
+ {
+  "id": "HARIS-TEST-0205",
+  "summary": "lodash issue",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "lodash"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HARIS-TEST-0206",
+  "summary": "requests issue",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "PyPI",
+     "name": "requests"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.31.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HARIS-TEST-0207",
+  "summary": "guzzlehttp/psr7 issue",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Packagist",
+     "name": "guzzlehttp/psr7"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.8.4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]
