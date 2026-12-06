@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 
 use haris_lockfile::glob::path_match;
 
+pub mod composer;
+pub mod python;
 pub mod yarn;
 
 /// `path.Join` for `/`-separated relative paths, cleaned.
