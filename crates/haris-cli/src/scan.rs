@@ -51,9 +51,19 @@ pub struct ScanError {
     pub message: String,
 }
 
+/// The image a report is about.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ImageSummary {
+    pub name: String,
+    pub repo_tags: Vec<String>,
+    pub layers: usize,
+}
+
 /// The result of a scan.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Report {
+    /// Set when a container image was scanned.
+    pub image: Option<ImageSummary>,
     /// The operating system detected at the scan root, if any.
     pub os: Option<Os>,
     pub lockfiles: Vec<Lockfile>,
@@ -383,19 +393,48 @@ pub fn ecosystems(lockfiles: &[Lockfile], os: Option<&Os>) -> Vec<String> {
 
 /// Scans already discovered lockfiles against `advisories`.
 pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Advisory]) -> Report {
+    let parsed = lockfiles
+        .into_iter()
+        .map(|lockfile| {
+            let packages = if lockfile.kind == LockfileKind::Rpm {
+                haris_analyzer::rpm::parse_database(&lockfile.path).map_err(|e| e.to_string())
+            } else if lockfile.kind == LockfileKind::GoMod {
+                parse_go_mod(&lockfile.path)
+            } else {
+                std::fs::read(&lockfile.path)
+                    .map_err(|e| e.to_string())
+                    .and_then(|data| parse(lockfile.kind, &data))
+            };
+            (lockfile, packages)
+        })
+        .collect();
+    scan_parsed(parsed, os, advisories)
+}
+
+/// Parses file content of a given kind (not RPM databases or `go.mod`, which need more
+/// than one file or a path).
+pub fn parse_content(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
+    match kind {
+        LockfileKind::Rpm => {
+            haris_analyzer::rpm::parse_database_bytes(data).map_err(|e| e.to_string())
+        }
+        _ => parse(kind, data),
+    }
+}
+
+/// Matches already parsed packages against `advisories`.
+pub fn scan_parsed(
+    parsed: Vec<(Lockfile, Result<Vec<Package>, String>)>,
+    os: Option<Os>,
+    advisories: &[Advisory],
+) -> Report {
     let index = Index::new(advisories);
     let mut report = Report::default();
+    let mut lockfiles = Vec::with_capacity(parsed.len());
 
-    for lockfile in &lockfiles {
-        let parsed = if lockfile.kind == LockfileKind::Rpm {
-            haris_analyzer::rpm::parse_database(&lockfile.path).map_err(|e| e.to_string())
-        } else if lockfile.kind == LockfileKind::GoMod {
-            parse_go_mod(&lockfile.path)
-        } else {
-            std::fs::read(&lockfile.path)
-                .map_err(|e| e.to_string())
-                .and_then(|data| parse(lockfile.kind, &data))
-        };
+    for (lockfile, parsed) in parsed {
+        lockfiles.push(lockfile.clone());
+        let lockfile = &lockfile;
         let packages = match parsed {
             Ok(p) => p,
             Err(message) => {
