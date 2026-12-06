@@ -29,10 +29,27 @@ pub fn table(report: &Report, root: &Path) -> String {
         .iter()
         .map(|f| (&f.lockfile, &f.package, &f.version))
         .collect();
+    let databases = report
+        .lockfiles
+        .iter()
+        .filter(|l| l.kind.is_os_database())
+        .count();
+    let lockfiles = report.lockfiles.len() - databases;
+    let mut sources = Vec::new();
+    if lockfiles > 0 || databases == 0 {
+        sources.push(plural(lockfiles, "lockfile", "lockfiles"));
+    }
+    if databases > 0 {
+        sources.push(plural(
+            databases,
+            "OS package database",
+            "OS package databases",
+        ));
+    }
     let _ = writeln!(
         out,
         "Scanned {} and {}. Found {} with {}.",
-        plural(report.lockfiles.len(), "lockfile", "lockfiles"),
+        sources.join(", "),
         plural(report.packages, "package", "packages"),
         plural(
             vulnerable.len(),

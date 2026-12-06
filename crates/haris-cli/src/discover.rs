@@ -42,6 +42,14 @@ impl LockfileKind {
         })
     }
 
+    /// Whether this is an installed-package database of an OS rather than a lockfile.
+    pub const fn is_os_database(self) -> bool {
+        matches!(
+            self,
+            LockfileKind::Dpkg | LockfileKind::Apk | LockfileKind::Rpm
+        )
+    }
+
     pub const fn as_str(self) -> &'static str {
         match self {
             LockfileKind::Composer => "composer",
