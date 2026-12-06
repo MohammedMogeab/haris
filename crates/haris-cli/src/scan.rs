@@ -268,6 +268,54 @@ fn parse_go_mod(path: &Path) -> Result<Vec<Package>, String> {
     Ok(packages)
 }
 
+/// A manifest step: refines a lockfile's packages from files in its directory.
+type Step = fn(&Path, &[Package]) -> Result<Option<Vec<Package>>, String>;
+
+/// Parses a lockfile and applies `step` with the files next to it; without them (or if
+/// they cannot be read) the lockfile's packages are kept as they are.
+fn parse_with_step(kind: LockfileKind, path: &Path, step: Step) -> Result<Vec<Package>, String> {
+    let data = std::fs::read(path).map_err(|e| e.to_string())?;
+    let packages = parse_with_deps(kind, &data)?;
+    let dir = path.parent().unwrap_or(Path::new("."));
+    match step(dir, &packages) {
+        Ok(Some(refined)) => Ok(refined),
+        _ => Ok(packages),
+    }
+}
+
+/// Parses a lockfile and attaches each package's dependencies to it.
+fn parse_with_deps(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
+    let result = match kind {
+        LockfileKind::Poetry => PoetryParser::new().parse(data),
+        LockfileKind::Pylock => PylockParser::new().parse(data),
+        _ => return parse(kind, data),
+    }
+    .map_err(|e| e.to_string())?;
+    Ok(result
+        .packages
+        .iter()
+        .map(|p| {
+            let mut p = p.clone();
+            if let Some(d) = result.dependencies.iter().find(|d| d.id == p.id) {
+                p.depends_on = d.depends_on.clone();
+            }
+            p
+        })
+        .collect())
+}
+
+/// Packages from `composer.lock`, marked direct or indirect from the `composer.json` next
+/// to it when there is one.
+fn parse_composer(path: &Path) -> Result<Vec<Package>, String> {
+    let data = std::fs::read(path).map_err(|e| e.to_string())?;
+    let packages = parse(LockfileKind::Composer, &data)?;
+    let dir = path.parent().unwrap_or(Path::new("."));
+    match haris_analyzer::language::composer::apply_composer_json(dir, &packages) {
+        Ok(Some(marked)) => Ok(marked),
+        _ => Ok(packages),
+    }
+}
+
 /// Packages from `yarn.lock`, with direct, indirect and dev packages marked from the
 /// `package.json` next to it (and its workspaces) when there is one.
 fn parse_yarn(path: &Path) -> Result<Vec<Package>, String> {
@@ -501,6 +549,20 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
                 parse_julia(&lockfile.path)
             } else if lockfile.kind == LockfileKind::Yarn {
                 parse_yarn(&lockfile.path)
+            } else if lockfile.kind == LockfileKind::Composer {
+                parse_composer(&lockfile.path)
+            } else if lockfile.kind == LockfileKind::Poetry {
+                parse_with_step(
+                    lockfile.kind,
+                    &lockfile.path,
+                    haris_analyzer::language::python::apply_poetry_pyproject,
+                )
+            } else if lockfile.kind == LockfileKind::Pylock {
+                parse_with_step(
+                    lockfile.kind,
+                    &lockfile.path,
+                    haris_analyzer::language::python::apply_pylock_pyproject,
+                )
             } else {
                 std::fs::read(&lockfile.path)
                     .map_err(|e| e.to_string())
