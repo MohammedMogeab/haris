@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use haris_types::{Package, sort_packages};
 
+pub mod bun;
 pub mod npm;
 pub mod packagejson;
 pub mod pnpm;
