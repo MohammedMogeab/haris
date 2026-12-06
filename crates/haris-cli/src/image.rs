@@ -58,7 +58,8 @@ fn source_kind(path: &str) -> Option<LockfileKind> {
         kind @ (LockfileKind::NugetLock
         | LockfileKind::NugetConfig
         | LockfileKind::PackagesProps
-        | LockfileKind::DotNetDeps),
+        | LockfileKind::DotNetDeps
+        | LockfileKind::JuliaManifest),
     ) = LockfileKind::from_file_name(name)
     {
         return Some(kind);

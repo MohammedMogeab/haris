@@ -25,6 +25,10 @@ pub enum LockfileKind {
     SwiftResolved,
     PodfileLock,
     MixLock,
+    ConanLock,
+    /// Julia's `Manifest.toml` (with `Project.toml` next to it when present).
+    JuliaManifest,
+    Pylock,
     NugetConfig,
     /// `Directory.Packages.props` and other `*packages.props` files.
     PackagesProps,
@@ -61,6 +65,16 @@ impl LockfileKind {
             "Package.resolved" => LockfileKind::SwiftResolved,
             "Podfile.lock" => LockfileKind::PodfileLock,
             "mix.lock" => LockfileKind::MixLock,
+            "conan.lock" => LockfileKind::ConanLock,
+            "Manifest.toml" => LockfileKind::JuliaManifest,
+            "pylock.toml" => LockfileKind::Pylock,
+            n if n
+                .strip_prefix("pylock.")
+                .and_then(|r| r.strip_suffix(".toml"))
+                .is_some_and(|id| !id.is_empty() && !id.contains('.')) =>
+            {
+                LockfileKind::Pylock
+            }
             n if n.ends_with("gradle.lockfile") => LockfileKind::GradleLock,
             "packages.config" => LockfileKind::NugetConfig,
             n if n.to_lowercase().ends_with("packages.props") => LockfileKind::PackagesProps,
@@ -97,6 +111,9 @@ impl LockfileKind {
             LockfileKind::SwiftResolved => "swift",
             LockfileKind::PodfileLock => "cocoapods",
             LockfileKind::MixLock => "hex",
+            LockfileKind::ConanLock => "conan",
+            LockfileKind::JuliaManifest => "julia",
+            LockfileKind::Pylock => "pylock",
             LockfileKind::PackagesProps => "packages-props",
             LockfileKind::DotNetDeps => "dotnet-core",
             LockfileKind::GemSpec => "gemspec",
