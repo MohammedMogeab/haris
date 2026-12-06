@@ -1,0 +1,39 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "Microsoft.Extensions.Configuration@2.1.1",
+      "name": "Microsoft.Extensions.Configuration",
+      "version": "2.1.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions@2.2.1",
+      "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "2.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.Extensions.Http@3.2.1",
+      "name": "Microsoft.Extensions.Http",
+      "version": "3.2.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

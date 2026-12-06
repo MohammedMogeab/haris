@@ -1,0 +1,84 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "Web/1.0.0",
+      "name": "Web",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "root",
+      "depends_on": [],
+      "locations": [
+        [
+          48,
+          52
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Api/1.0.0",
+      "name": "Api",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          60,
+          64
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Data/1.0.0",
+      "name": "Data",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "workspace",
+      "depends_on": [],
+      "locations": [
+        [
+          65,
+          69
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Newtonsoft.Json/13.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "13.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          53,
+          59
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "Api/1.0.0",
+      "depends_on": [
+        "Data/1.0.0"
+      ]
+    },
+    {
+      "id": "Web/1.0.0",
+      "depends_on": [
+        "Api/1.0.0",
+        "Newtonsoft.Json/13.0.3"
+      ]
+    }
+  ]
+}

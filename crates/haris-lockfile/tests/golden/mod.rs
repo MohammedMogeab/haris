@@ -112,7 +112,7 @@ pub fn check_one(name: &str, result: Result<ParseResult, haris_lockfile::Error>,
     check_one_with(name, result, golden, false);
 }
 
-/// Like [`check_one`]; with `unordered`, package order is ignored.
+/// Like [`check_one`]; with `unordered`, package and dependency order is ignored.
 pub fn check_one_with(
     name: &str,
     result: Result<ParseResult, haris_lockfile::Error>,
@@ -148,6 +148,10 @@ pub fn check_one_with(
         .collect();
     normalize_deps(&mut got);
     normalize_deps(&mut golden.dependencies);
+    if unordered {
+        got.sort_by(|a, b| a.id.cmp(&b.id));
+        golden.dependencies.sort_by(|a, b| a.id.cmp(&b.id));
+    }
     assert_eq!(got, golden.dependencies, "{name}: dependencies");
 }
 

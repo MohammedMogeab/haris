@@ -1,0 +1,79 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "ExampleApp1/1.0.0",
+      "name": "ExampleApp1",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "root",
+      "depends_on": [],
+      "locations": [
+        [
+          46,
+          50
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.AspNetCore.App.Runtime.linux-x64/8.0.0",
+      "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+      "version": "8.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          63,
+          67
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.NETCore.App.Runtime.linux-x64/8.0.0",
+      "name": "Microsoft.NETCore.App.Runtime.linux-x64",
+      "version": "8.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          58,
+          62
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Newtonsoft.Json/13.0.1",
+      "name": "Newtonsoft.Json",
+      "version": "13.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          51,
+          57
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "ExampleApp1/1.0.0",
+      "depends_on": [
+        "Microsoft.AspNetCore.App.Runtime.linux-x64/8.0.0",
+        "Microsoft.NETCore.App.Runtime.linux-x64/8.0.0",
+        "Newtonsoft.Json/13.0.1"
+      ]
+    }
+  ]
+}

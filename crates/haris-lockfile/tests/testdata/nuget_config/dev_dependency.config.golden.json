@@ -1,0 +1,17 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "Newtonsoft.Json",
+      "version": "8.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,17 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "PackageFour@2.4.1",
+      "name": "PackageFour",
+      "version": "2.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

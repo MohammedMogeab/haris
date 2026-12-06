@@ -1,0 +1,28 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "Microsoft.AspNet.WebApi",
+      "version": "5.2.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "",
+      "name": "Newtonsoft.Json",
+      "version": "6.0.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

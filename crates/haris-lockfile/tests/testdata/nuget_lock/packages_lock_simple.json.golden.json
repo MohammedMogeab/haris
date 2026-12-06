@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "Newtonsoft.Json@12.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "12.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          10
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "NuGet.Frameworks@5.7.0",
+      "name": "NuGet.Frameworks",
+      "version": "5.7.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          16
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

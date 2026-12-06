@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "AWSSDK.Core@3.5.1.30",
+      "name": "AWSSDK.Core",
+      "version": "3.5.1.30",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          10
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Newtonsoft.Json@12.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "12.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          16
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

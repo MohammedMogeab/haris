@@ -1,0 +1,993 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "AWSSDK.Core@3.5.1.30",
+      "name": "AWSSDK.Core",
+      "version": "3.5.1.30",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          10
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          61,
+          66
+        ],
+        [
+          89,
+          94
+        ],
+        [
+          436,
+          444
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.NETFramework.ReferenceAssemblies@1.0.0",
+      "name": "Microsoft.NETFramework.ReferenceAssemblies",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          19
+        ],
+        [
+          39,
+          47
+        ],
+        [
+          67,
+          75
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "NETStandard.Library@1.6.1",
+      "name": "NETStandard.Library",
+      "version": "1.6.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          95,
+          125
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "NETStandard.Library@2.0.3",
+      "name": "NETStandard.Library",
+      "version": "2.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          445,
+          453
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Newtonsoft.Json@12.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "12.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          20,
+          25
+        ],
+        [
+          48,
+          53
+        ],
+        [
+          76,
+          81
+        ],
+        [
+          126,
+          137
+        ],
+        [
+          454,
+          459
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces@1.1.0",
+      "name": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "1.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          460,
+          467
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.CSharp@4.3.0",
+      "name": "Microsoft.CSharp",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          138,
+          147
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.NETCore.Platforms@1.1.0",
+      "name": "Microsoft.NETCore.Platforms",
+      "version": "1.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          148,
+          152
+        ],
+        [
+          468,
+          472
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.NETCore.Targets@1.1.0",
+      "name": "Microsoft.NETCore.Targets",
+      "version": "1.1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          153,
+          157
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.NETFramework.ReferenceAssemblies.net20@1.0.0",
+      "name": "Microsoft.NETFramework.ReferenceAssemblies.net20",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          26,
+          30
+        ],
+        [
+          54,
+          58
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.NETFramework.ReferenceAssemblies.net40@1.0.0",
+      "name": "Microsoft.NETFramework.ReferenceAssemblies.net40",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          82,
+          86
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Collections@4.3.0",
+      "name": "System.Collections",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          158,
+          167
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.ComponentModel@4.3.0",
+      "name": "System.ComponentModel",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          168,
+          175
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.ComponentModel.Primitives@4.3.0",
+      "name": "System.ComponentModel.Primitives",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          176,
+          185
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.ComponentModel.TypeConverter@4.3.0",
+      "name": "System.ComponentModel.TypeConverter",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          186,
+          203
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Diagnostics.Debug@4.3.0",
+      "name": "System.Diagnostics.Debug",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          204,
+          213
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Diagnostics.Tools@4.3.0",
+      "name": "System.Diagnostics.Tools",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          214,
+          223
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Dynamic.Runtime@4.3.0",
+      "name": "System.Dynamic.Runtime",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          224,
+          234
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Globalization@4.3.0",
+      "name": "System.Globalization",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          235,
+          244
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.IO@4.3.0",
+      "name": "System.IO",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          245,
+          256
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Linq@4.3.0",
+      "name": "System.Linq",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          257,
+          265
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Linq.Expressions@4.3.0",
+      "name": "System.Linq.Expressions",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          266,
+          274
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Net.Primitives@4.3.0",
+      "name": "System.Net.Primitives",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          275,
+          284
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.ObjectModel@4.3.0",
+      "name": "System.ObjectModel",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          285,
+          292
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Reflection@4.3.0",
+      "name": "System.Reflection",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          293,
+          304
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Reflection.Extensions@4.3.0",
+      "name": "System.Reflection.Extensions",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          305,
+          315
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Reflection.Primitives@4.3.0",
+      "name": "System.Reflection.Primitives",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          316,
+          325
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Resources.ResourceManager@4.3.0",
+      "name": "System.Resources.ResourceManager",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          326,
+          337
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Runtime@4.3.0",
+      "name": "System.Runtime",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          338,
+          346
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Runtime.CompilerServices.Unsafe@4.5.2",
+      "name": "System.Runtime.CompilerServices.Unsafe",
+      "version": "4.5.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          473,
+          477
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Runtime.Extensions@4.3.0",
+      "name": "System.Runtime.Extensions",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          347,
+          356
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Runtime.Serialization.Primitives@4.3.0",
+      "name": "System.Runtime.Serialization.Primitives",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          357,
+          364
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Text.Encoding@4.3.0",
+      "name": "System.Text.Encoding",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          365,
+          374
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Text.Encoding.Extensions@4.3.0",
+      "name": "System.Text.Encoding.Extensions",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          375,
+          385
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Text.RegularExpressions@4.3.0",
+      "name": "System.Text.RegularExpressions",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          386,
+          393
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Threading@4.3.0",
+      "name": "System.Threading",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          394,
+          402
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Threading.Tasks@4.3.0",
+      "name": "System.Threading.Tasks",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          403,
+          412
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Threading.Tasks.Extensions@4.5.2",
+      "name": "System.Threading.Tasks.Extensions",
+      "version": "4.5.2",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          478,
+          485
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Xml.ReaderWriter@4.3.0",
+      "name": "System.Xml.ReaderWriter",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          413,
+          423
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "System.Xml.XDocument@4.3.0",
+      "name": "System.Xml.XDocument",
+      "version": "4.3.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          424,
+          433
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "System.Linq.Expressions@4.3.0",
+      "depends_on": [
+        "System.Reflection@4.3.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Globalization@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Dynamic.Runtime@4.3.0",
+      "depends_on": [
+        "System.ObjectModel@4.3.0",
+        "System.Reflection@4.3.0",
+        "System.Runtime@4.3.0",
+        "System.Linq.Expressions@4.3.0"
+      ]
+    },
+    {
+      "id": "Microsoft.NETFramework.ReferenceAssemblies@1.0.0",
+      "depends_on": [
+        "Microsoft.NETFramework.ReferenceAssemblies.net40@1.0.0",
+        "Microsoft.NETFramework.ReferenceAssemblies.net20@1.0.0"
+      ]
+    },
+    {
+      "id": "System.Resources.ResourceManager@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Globalization@4.3.0",
+        "System.Reflection@4.3.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.ObjectModel@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.IO@4.3.0",
+      "depends_on": [
+        "System.Text.Encoding@4.3.0",
+        "System.Threading.Tasks@4.3.0",
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "Microsoft.CSharp@4.3.0",
+      "depends_on": [
+        "System.Dynamic.Runtime@4.3.0",
+        "System.Linq.Expressions@4.3.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Reflection@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0",
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.IO@4.3.0",
+        "System.Reflection.Primitives@4.3.0"
+      ]
+    },
+    {
+      "id": "NETStandard.Library@2.0.3",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0"
+      ]
+    },
+    {
+      "id": "System.ComponentModel@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.ComponentModel.Primitives@4.3.0",
+      "depends_on": [
+        "System.ComponentModel@4.3.0",
+        "System.Resources.ResourceManager@4.3.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Diagnostics.Debug@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Linq@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0",
+        "System.Collections@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Xml.XDocument@4.3.0",
+      "depends_on": [
+        "System.IO@4.3.0",
+        "System.Runtime@4.3.0",
+        "System.Xml.ReaderWriter@4.3.0"
+      ]
+    },
+    {
+      "id": "Newtonsoft.Json@12.0.3",
+      "depends_on": [
+        "NETStandard.Library@1.6.1",
+        "System.ComponentModel.TypeConverter@4.3.0",
+        "System.Runtime.Serialization.Primitives@4.3.0",
+        "Microsoft.CSharp@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Threading@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0",
+        "System.Threading.Tasks@4.3.0"
+      ]
+    },
+    {
+      "id": "NETStandard.Library@1.6.1",
+      "depends_on": [
+        "System.Reflection.Extensions@4.3.0",
+        "System.Runtime.Extensions@4.3.0",
+        "System.Diagnostics.Tools@4.3.0",
+        "System.Globalization@4.3.0",
+        "System.Net.Primitives@4.3.0",
+        "System.Reflection@4.3.0",
+        "System.Text.Encoding.Extensions@4.3.0",
+        "System.Text.RegularExpressions@4.3.0",
+        "System.Xml.ReaderWriter@4.3.0",
+        "System.Xml.XDocument@4.3.0",
+        "System.Diagnostics.Debug@4.3.0",
+        "System.Reflection.Primitives@4.3.0",
+        "System.Resources.ResourceManager@4.3.0",
+        "System.Threading@4.3.0",
+        "System.Threading.Tasks@4.3.0",
+        "System.IO@4.3.0",
+        "System.ObjectModel@4.3.0",
+        "System.Runtime@4.3.0",
+        "System.Text.Encoding@4.3.0",
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "System.Collections@4.3.0",
+        "System.Linq@4.3.0",
+        "System.Linq.Expressions@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Diagnostics.Tools@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Net.Primitives@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Text.Encoding@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Runtime@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0"
+      ]
+    },
+    {
+      "id": "System.Collections@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Reflection.Primitives@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0",
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0"
+      ]
+    },
+    {
+      "id": "System.Xml.ReaderWriter@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0",
+        "System.Text.Encoding@4.3.0",
+        "System.Threading.Tasks@4.3.0",
+        "System.IO@4.3.0"
+      ]
+    },
+    {
+      "id": "System.ComponentModel.TypeConverter@4.3.0",
+      "depends_on": [
+        "System.ComponentModel.Primitives@4.3.0",
+        "System.Globalization@4.3.0",
+        "System.Reflection@4.3.0",
+        "System.Reflection.Extensions@4.3.0",
+        "System.Reflection.Primitives@4.3.0",
+        "System.Collections@4.3.0",
+        "System.ComponentModel@4.3.0",
+        "System.Resources.ResourceManager@4.3.0",
+        "System.Runtime@4.3.0",
+        "System.Runtime.Extensions@4.3.0",
+        "System.Threading@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Runtime.Extensions@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "Microsoft.Bcl.AsyncInterfaces@1.1.0",
+      "depends_on": [
+        "System.Threading.Tasks.Extensions@4.5.2"
+      ]
+    },
+    {
+      "id": "AWSSDK.Core@3.5.1.30",
+      "depends_on": [
+        "Microsoft.Bcl.AsyncInterfaces@1.1.0"
+      ]
+    },
+    {
+      "id": "System.Text.Encoding.Extensions@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0",
+        "System.Text.Encoding@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Text.RegularExpressions@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Reflection.Extensions@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Reflection@4.3.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Runtime.Serialization.Primitives@4.3.0",
+      "depends_on": [
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Threading.Tasks@4.3.0",
+      "depends_on": [
+        "Microsoft.NETCore.Platforms@1.1.0",
+        "Microsoft.NETCore.Targets@1.1.0",
+        "System.Runtime@4.3.0"
+      ]
+    },
+    {
+      "id": "System.Threading.Tasks.Extensions@4.5.2",
+      "depends_on": [
+        "System.Runtime.CompilerServices.Unsafe@4.5.2"
+      ]
+    }
+  ]
+}

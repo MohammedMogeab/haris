@@ -1,0 +1,38 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "ExampleApp1/1.0.0",
+      "name": "ExampleApp1",
+      "version": "1.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "root",
+      "depends_on": [],
+      "locations": [
+        [
+          28,
+          32
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Newtonsoft.Json/13.0.1",
+      "name": "Newtonsoft.Json",
+      "version": "13.0.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [
+        [
+          33,
+          39
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

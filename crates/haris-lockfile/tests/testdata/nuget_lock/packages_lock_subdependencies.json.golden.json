@@ -1,0 +1,156 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "Newtonsoft.Json@12.0.3",
+      "name": "Newtonsoft.Json",
+      "version": "12.0.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          5,
+          10
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "NuGet.Frameworks@5.7.0",
+      "name": "NuGet.Frameworks",
+      "version": "5.7.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          11,
+          16
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Swashbuckle.AspNetCore@5.5.1",
+      "name": "Swashbuckle.AspNetCore",
+      "version": "5.5.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "direct",
+      "depends_on": [],
+      "locations": [
+        [
+          17,
+          28
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.Extensions.ApiDescription.Server@3.0.0",
+      "name": "Microsoft.Extensions.ApiDescription.Server",
+      "version": "3.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          29,
+          33
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Microsoft.OpenApi@1.1.4",
+      "name": "Microsoft.OpenApi",
+      "version": "1.1.4",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          34,
+          38
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Swashbuckle.AspNetCore.Swagger@5.5.1",
+      "name": "Swashbuckle.AspNetCore.Swagger",
+      "version": "5.5.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          39,
+          46
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Swashbuckle.AspNetCore.SwaggerGen@5.5.1",
+      "name": "Swashbuckle.AspNetCore.SwaggerGen",
+      "version": "5.5.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          47,
+          54
+        ]
+      ],
+      "external_references": []
+    },
+    {
+      "id": "Swashbuckle.AspNetCore.SwaggerUI@5.5.1",
+      "name": "Swashbuckle.AspNetCore.SwaggerUI",
+      "version": "5.5.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "indirect",
+      "depends_on": [],
+      "locations": [
+        [
+          55,
+          59
+        ]
+      ],
+      "external_references": []
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "Swashbuckle.AspNetCore.SwaggerGen@5.5.1",
+      "depends_on": [
+        "Swashbuckle.AspNetCore.Swagger@5.5.1"
+      ]
+    },
+    {
+      "id": "Swashbuckle.AspNetCore@5.5.1",
+      "depends_on": [
+        "Swashbuckle.AspNetCore.SwaggerGen@5.5.1",
+        "Swashbuckle.AspNetCore.SwaggerUI@5.5.1",
+        "Microsoft.Extensions.ApiDescription.Server@3.0.0",
+        "Swashbuckle.AspNetCore.Swagger@5.5.1"
+      ]
+    },
+    {
+      "id": "Swashbuckle.AspNetCore.Swagger@5.5.1",
+      "depends_on": [
+        "Microsoft.OpenApi@1.1.4"
+      ]
+    }
+  ]
+}

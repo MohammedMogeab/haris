@@ -1,0 +1,39 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "PackageOne@6.2.3",
+      "name": "PackageOne",
+      "version": "6.2.3",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "PackageThree@2.4.1",
+      "name": "PackageThree",
+      "version": "2.4.1",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    },
+    {
+      "id": "PackageTwo@6.0.0",
+      "name": "PackageTwo",
+      "version": "6.0.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}
