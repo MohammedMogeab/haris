@@ -9,6 +9,8 @@ use haris_types::{
 use haris_version::semver;
 use yaml_rust2::{Yaml, YamlLoader};
 
+use crate::yaml::{StrMap, bool_value, field, mapping, scalar, str_map, yaml_err};
+
 use crate::{Error, ParseResult, Parser, package_id};
 
 /// Parses `pnpm-lock.yaml` files.
@@ -23,61 +25,6 @@ impl PnpmParser {
 
 fn pnpm_id(name: &str, version: &str) -> String {
     package_id(LangType::Pnpm, name, version)
-}
-
-fn yaml_err(message: impl Into<String>) -> Error {
-    Error::Format {
-        line: 0,
-        message: message.into(),
-    }
-}
-
-// ---- Typed access to YAML values -------------------------------------------------------
-
-type StrMap = BTreeMap<String, String>;
-
-/// A scalar as text. `null` and a missing value read as "".
-fn scalar(y: &Yaml, what: &str) -> Result<String, Error> {
-    match y {
-        Yaml::String(s) | Yaml::Real(s) => Ok(s.clone()),
-        Yaml::Integer(i) => Ok(i.to_string()),
-        Yaml::Boolean(b) => Ok(b.to_string()),
-        Yaml::Null | Yaml::BadValue => Ok(String::new()),
-        _ => Err(yaml_err(format!("{what} must be a scalar"))),
-    }
-}
-
-fn field<'a>(y: &'a Yaml, key: &str) -> &'a Yaml {
-    &y[key]
-}
-
-/// A mapping as (key, value) pairs. `null` or missing reads as `None`.
-fn mapping<'a>(y: &'a Yaml, what: &str) -> Result<Option<Vec<(String, &'a Yaml)>>, Error> {
-    match y {
-        Yaml::Null | Yaml::BadValue => Ok(None),
-        Yaml::Hash(h) => h
-            .iter()
-            .map(|(k, v)| Ok((scalar(k, what)?, v)))
-            .collect::<Result<Vec<_>, _>>()
-            .map(Some),
-        _ => Err(yaml_err(format!("{what} must be a mapping"))),
-    }
-}
-
-fn str_map(y: &Yaml, what: &str) -> Result<StrMap, Error> {
-    mapping(y, what)?
-        .unwrap_or_default()
-        .into_iter()
-        .map(|(k, v)| Ok((k, scalar(v, what)?)))
-        .collect()
-}
-
-fn bool_value(y: &Yaml, what: &str) -> Result<bool, Error> {
-    match y {
-        Yaml::Boolean(b) => Ok(*b),
-        Yaml::Null | Yaml::BadValue => Ok(false),
-        _ => Err(yaml_err(format!("{what} must be a boolean"))),
-    }
 }
 
 // ---- The lockfile model -----------------------------------------------------------------
