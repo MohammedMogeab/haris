@@ -1,0 +1,35 @@
+{
+ "Deps": {
+  "example.com/rb": [
+   "github.com/z/b@v2.0.0+incompatible",
+   "stdlib@v1.22.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/rb",
+   "Name": "example.com/rb",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/z/b@v2.0.0+incompatible",
+   "Name": "github.com/z/b",
+   "Refs": [
+    "vcs https://github.com/z/b"
+   ],
+   "Relationship": "direct",
+   "Version": "v2.0.0+incompatible"
+  },
+  {
+   "ID": "stdlib@v1.22.0",
+   "Name": "stdlib",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v1.22.0"
+  }
+ ],
+ "SkipIndirect": false
+}

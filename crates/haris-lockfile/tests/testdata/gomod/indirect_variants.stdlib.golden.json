@@ -1,0 +1,82 @@
+{
+ "Deps": {
+  "example.com/iv": [
+   "github.com/d/d@v1.0.0",
+   "github.com/e/e@v1.0.0",
+   "github.com/f/f@v1.0.0",
+   "stdlib@v1.22.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/iv",
+   "Name": "example.com/iv",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/d/d@v1.0.0",
+   "Name": "github.com/d/d",
+   "Refs": [
+    "vcs https://github.com/d/d"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "github.com/e/e@v1.0.0",
+   "Name": "github.com/e/e",
+   "Refs": [
+    "vcs https://github.com/e/e"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "github.com/f/f@v1.0.0",
+   "Name": "github.com/f/f",
+   "Refs": [
+    "vcs https://github.com/f/f"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "stdlib@v1.22.0",
+   "Name": "stdlib",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v1.22.0"
+  },
+  {
+   "ID": "github.com/a/a@v1.0.0",
+   "Name": "github.com/a/a",
+   "Refs": [
+    "vcs https://github.com/a/a"
+   ],
+   "Relationship": "indirect",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "github.com/b/b@v1.0.0",
+   "Name": "github.com/b/b",
+   "Refs": [
+    "vcs https://github.com/b/b"
+   ],
+   "Relationship": "indirect",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "github.com/c/c@v1.0.0",
+   "Name": "github.com/c/c",
+   "Refs": [
+    "vcs https://github.com/c/c"
+   ],
+   "Relationship": "indirect",
+   "Version": "v1.0.0"
+  }
+ ],
+ "SkipIndirect": false
+}

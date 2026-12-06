@@ -1,0 +1,46 @@
+{
+ "Deps": {
+  "example.com/r": [
+   "github.com/c/d@v1.1.0",
+   "github.com/fork/b@v1.0.1"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/r",
+   "Name": "example.com/r",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/c/d@v1.1.0",
+   "Name": "github.com/c/d",
+   "Refs": [
+    "vcs https://github.com/c/d"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.1.0"
+  },
+  {
+   "ID": "github.com/fork/b@v1.0.1",
+   "Name": "github.com/fork/b",
+   "Refs": [
+    "vcs https://github.com/fork/b"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.1"
+  },
+  {
+   "ID": "github.com/fork/f@v1.2.9",
+   "Name": "github.com/fork/f",
+   "Refs": [
+    "vcs https://github.com/fork/f"
+   ],
+   "Relationship": "indirect",
+   "Version": "v1.2.9"
+  }
+ ],
+ "SkipIndirect": false
+}

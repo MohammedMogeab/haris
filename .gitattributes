@@ -4,3 +4,6 @@
 crates/haris-rpmdb/tests/testdata/Packages binary
 crates/haris-rpmdb/tests/testdata/Packages.db binary
 *.sqlite binary
+
+# go.mod fixtures keep their exact bytes (CRLF and NUL cases)
+crates/haris-lockfile/tests/testdata/gomod/*.mod -text

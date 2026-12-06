@@ -1,0 +1,62 @@
+{
+ "Deps": {
+  "example.com/app": [
+   "github.com/foo/bar/v2@v2.3.4",
+   "github.com/pkg/errors@v0.9.1",
+   "gopkg.in/yaml.v3@v3.0.1",
+   "stdlib@v1.21.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/app",
+   "Name": "example.com/app",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/foo/bar/v2@v2.3.4",
+   "Name": "github.com/foo/bar/v2",
+   "Refs": [
+    "vcs https://github.com/foo/bar"
+   ],
+   "Relationship": "direct",
+   "Version": "v2.3.4"
+  },
+  {
+   "ID": "github.com/pkg/errors@v0.9.1",
+   "Name": "github.com/pkg/errors",
+   "Refs": [
+    "vcs https://github.com/pkg/errors"
+   ],
+   "Relationship": "direct",
+   "Version": "v0.9.1"
+  },
+  {
+   "ID": "gopkg.in/yaml.v3@v3.0.1",
+   "Name": "gopkg.in/yaml.v3",
+   "Refs": [
+    "vcs https://github.com/go-yaml/yaml"
+   ],
+   "Relationship": "direct",
+   "Version": "v3.0.1"
+  },
+  {
+   "ID": "stdlib@v1.21.0",
+   "Name": "stdlib",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v1.21.0"
+  },
+  {
+   "ID": "golang.org/x/text@v0.14.0",
+   "Name": "golang.org/x/text",
+   "Refs": [],
+   "Relationship": "indirect",
+   "Version": "v0.14.0"
+  }
+ ],
+ "SkipIndirect": false
+}

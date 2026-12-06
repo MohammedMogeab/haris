@@ -1,0 +1,16 @@
+{
+ "Deps": {
+  "example.com/eb": []
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/eb",
+   "Name": "example.com/eb",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  }
+ ],
+ "SkipIndirect": false
+}

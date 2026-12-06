@@ -1,0 +1,44 @@
+{
+ "Deps": {
+  "example.com/ce": [
+   "github.com/c/d@v1.0.0",
+   "stdlib@v1.22.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/ce",
+   "Name": "example.com/ce",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/c/d@v1.0.0",
+   "Name": "github.com/c/d",
+   "Refs": [
+    "vcs https://github.com/c/d"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "stdlib@v1.22.0",
+   "Name": "stdlib",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v1.22.0"
+  },
+  {
+   "ID": "github.com/a/b@v1.0.0",
+   "Name": "github.com/a/b",
+   "Refs": [
+    "vcs https://github.com/a/b"
+   ],
+   "Relationship": "indirect",
+   "Version": "v1.0.0"
+  }
+ ],
+ "SkipIndirect": false
+}

@@ -1,0 +1,57 @@
+{
+ "Deps": {
+  "example.com/short": [
+   "github.com/a/b@v1.0.0",
+   "github.com/c/d@v1.2.0",
+   "github.com/e/f@v1.2.3",
+   "github.com/g/h@v2.0.0+incompatible"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/short",
+   "Name": "example.com/short",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/a/b@v1.0.0",
+   "Name": "github.com/a/b",
+   "Refs": [
+    "vcs https://github.com/a/b"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  },
+  {
+   "ID": "github.com/c/d@v1.2.0",
+   "Name": "github.com/c/d",
+   "Refs": [
+    "vcs https://github.com/c/d"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.2.0"
+  },
+  {
+   "ID": "github.com/e/f@v1.2.3",
+   "Name": "github.com/e/f",
+   "Refs": [
+    "vcs https://github.com/e/f"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.2.3"
+  },
+  {
+   "ID": "github.com/g/h@v2.0.0+incompatible",
+   "Name": "github.com/g/h",
+   "Refs": [
+    "vcs https://github.com/g/h"
+   ],
+   "Relationship": "direct",
+   "Version": "v2.0.0+incompatible"
+  }
+ ],
+ "SkipIndirect": false
+}

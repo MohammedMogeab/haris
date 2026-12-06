@@ -1,0 +1,25 @@
+{
+ "Deps": {
+  "example.com/eb": [
+   "stdlib@v1.22.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/eb",
+   "Name": "example.com/eb",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "stdlib@v1.22.0",
+   "Name": "stdlib",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v1.22.0"
+  }
+ ],
+ "SkipIndirect": false
+}

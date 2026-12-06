@@ -1,0 +1,27 @@
+{
+ "Deps": {
+  "example.com/old": [
+   "github.com/a/b@v1.0.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/old",
+   "Name": "example.com/old",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "github.com/a/b@v1.0.0",
+   "Name": "github.com/a/b",
+   "Refs": [
+    "vcs https://github.com/a/b"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  }
+ ],
+ "SkipIndirect": true
+}

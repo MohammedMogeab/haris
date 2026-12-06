@@ -1,0 +1,45 @@
+{
+ "Deps": {
+  "example.com/pv": [
+   "golang.org/x/net@v0.0.0-20230101120000-abcdef123456",
+   "gopkg.in/check.v1@v0.0.0-20161208181325-20d25e280405",
+   "gopkg.in/user/pkg.v2@v2.1.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/pv",
+   "Name": "example.com/pv",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "golang.org/x/net@v0.0.0-20230101120000-abcdef123456",
+   "Name": "golang.org/x/net",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v0.0.0-20230101120000-abcdef123456"
+  },
+  {
+   "ID": "gopkg.in/check.v1@v0.0.0-20161208181325-20d25e280405",
+   "Name": "gopkg.in/check.v1",
+   "Refs": [
+    "vcs https://github.com/go-check/check"
+   ],
+   "Relationship": "direct",
+   "Version": "v0.0.0-20161208181325-20d25e280405"
+  },
+  {
+   "ID": "gopkg.in/user/pkg.v2@v2.1.0",
+   "Name": "gopkg.in/user/pkg.v2",
+   "Refs": [
+    "vcs https://github.com/user/pkg"
+   ],
+   "Relationship": "direct",
+   "Version": "v2.1.0"
+  }
+ ],
+ "SkipIndirect": false
+}

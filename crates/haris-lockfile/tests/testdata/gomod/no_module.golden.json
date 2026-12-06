@@ -1,0 +1,16 @@
+{
+ "Deps": {},
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "github.com/a/b@v1.0.0",
+   "Name": "github.com/a/b",
+   "Refs": [
+    "vcs https://github.com/a/b"
+   ],
+   "Relationship": "direct",
+   "Version": "v1.0.0"
+  }
+ ],
+ "SkipIndirect": false
+}

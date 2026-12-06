@@ -1,0 +1,34 @@
+{
+ "Deps": {
+  "example.com/crlf": [
+   "stdlib@v1.22.0"
+  ]
+ },
+ "Error": false,
+ "Packages": [
+  {
+   "ID": "example.com/crlf",
+   "Name": "example.com/crlf",
+   "Refs": [],
+   "Relationship": "root",
+   "Version": ""
+  },
+  {
+   "ID": "stdlib@v1.22.0",
+   "Name": "stdlib",
+   "Refs": [],
+   "Relationship": "direct",
+   "Version": "v1.22.0"
+  },
+  {
+   "ID": "github.com/a/b@v1.0.0",
+   "Name": "github.com/a/b",
+   "Refs": [
+    "vcs https://github.com/a/b"
+   ],
+   "Relationship": "indirect",
+   "Version": "v1.0.0"
+  }
+ ],
+ "SkipIndirect": false
+}
