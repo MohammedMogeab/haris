@@ -1,0 +1,135 @@
+//! Scanning a container image saved to disk (`docker save` archive or OCI layout).
+//!
+//! Each layer is walked once; the files that identify the OS, the OS package databases
+//! and `Cargo.lock` files are analyzed, and the per-file results are merged across layers
+//! so that only what the final image contains is reported. Other lockfiles
+//! (`package-lock.json`, `composer.lock`, ...) describe how an app was built rather than
+//! what is installed, so they are not read in images.
+
+use std::path::{Path, PathBuf};
+
+use haris_analyzer::os::{self, Os};
+use haris_artifact::apply::Merged;
+use haris_artifact::{archive, layer};
+use haris_types::Package;
+
+use crate::discover::{Lockfile, LockfileKind};
+use crate::scan::parse_content;
+
+/// What was read from an image.
+pub struct ImageContents {
+    pub name: String,
+    pub repo_tags: Vec<String>,
+    pub layers: usize,
+    pub os: Option<Os>,
+    /// Package sources in the final image, in path order, with their packages.
+    pub parsed: Vec<(Lockfile, Result<Vec<Package>, String>)>,
+}
+
+const DPKG_STATUS_DIR: &str = "var/lib/dpkg/status.d/";
+
+/// The kind of package source at `path` inside an image, if it is one.
+fn source_kind(path: &str) -> Option<LockfileKind> {
+    if path == haris_analyzer::dpkg::STATUS_FILE {
+        return Some(LockfileKind::Dpkg);
+    }
+    if let Some(name) = path.strip_prefix(DPKG_STATUS_DIR)
+        && !name.is_empty()
+        && !name.contains('/')
+        && !name.ends_with(".md5sums")
+    {
+        return Some(LockfileKind::Dpkg);
+    }
+    if haris_analyzer::apk::INSTALLED_FILES.contains(&path) {
+        return Some(LockfileKind::Apk);
+    }
+    if haris_analyzer::rpm::DATABASE_FILES.contains(&path) {
+        return Some(LockfileKind::Rpm);
+    }
+    if path.rsplit('/').next() == Some("Cargo.lock") {
+        return Some(LockfileKind::Cargo);
+    }
+    None
+}
+
+fn is_release_file(path: &str) -> bool {
+    os::RELEASE_FILES.iter().any(|(p, _)| *p == path)
+}
+
+type Parsed = (LockfileKind, Result<Vec<Package>, String>);
+
+/// Reads the image at `path` and analyzes its layers.
+pub fn analyze(path: &Path) -> Result<ImageContents, String> {
+    let image = archive::open(path).map_err(|e| e.to_string())?;
+    let mut merged: Merged<Parsed> = Merged::default();
+    let mut found_os = Os::default();
+    for i in 0..image.layer_count() {
+        let reader = image
+            .open_layer(i)
+            .map_err(|e| format!("layer {}: {e}", i + 1))?;
+        let mut results: Vec<(String, Parsed)> = Vec::new();
+        let mut layer_os = Os::default();
+        let whiteouts = layer::walk(
+            reader,
+            |p| is_release_file(p) || source_kind(p).is_some(),
+            |p, content| {
+                if let Some(found) = os::parse_release_file(p, &content) {
+                    layer_os.merge(found);
+                }
+                if let Some(kind) = source_kind(p) {
+                    results.push((p.to_string(), (kind, parse_content(kind, &content))));
+                }
+                Ok(())
+            },
+        )
+        .map_err(|e| format!("layer {}: {e}", i + 1))?;
+        found_os.merge(layer_os);
+        merged.apply(&whiteouts, results);
+    }
+    let parsed = merged
+        .into_results()
+        .into_iter()
+        .map(|(p, (kind, packages))| {
+            (
+                Lockfile {
+                    path: PathBuf::from(p),
+                    kind,
+                },
+                packages,
+            )
+        })
+        .collect();
+    Ok(ImageContents {
+        name: image.name.clone(),
+        repo_tags: image.repo_tags.clone(),
+        layers: image.layer_count(),
+        os: (!found_os.family.is_empty()).then_some(found_os),
+        parsed,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn package_sources_in_images() {
+        assert_eq!(source_kind("var/lib/dpkg/status"), Some(LockfileKind::Dpkg));
+        assert_eq!(
+            source_kind("var/lib/dpkg/status.d/base"),
+            Some(LockfileKind::Dpkg)
+        );
+        assert_eq!(source_kind("var/lib/dpkg/status.d/base.md5sums"), None);
+        assert_eq!(source_kind("lib/apk/db/installed"), Some(LockfileKind::Apk));
+        assert_eq!(
+            source_kind("var/lib/rpm/rpmdb.sqlite"),
+            Some(LockfileKind::Rpm)
+        );
+        assert_eq!(source_kind("app/Cargo.lock"), Some(LockfileKind::Cargo));
+        // Lockfiles that describe a build, not an installation, are not read.
+        assert_eq!(source_kind("app/package-lock.json"), None);
+        assert_eq!(source_kind("app/composer.lock"), None);
+        assert!(is_release_file("etc/os-release"));
+        assert!(!is_release_file("tmp/os-release"));
+    }
+}

@@ -16,6 +16,7 @@ haris-types.workspace = true
 haris-lockfile.workspace = true
 haris-detect.workspace = true
 haris-analyzer.workspace = true
+haris-artifact.workspace = true
 haris-version.workspace = true
 clap.workspace = true
 serde.workspace = true

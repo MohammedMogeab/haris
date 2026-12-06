@@ -323,6 +323,7 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "haris-analyzer",
+ "haris-artifact",
  "haris-detect",
  "haris-lockfile",
  "haris-types",

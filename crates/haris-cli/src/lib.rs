@@ -2,6 +2,7 @@
 
 pub mod db;
 pub mod discover;
+pub mod image;
 pub mod osv;
 pub mod report;
 pub mod scan;
