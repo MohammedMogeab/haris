@@ -1,0 +1,152 @@
+{
+ "poetry.lock": [
+  {
+   "ID": "atomicwrites@1.4.1",
+   "Name": "atomicwrites",
+   "Version": "1.4.1",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "attrs@25.1.0",
+   "Name": "attrs",
+   "Version": "25.1.0",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "click@8.1.8",
+   "Name": "click",
+   "Version": "8.1.8",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "colorama@0.4.6"
+   ]
+  },
+  {
+   "ID": "colorama@0.4.6",
+   "Name": "colorama",
+   "Version": "0.4.6",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "flask@1.0.3",
+   "Name": "flask",
+   "Version": "1.0.3",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "click@8.1.8",
+    "itsdangerous@2.2.0",
+    "jinja2@3.1.5",
+    "werkzeug@3.1.3"
+   ]
+  },
+  {
+   "ID": "itsdangerous@2.2.0",
+   "Name": "itsdangerous",
+   "Version": "2.2.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "jinja2@3.1.5",
+   "Name": "jinja2",
+   "Version": "3.1.5",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "markupsafe@3.0.2"
+   ]
+  },
+  {
+   "ID": "markupsafe@3.0.2",
+   "Name": "markupsafe",
+   "Version": "3.0.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "more-itertools@10.6.0",
+   "Name": "more-itertools",
+   "Version": "10.6.0",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "packaging@24.2",
+   "Name": "packaging",
+   "Version": "24.2",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "pluggy@0.13.1",
+   "Name": "pluggy",
+   "Version": "0.13.1",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "py@1.11.0",
+   "Name": "py",
+   "Version": "1.11.0",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "pytest@5.4.3",
+   "Name": "pytest",
+   "Version": "5.4.3",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": [
+    "atomicwrites@1.4.1",
+    "attrs@25.1.0",
+    "colorama@0.4.6",
+    "more-itertools@10.6.0",
+    "packaging@24.2",
+    "pluggy@0.13.1",
+    "py@1.11.0",
+    "wcwidth@0.2.13"
+   ]
+  },
+  {
+   "ID": "ruff@0.8.3",
+   "Name": "ruff",
+   "Version": "0.8.3",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "wcwidth@0.2.13",
+   "Name": "wcwidth",
+   "Version": "0.2.13",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  },
+  {
+   "ID": "werkzeug@3.1.3",
+   "Name": "werkzeug",
+   "Version": "3.1.3",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "markupsafe@3.0.2"
+   ]
+  }
+ ]
+}

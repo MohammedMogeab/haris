@@ -1,0 +1,22 @@
+{
+ "composer.lock": [
+  {
+   "ID": "pear/log@1.13.3",
+   "Name": "pear/log",
+   "Version": "1.13.3",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "pear/pear_exception@v1.0.2"
+   ]
+  },
+  {
+   "ID": "pear/pear_exception@v1.0.2",
+   "Name": "pear/pear_exception",
+   "Version": "v1.0.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "composer.lock": [
+  {
+   "ID": "pear/log@1.14.6",
+   "Name": "pear/log",
+   "Version": "1.14.6",
+   "Relationship": "direct",
+   "Dev": true,
+   "DependsOn": [
+    "pear/pear_exception@v1.0.2"
+   ]
+  },
+  {
+   "ID": "psr/log@1.1.4",
+   "Name": "psr/log",
+   "Version": "1.1.4",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "pear/pear_exception@v1.0.2",
+   "Name": "pear/pear_exception",
+   "Version": "v1.0.2",
+   "Relationship": "indirect",
+   "Dev": true,
+   "DependsOn": []
+  }
+ ]
+}
