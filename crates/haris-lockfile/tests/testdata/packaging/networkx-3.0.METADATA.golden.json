@@ -1,0 +1,19 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "networkx",
+      "version": "3.0",
+      "dev": false,
+      "licenses": [
+        "file://LICENSE.txt"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

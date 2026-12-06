@@ -34,3 +34,11 @@ fn poetry_reference_files() {
 fn uv_reference_files() {
     golden::check_all("uv", &UvParser::new());
 }
+
+#[test]
+fn installed_package_metadata_reference_files() {
+    golden::check_all(
+        "packaging",
+        &haris_lockfile::python::packaging::PackagingParser::new(),
+    );
+}

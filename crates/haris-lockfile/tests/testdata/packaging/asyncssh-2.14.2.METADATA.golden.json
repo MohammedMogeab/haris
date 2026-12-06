@@ -1,0 +1,19 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "asyncssh",
+      "version": "2.14.2",
+      "dev": false,
+      "licenses": [
+        "Eclipse Public License v2.0"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

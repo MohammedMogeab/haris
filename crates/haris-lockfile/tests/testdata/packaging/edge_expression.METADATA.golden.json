@@ -1,0 +1,19 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "x",
+      "version": "1.0",
+      "dev": false,
+      "licenses": [
+        "MIT OR Apache-2.0"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

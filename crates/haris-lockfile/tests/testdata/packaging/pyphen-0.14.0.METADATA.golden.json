@@ -1,0 +1,21 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "pyphen",
+      "version": "0.14.0",
+      "dev": false,
+      "licenses": [
+        "GNU General Public License v2 or later (GPLv2+)",
+        "GNU Lesser General Public License v2 or later (LGPLv2+)",
+        "Mozilla Public License 1.1 (MPL 1.1)"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

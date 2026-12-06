@@ -1,0 +1,19 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "zipp",
+      "version": "3.12.1",
+      "dev": false,
+      "licenses": [
+        "MIT License"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

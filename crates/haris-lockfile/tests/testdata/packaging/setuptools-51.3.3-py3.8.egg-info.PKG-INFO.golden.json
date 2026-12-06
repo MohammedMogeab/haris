@@ -1,0 +1,19 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "setuptools",
+      "version": "51.3.3",
+      "dev": false,
+      "licenses": [
+        "UNKNOWN"
+      ],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}

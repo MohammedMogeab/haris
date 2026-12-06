@@ -1,0 +1,7 @@
+name: lower
+version: 2.0
+Summary: a
+  b
+Classifier: License :: OSI Approved :: MIT License
+Classifier: License :: OSI Approved
+License: ignored

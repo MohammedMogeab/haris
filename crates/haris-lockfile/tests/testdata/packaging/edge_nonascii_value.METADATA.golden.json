@@ -1,0 +1,17 @@
+{
+  "error": false,
+  "packages": [
+    {
+      "id": "",
+      "name": "nonascii",
+      "version": "1.0",
+      "dev": false,
+      "licenses": [],
+      "relationship": "unknown",
+      "depends_on": [],
+      "locations": [],
+      "external_references": []
+    }
+  ],
+  "dependencies": []
+}
