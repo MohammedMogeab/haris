@@ -257,7 +257,7 @@ fn scan_without_database_asks_for_an_update() {
     std::fs::remove_dir_all(&empty).unwrap();
     assert_eq!(out.status.code(), Some(2));
     let stderr = String::from_utf8(out.stderr).unwrap();
-    assert!(stderr.contains("run `haris db update` first"), "{stderr}");
+    assert!(stderr.contains("run `haris db update --for "), "{stderr}");
 }
 
 #[test]
@@ -471,4 +471,30 @@ fn scans_go_modules_with_go_sum_for_old_go_versions() {
             ("google.golang.org/grpc", "v1.56.2", "GO-2023-2153"),
         ])
     );
+}
+
+#[test]
+fn db_update_for_a_path_without_lockfiles_has_nothing_to_do() {
+    let dir = std::env::temp_dir().join(format!("haris-cli-for-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("empty")).unwrap();
+    let out = haris(&[
+        "db",
+        "update",
+        "--for",
+        &path_arg(&dir.join("empty")),
+        "--db-dir",
+        &path_arg(&dir.join("db")),
+    ]);
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("Nothing to update"), "{stdout}");
+}
+
+#[test]
+fn db_update_for_and_ecosystem_are_exclusive() {
+    let out = haris(&["db", "update", "--for", ".", "-e", "npm"]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("cannot be used with"), "{stderr}");
 }
