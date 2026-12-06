@@ -18,3 +18,5 @@ crates/haris-lockfile/tests/testdata/**/edge* -text
 crates/haris-lockfile/tests/testdata/node_pkg/edge_bad_utf8.json binary
 crates/haris-lockfile/tests/testdata/packaging/edge_crlf.METADATA -text
 crates/haris-lockfile/tests/testdata/packaging/edge_nonascii_value.METADATA binary
+crates/haris-lockfile/tests/testdata/binaries/** binary
+crates/haris-lockfile/tests/testdata/binaries/*.golden.json -binary text

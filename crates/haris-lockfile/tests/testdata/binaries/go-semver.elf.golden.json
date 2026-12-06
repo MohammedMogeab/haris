@@ -1,0 +1,41 @@
+{
+ "go": {
+  "Deps": {
+   "github.com/example/app/v2@v2.3.0": [
+    "github.com/pkg/errors@v0.9.1",
+    "golang.org/x/net@v0.7.0",
+    "stdlib@v1.22.0"
+   ]
+  },
+  "Error": "",
+  "Packages": [
+   [
+    "github.com/example/app/v2@v2.3.0",
+    "github.com/example/app/v2",
+    "v2.3.0",
+    "root"
+   ],
+   [
+    "stdlib@v1.22.0",
+    "stdlib",
+    "v1.22.0",
+    "direct"
+   ],
+   [
+    "github.com/pkg/errors@v0.9.1",
+    "github.com/pkg/errors",
+    "v0.9.1",
+    "unknown"
+   ],
+   [
+    "golang.org/x/net@v0.7.0",
+    "golang.org/x/net",
+    "v0.7.0",
+    "unknown"
+   ]
+  ]
+ },
+ "rust": {
+  "Error": "none"
+ }
+}

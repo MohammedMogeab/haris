@@ -1,0 +1,27 @@
+{
+ "go": {
+  "Error": "none"
+ },
+ "rust": {
+  "Deps": {
+   "app@0.1.0": [
+    "serde@1.0.100"
+   ]
+  },
+  "Error": "",
+  "Packages": [
+   [
+    "app@0.1.0",
+    "app",
+    "0.1.0",
+    "root"
+   ],
+   [
+    "serde@1.0.100",
+    "serde",
+    "1.0.100",
+    "unknown"
+   ]
+  ]
+ }
+}
