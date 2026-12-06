@@ -76,10 +76,15 @@ pub fn table(report: &Report, root: &Path) -> String {
         let _ = writeln!(out, "Detected OS: {} {}", os.family, os.name);
     }
     for path in &report.unchecked {
+        let is_os = report
+            .lockfiles
+            .iter()
+            .any(|l| l.path == *path && l.kind.is_os_database());
         let _ = writeln!(
             out,
-            "Not checked: {} (no advisories are available for this OS yet)",
-            display_path(path, root)
+            "Not checked: {} (no advisories are available for this {} yet)",
+            display_path(path, root),
+            if is_os { "OS" } else { "ecosystem" }
         );
     }
 
