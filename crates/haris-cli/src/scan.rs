@@ -8,6 +8,7 @@ use haris_detect::compare::{
     Advisory as Ranges, Comparer, GenericComparer, NpmComparer, OsComparer, Pep440Comparer,
 };
 use haris_lockfile::Parser;
+use haris_lockfile::golang::{GoModParser, merge_go_sum};
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
 use haris_lockfile::python::{
@@ -74,6 +75,7 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
         LockfileKind::Pip | LockfileKind::Pipenv | LockfileKind::Poetry | LockfileKind::Uv => {
             "PyPI".into()
         }
+        LockfileKind::GoMod => "Go".into(),
         LockfileKind::Dpkg => {
             let os = os?;
             match os.family.as_str() {
@@ -176,10 +178,28 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
             return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
         }
         LockfileKind::Apk => return Ok(haris_analyzer::apk::parse_installed(data)),
-        LockfileKind::Rpm => unreachable!("rpm databases are read from their path"),
+        LockfileKind::Rpm | LockfileKind::GoMod => {
+            unreachable!("read from their path")
+        }
     }
     .map_err(|e| e.to_string())?;
     Ok(result.packages)
+}
+
+/// Packages from `go.mod`. Before Go 1.17 indirect dependencies are only in `go.sum`,
+/// which is read from the same directory when present.
+fn parse_go_mod(path: &Path) -> Result<Vec<Package>, String> {
+    let data = std::fs::read(path).map_err(|e| e.to_string())?;
+    let (result, needs_sum) = GoModParser::new(true, false)
+        .parse_go_mod(&data)
+        .map_err(|e| e.to_string())?;
+    let mut packages = result.packages;
+    if needs_sum && let Ok(sum) = std::fs::read(path.with_file_name("go.sum")) {
+        merge_go_sum(&mut packages, &haris_lockfile::golang::gosum::parse(&sum));
+    }
+    // The main module itself is not a dependency.
+    packages.retain(|p| p.relationship != haris_types::Relationship::Root);
+    Ok(packages)
 }
 
 /// `[epoch:]version[-release]`.
@@ -328,6 +348,8 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
     for lockfile in &lockfiles {
         let parsed = if lockfile.kind == LockfileKind::Rpm {
             haris_analyzer::rpm::parse_database(&lockfile.path).map_err(|e| e.to_string())
+        } else if lockfile.kind == LockfileKind::GoMod {
+            parse_go_mod(&lockfile.path)
         } else {
             std::fs::read(&lockfile.path)
                 .map_err(|e| e.to_string())
