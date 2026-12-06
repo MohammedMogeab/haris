@@ -110,3 +110,104 @@ mod tests {
         assert!(parse_workspaces(None).is_empty());
     }
 }
+
+/// Parses an installed package's `package.json` (e.g. under `node_modules`) into that one
+/// package. Files without a name or version give no package. Decoding follows Go
+/// `encoding/json`: field names match case-insensitively and the last duplicate wins.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct InstalledPackageParser;
+
+impl InstalledPackageParser {
+    pub fn new() -> Self {
+        InstalledPackageParser
+    }
+}
+
+/// A string field that may be missing or `null`.
+fn folded_str(obj: &Node, key: &str) -> Result<String, crate::Error> {
+    match obj.get_folded(key).map(|n| (n, &n.value)) {
+        None | Some((_, Value::Null)) => Ok(String::new()),
+        Some((_, Value::String(s))) => Ok(s.clone()),
+        Some((n, _)) => Err(crate::Error::format(
+            n,
+            format!("\"{key}\" must be a string"),
+        )),
+    }
+}
+
+/// A `name → version` map field; values must be strings or `null`.
+fn check_string_map(obj: &Node, key: &str) -> Result<(), crate::Error> {
+    match obj.get_folded(key).map(|n| (n, &n.value)) {
+        None | Some((_, Value::Null)) => Ok(()),
+        Some((_, Value::Object(members))) => {
+            for (_, v) in members {
+                if !matches!(v.value, Value::String(_) | Value::Null) {
+                    return Err(crate::Error::format(
+                        v,
+                        format!("\"{key}\" values must be strings"),
+                    ));
+                }
+            }
+            Ok(())
+        }
+        Some((n, _)) => Err(crate::Error::format(
+            n,
+            format!("\"{key}\" must be an object"),
+        )),
+    }
+}
+
+/// npm package names: an optional `@scope/` and URL-friendly characters.
+pub fn is_valid_name(name: &str) -> bool {
+    if name.is_empty() {
+        return true;
+    }
+    let ok = |s: &str| {
+        !s.is_empty()
+            && s.bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.' | b'_'))
+    };
+    match name.strip_prefix('@') {
+        Some(rest) => match rest.split_once('/') {
+            Some((scope, pkg)) => ok(scope) && ok(pkg),
+            None => false,
+        },
+        None => ok(name),
+    }
+}
+
+impl crate::Parser for InstalledPackageParser {
+    fn parse(&self, input: &[u8]) -> Result<crate::ParseResult, crate::Error> {
+        let root = crate::json::parse_lenient(input)?;
+        if !matches!(root.value, Value::Object(_) | Value::Null) {
+            return Err(crate::Error::format(
+                &root,
+                "package.json must be an object",
+            ));
+        }
+        let name = folded_str(&root, "name")?;
+        let version = folded_str(&root, "version")?;
+        for key in ["dependencies", "optionalDependencies", "devDependencies"] {
+            check_string_map(&root, key)?;
+        }
+        if !is_valid_name(&name) {
+            return Err(crate::Error::format(
+                &root,
+                "Name can only contain URL-friendly characters",
+            ));
+        }
+        if name.is_empty() || version.is_empty() {
+            return Ok(crate::ParseResult::default());
+        }
+        Ok(crate::ParseResult {
+            packages: vec![haris_types::Package {
+                id: crate::package_id(haris_types::LangType::NodePkg, &name, &version),
+                licenses: license_names(root.get_folded("license")),
+                name,
+                version,
+                ..haris_types::Package::default()
+            }],
+            dependencies: Vec::new(),
+        })
+    }
+}
