@@ -21,7 +21,7 @@ use haris_lockfile::hex::MixLockParser;
 use haris_lockfile::java::{gradle::GradleLockParser, sbt::SbtLockParser};
 use haris_lockfile::julia::JuliaManifestParser;
 use haris_lockfile::nodejs::packagejson::InstalledPackageParser;
-use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
+use haris_lockfile::nodejs::{bun::BunParser, npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
 use haris_lockfile::python::packaging::PackagingParser;
 use haris_lockfile::python::pylock::PylockParser;
@@ -100,7 +100,9 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
         LockfileKind::NodePkg => "npm".into(),
         LockfileKind::PythonPkg => "PyPI".into(),
         LockfileKind::Cargo => "crates.io".into(),
-        LockfileKind::Npm | LockfileKind::Yarn | LockfileKind::Pnpm => "npm".into(),
+        LockfileKind::Npm | LockfileKind::Yarn | LockfileKind::Pnpm | LockfileKind::Bun => {
+            "npm".into()
+        }
         LockfileKind::Pip | LockfileKind::Pipenv | LockfileKind::Poetry | LockfileKind::Uv => {
             "PyPI".into()
         }
@@ -213,6 +215,7 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::Npm => NpmParser::new().parse(data),
         LockfileKind::Yarn => YarnParser::new().parse(data),
         LockfileKind::Pnpm => PnpmParser::new().parse(data),
+        LockfileKind::Bun => BunParser::new().parse(data),
         LockfileKind::Pip => PipParser::new().parse(data),
         LockfileKind::Pipenv => PipenvParser::new().parse(data),
         LockfileKind::Poetry => PoetryParser::new().parse(data),
