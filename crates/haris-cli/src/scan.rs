@@ -9,11 +9,13 @@ use haris_detect::compare::{
     Pep440Comparer, RubyGemsComparer,
 };
 use haris_lockfile::Parser;
+use haris_lockfile::dart::PubParser;
 use haris_lockfile::dotnet::{
     core_deps::CoreDepsParser, nuget_config::NugetConfigParser, nuget_lock::NugetLockParser,
     packages_props::PackagesPropsParser,
 };
 use haris_lockfile::golang::{GoModParser, merge_go_sum};
+use haris_lockfile::hex::MixLockParser;
 use haris_lockfile::java::{gradle::GradleLockParser, sbt::SbtLockParser};
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
@@ -22,6 +24,7 @@ use haris_lockfile::python::{
 };
 use haris_lockfile::ruby::{bundler::BundlerParser, gemspec::GemspecParser};
 use haris_lockfile::rust::cargo::CargoParser;
+use haris_lockfile::swift::{CocoaPodsParser, SwiftParser};
 use haris_types::Package;
 use haris_version::os::Scheme;
 
@@ -99,6 +102,11 @@ pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
         | LockfileKind::PackagesProps
         | LockfileKind::DotNetDeps => "NuGet".into(),
         LockfileKind::GradleLock | LockfileKind::SbtLock => "Maven".into(),
+        LockfileKind::PubLock => "Pub".into(),
+        LockfileKind::SwiftResolved => "SwiftURL".into(),
+        LockfileKind::MixLock => "Hex".into(),
+        // No advisory source covers CocoaPods yet.
+        LockfileKind::PodfileLock => return None,
         LockfileKind::Dpkg => {
             let os = os?;
             match os.family.as_str() {
@@ -205,6 +213,10 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::DotNetDeps => CoreDepsParser::new().parse(data),
         LockfileKind::GradleLock => GradleLockParser::new().parse(data),
         LockfileKind::SbtLock => SbtLockParser::new().parse(data),
+        LockfileKind::PubLock => PubParser::new().parse(data),
+        LockfileKind::SwiftResolved => SwiftParser::new().parse(data),
+        LockfileKind::PodfileLock => CocoaPodsParser::new().parse(data),
+        LockfileKind::MixLock => MixLockParser::new().parse(data),
         LockfileKind::Dpkg => {
             return haris_analyzer::dpkg::parse_status(data).map_err(|e| e.to_string());
         }
