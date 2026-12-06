@@ -580,6 +580,7 @@ fn scans_the_final_file_system_of_an_image() {
             owned(&[
                 ("opt/tool/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
                 ("srv/new/Cargo.lock", "smallvec", "HARIS-TEST-0203"),
+                ("usr/bin/rtool", "serde", "HARIS-TEST-0209"),
                 (
                     "usr/lib/node_modules/lodash/package.json",
                     "lodash",
@@ -595,6 +596,7 @@ fn scans_the_final_file_system_of_an_image() {
                     "rack",
                     "HARIS-TEST-0204",
                 ),
+                ("usr/local/bin/app", "golang.org/x/net", "HARIS-TEST-0208"),
                 ("var/lib/dpkg/status", "curl", "HARIS-TEST-0201"),
                 ("var/lib/dpkg/status", "libcurl4", "HARIS-TEST-0201"),
                 (
