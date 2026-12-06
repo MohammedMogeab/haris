@@ -52,8 +52,18 @@ fn source_kind(path: &str) -> Option<LockfileKind> {
     if is_installed_gemspec(path) {
         return Some(LockfileKind::GemSpec);
     }
-    // .NET manifests describe what is deployed, so they are read in images too.
     let name = path.rsplit('/').next().unwrap_or(path);
+    // Installed packages: what the image will run, unlike build lockfiles.
+    if name == "package.json" {
+        return Some(LockfileKind::NodePkg);
+    }
+    if is_python_package_file(path) {
+        return Some(LockfileKind::PythonPkg);
+    }
+    if name == "installed.json" {
+        return Some(LockfileKind::ComposerVendor);
+    }
+    // .NET manifests describe what is deployed, so they are read in images too.
     if let Some(
         kind @ (LockfileKind::NugetLock
         | LockfileKind::NugetConfig
@@ -65,6 +75,21 @@ fn source_kind(path: &str) -> Option<LockfileKind> {
         return Some(kind);
     }
     None
+}
+
+/// A Python package's metadata: `METADATA` in a `.dist-info` directory, or an egg's
+/// `PKG-INFO` / `METADATA` (or a single-file `.egg-info`).
+fn is_python_package_file(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    (name == "METADATA" && path.contains(".dist-info"))
+        || [
+            "EGG-INFO/PKG-INFO",
+            ".egg-info",
+            ".egg-info/PKG-INFO",
+            ".egg-info/METADATA",
+        ]
+        .iter()
+        .any(|suffix| path.ends_with(suffix))
 }
 
 /// `<anything>/specifications/<name>.gemspec`, where RubyGems records installed gems.
@@ -165,6 +190,23 @@ mod tests {
         );
         // Lockfiles that describe a build, not an installation, are not read.
         assert_eq!(source_kind("app/package-lock.json"), None);
+        assert_eq!(
+            source_kind("app/node_modules/lodash/package.json"),
+            Some(LockfileKind::NodePkg)
+        );
+        assert_eq!(
+            source_kind("usr/lib/python3/dist-packages/requests-2.31.0.dist-info/METADATA"),
+            Some(LockfileKind::PythonPkg)
+        );
+        assert_eq!(
+            source_kind("usr/lib/python3/site-packages/six-1.16.0.egg-info/PKG-INFO"),
+            Some(LockfileKind::PythonPkg)
+        );
+        assert_eq!(source_kind("srv/METADATA"), None);
+        assert_eq!(
+            source_kind("app/vendor/composer/installed.json"),
+            Some(LockfileKind::ComposerVendor)
+        );
         assert_eq!(source_kind("app/composer.lock"), None);
         assert!(is_release_file("etc/os-release"));
         assert!(!is_release_file("tmp/os-release"));

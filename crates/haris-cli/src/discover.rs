@@ -34,6 +34,12 @@ pub enum LockfileKind {
     PackagesProps,
     /// A built .NET application's `*.deps.json`.
     DotNetDeps,
+    /// An installed npm package's `package.json` (read in images only).
+    NodePkg,
+    /// An installed Python package's `METADATA` or `PKG-INFO` (read in images only).
+    PythonPkg,
+    /// Composer's `vendor/composer/installed.json` (read in images only).
+    ComposerVendor,
     /// An installed gem's specification (read in images only).
     GemSpec,
     /// The dpkg status database of a Debian or Ubuntu file system.
@@ -117,6 +123,9 @@ impl LockfileKind {
             LockfileKind::PackagesProps => "packages-props",
             LockfileKind::DotNetDeps => "dotnet-core",
             LockfileKind::GemSpec => "gemspec",
+            LockfileKind::NodePkg => "node-pkg",
+            LockfileKind::PythonPkg => "python-pkg",
+            LockfileKind::ComposerVendor => "composer-vendor",
             LockfileKind::Dpkg => "dpkg",
             LockfileKind::Apk => "apk",
             LockfileKind::Rpm => "rpm",

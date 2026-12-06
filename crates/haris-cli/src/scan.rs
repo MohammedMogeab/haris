@@ -19,8 +19,10 @@ use haris_lockfile::golang::{GoModParser, merge_go_sum};
 use haris_lockfile::hex::MixLockParser;
 use haris_lockfile::java::{gradle::GradleLockParser, sbt::SbtLockParser};
 use haris_lockfile::julia::JuliaManifestParser;
+use haris_lockfile::nodejs::packagejson::InstalledPackageParser;
 use haris_lockfile::nodejs::{npm::NpmParser, pnpm::PnpmParser, yarn::YarnParser};
 use haris_lockfile::php::composer::ComposerParser;
+use haris_lockfile::python::packaging::PackagingParser;
 use haris_lockfile::python::pylock::PylockParser;
 use haris_lockfile::python::{
     normalize_pkg_name, pip::PipParser, pipenv::PipenvParser, poetry::PoetryParser, uv::UvParser,
@@ -92,7 +94,9 @@ pub struct Report {
 /// detected OS: `Debian:12`, `Alpine:v3.19`. `None` if it cannot be determined.
 pub fn ecosystem(kind: LockfileKind, os: Option<&Os>) -> Option<String> {
     Some(match kind {
-        LockfileKind::Composer => "Packagist".into(),
+        LockfileKind::Composer | LockfileKind::ComposerVendor => "Packagist".into(),
+        LockfileKind::NodePkg => "npm".into(),
+        LockfileKind::PythonPkg => "PyPI".into(),
         LockfileKind::Cargo => "crates.io".into(),
         LockfileKind::Npm | LockfileKind::Yarn | LockfileKind::Pnpm => "npm".into(),
         LockfileKind::Pip | LockfileKind::Pipenv | LockfileKind::Poetry | LockfileKind::Uv => {
@@ -212,6 +216,9 @@ fn parse(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, String> {
         LockfileKind::Uv => UvParser::new().parse(data),
         LockfileKind::Bundler => BundlerParser::new().parse(data),
         LockfileKind::GemSpec => GemspecParser::new().parse(data),
+        LockfileKind::NodePkg => InstalledPackageParser::new().parse(data),
+        LockfileKind::PythonPkg => PackagingParser::new().parse(data),
+        LockfileKind::ComposerVendor => ComposerParser::new().parse(data),
         LockfileKind::NugetLock => NugetLockParser::new().parse(data),
         LockfileKind::NugetConfig => NugetConfigParser::new().parse(data),
         LockfileKind::PackagesProps => PackagesPropsParser::new().parse(data),
