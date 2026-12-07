@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 
 use haris_lockfile::glob::path_match;
 
+pub mod cargo;
 pub mod composer;
 pub mod python;
 pub mod yarn;
