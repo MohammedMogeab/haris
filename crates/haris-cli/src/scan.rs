@@ -288,6 +288,7 @@ fn parse_with_deps(kind: LockfileKind, data: &[u8]) -> Result<Vec<Package>, Stri
     let result = match kind {
         LockfileKind::Poetry => PoetryParser::new().parse(data),
         LockfileKind::Pylock => PylockParser::new().parse(data),
+        LockfileKind::Cargo => CargoParser::new().parse(data),
         _ => return parse(kind, data),
     }
     .map_err(|e| e.to_string())?;
@@ -557,6 +558,10 @@ pub fn scan_lockfiles(lockfiles: Vec<Lockfile>, os: Option<Os>, advisories: &[Ad
                     &lockfile.path,
                     haris_analyzer::language::python::apply_poetry_pyproject,
                 )
+            } else if lockfile.kind == LockfileKind::Cargo {
+                parse_with_step(lockfile.kind, &lockfile.path, |dir, packages| {
+                    haris_analyzer::language::cargo::apply_cargo_toml(dir, ".", packages)
+                })
             } else if lockfile.kind == LockfileKind::Pylock {
                 parse_with_step(
                     lockfile.kind,
@@ -820,5 +825,24 @@ mod tests {
         );
         assert_eq!(ubuntu_pro_ecosystem("Ubuntu:Pro:16.04:LTS"), None);
         assert_eq!(ubuntu_pro_ecosystem("Debian:12"), None);
+    }
+
+    #[test]
+    fn cargo_toml_drops_dev_dependencies() {
+        let lock = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../haris-analyzer/tests/testdata/cargo/happy/Cargo.lock");
+        let names = |packages: Vec<Package>| -> Vec<String> {
+            packages.into_iter().map(|p| p.name).collect()
+        };
+        let all = names(parse(LockfileKind::Cargo, &std::fs::read(&lock).unwrap()).unwrap());
+        assert!(all.iter().any(|n| n == "winapi"));
+        let kept = names(
+            parse_with_step(LockfileKind::Cargo, &lock, |dir, packages| {
+                haris_analyzer::language::cargo::apply_cargo_toml(dir, ".", packages)
+            })
+            .unwrap(),
+        );
+        assert!(kept.iter().any(|n| n == "regex"));
+        assert!(!kept.iter().any(|n| n == "winapi"));
     }
 }
