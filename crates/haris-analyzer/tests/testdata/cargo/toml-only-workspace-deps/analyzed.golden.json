@@ -1,0 +1,22 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "app@0.1.0",
+   "Name": "app",
+   "Version": "0.1.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@2.5.0"
+   ]
+  },
+  {
+   "ID": "memchr@2.5.0",
+   "Name": "memchr",
+   "Version": "2.5.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

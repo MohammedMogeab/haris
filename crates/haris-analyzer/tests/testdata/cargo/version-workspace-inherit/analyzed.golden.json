@@ -1,0 +1,32 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "afc012b7e68b6638",
+   "Name": "",
+   "Version": "",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "myapp@2.0.0"
+   ]
+  },
+  {
+   "ID": "myapp@2.0.0",
+   "Name": "myapp",
+   "Version": "2.0.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "serde@1.0.195"
+   ]
+  },
+  {
+   "ID": "serde@1.0.195",
+   "Name": "serde",
+   "Version": "1.0.195",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

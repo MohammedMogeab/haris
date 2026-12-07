@@ -1,0 +1,90 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "app@0.1.0",
+   "Name": "app",
+   "Version": "0.1.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@1.0.2",
+    "regex-syntax@0.5.6",
+    "regex@1.7.3"
+   ]
+  },
+  {
+   "ID": "memchr@1.0.2",
+   "Name": "memchr",
+   "Version": "1.0.2",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "libc@0.2.140"
+   ]
+  },
+  {
+   "ID": "regex@1.7.3",
+   "Name": "regex",
+   "Version": "1.7.3",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "aho-corasick@0.7.20",
+    "memchr@2.5.0",
+    "regex-syntax@0.6.29"
+   ]
+  },
+  {
+   "ID": "regex-syntax@0.5.6",
+   "Name": "regex-syntax",
+   "Version": "0.5.6",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "ucd-util@0.1.10"
+   ]
+  },
+  {
+   "ID": "aho-corasick@0.7.20",
+   "Name": "aho-corasick",
+   "Version": "0.7.20",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@2.5.0"
+   ]
+  },
+  {
+   "ID": "libc@0.2.140",
+   "Name": "libc",
+   "Version": "0.2.140",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "memchr@2.5.0",
+   "Name": "memchr",
+   "Version": "2.5.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "regex-syntax@0.6.29",
+   "Name": "regex-syntax",
+   "Version": "0.6.29",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "ucd-util@0.1.10",
+   "Name": "ucd-util",
+   "Version": "0.1.10",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

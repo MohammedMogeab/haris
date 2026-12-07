@@ -1,0 +1,13 @@
+[package]
+edition = "2021"
+name = "member2"
+version = "0.1.0"
+
+[dependencies]
+rand_core = "0.6"
+rand_core04 = { package = "rand_core", version = "0.4" }
+regex = { workspace = true}
+tantivy-fst = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

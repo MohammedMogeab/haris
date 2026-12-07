@@ -1,0 +1,117 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "aho-corasick@0.7.20",
+   "Name": "aho-corasick",
+   "Version": "0.7.20",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@2.5.0"
+   ]
+  },
+  {
+   "ID": "app@0.1.0",
+   "Name": "app",
+   "Version": "0.1.0",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@1.0.2",
+    "regex-syntax@0.5.6",
+    "regex@1.7.3"
+   ]
+  },
+  {
+   "ID": "libc@0.2.140",
+   "Name": "libc",
+   "Version": "0.2.140",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "memchr@1.0.2",
+   "Name": "memchr",
+   "Version": "1.0.2",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": [
+    "libc@0.2.140"
+   ]
+  },
+  {
+   "ID": "memchr@2.5.0",
+   "Name": "memchr",
+   "Version": "2.5.0",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "regex@1.7.3",
+   "Name": "regex",
+   "Version": "1.7.3",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": [
+    "aho-corasick@0.7.20",
+    "memchr@2.5.0",
+    "regex-syntax@0.6.29"
+   ]
+  },
+  {
+   "ID": "regex-syntax@0.5.6",
+   "Name": "regex-syntax",
+   "Version": "0.5.6",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": [
+    "ucd-util@0.1.10"
+   ]
+  },
+  {
+   "ID": "regex-syntax@0.6.29",
+   "Name": "regex-syntax",
+   "Version": "0.6.29",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "ucd-util@0.1.10",
+   "Name": "ucd-util",
+   "Version": "0.1.10",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "winapi@0.3.9",
+   "Name": "winapi",
+   "Version": "0.3.9",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": [
+    "winapi-i686-pc-windows-gnu@0.4.0",
+    "winapi-x86_64-pc-windows-gnu@0.4.0"
+   ]
+  },
+  {
+   "ID": "winapi-i686-pc-windows-gnu@0.4.0",
+   "Name": "winapi-i686-pc-windows-gnu",
+   "Version": "0.4.0",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "winapi-x86_64-pc-windows-gnu@0.4.0",
+   "Name": "winapi-x86_64-pc-windows-gnu",
+   "Version": "0.4.0",
+   "Relationship": "unknown",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

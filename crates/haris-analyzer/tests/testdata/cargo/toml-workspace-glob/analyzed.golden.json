@@ -1,0 +1,115 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "fbcbfc8e1114c435",
+   "Name": "",
+   "Version": "",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "member1@0.1.0",
+    "member2@0.1.0"
+   ]
+  },
+  {
+   "ID": "member1@0.1.0",
+   "Name": "member1",
+   "Version": "0.1.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "gdb-command@0.7.6"
+   ]
+  },
+  {
+   "ID": "member2@0.1.0",
+   "Name": "member2",
+   "Version": "0.1.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "regex@1.10.2"
+   ]
+  },
+  {
+   "ID": "gdb-command@0.7.6",
+   "Name": "gdb-command",
+   "Version": "0.7.6",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "regex@1.10.2",
+    "wait-timeout@0.2.0"
+   ]
+  },
+  {
+   "ID": "regex@1.10.2",
+   "Name": "regex",
+   "Version": "1.10.2",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "aho-corasick@1.1.2",
+    "memchr@2.6.4",
+    "regex-automata@0.4.3",
+    "regex-syntax@0.8.2"
+   ]
+  },
+  {
+   "ID": "aho-corasick@1.1.2",
+   "Name": "aho-corasick",
+   "Version": "1.1.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@2.6.4"
+   ]
+  },
+  {
+   "ID": "libc@0.2.150",
+   "Name": "libc",
+   "Version": "0.2.150",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "memchr@2.6.4",
+   "Name": "memchr",
+   "Version": "2.6.4",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "regex-automata@0.4.3",
+   "Name": "regex-automata",
+   "Version": "0.4.3",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "aho-corasick@1.1.2",
+    "memchr@2.6.4",
+    "regex-syntax@0.8.2"
+   ]
+  },
+  {
+   "ID": "regex-syntax@0.8.2",
+   "Name": "regex-syntax",
+   "Version": "0.8.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "wait-timeout@0.2.0",
+   "Name": "wait-timeout",
+   "Version": "0.2.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "libc@0.2.150"
+   ]
+  }
+ ]
+}

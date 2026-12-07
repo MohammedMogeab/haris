@@ -1,0 +1,97 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "app@0.1.0",
+   "Name": "app",
+   "Version": "0.1.0",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "fst-consumer@1.0.0",
+    "local@0.1.0",
+    "log@0.4.34",
+    "tantivy-fst@0.5.0"
+   ]
+  },
+  {
+   "ID": "fst-consumer@1.0.0",
+   "Name": "fst-consumer",
+   "Version": "1.0.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "tantivy-fst@0.3.0"
+   ]
+  },
+  {
+   "ID": "local@0.1.0",
+   "Name": "local",
+   "Version": "0.1.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "itoa@1.0.18"
+   ]
+  },
+  {
+   "ID": "log@0.4.34",
+   "Name": "log",
+   "Version": "0.4.34",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "tantivy-fst@0.5.0",
+   "Name": "tantivy-fst",
+   "Version": "0.5.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "byteorder@1.5.0",
+    "regex-syntax@0.8.11",
+    "utf8-ranges@1.0.5"
+   ]
+  },
+  {
+   "ID": "byteorder@1.5.0",
+   "Name": "byteorder",
+   "Version": "1.5.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "itoa@1.0.18",
+   "Name": "itoa",
+   "Version": "1.0.18",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "regex-syntax@0.8.11",
+   "Name": "regex-syntax",
+   "Version": "0.8.11",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "tantivy-fst@0.3.0",
+   "Name": "tantivy-fst",
+   "Version": "0.3.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "utf8-ranges@1.0.5",
+   "Name": "utf8-ranges",
+   "Version": "1.0.5",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  }
+ ]
+}

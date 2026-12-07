@@ -133,3 +133,19 @@ fn pylock() {
         Some(out)
     });
 }
+
+#[test]
+fn cargo() {
+    use haris_analyzer::language::cargo::apply_cargo_toml;
+    use haris_lockfile::rust::cargo::CargoParser;
+    check("cargo", "Cargo.lock", |dir, lock| {
+        let result = CargoParser::new().parse(lock).ok()?;
+        let packages = with_deps(&result);
+        let mut out = match apply_cargo_toml(dir, ".", &packages) {
+            Ok(Some(p)) => p,
+            _ => packages,
+        };
+        haris_types::sort_packages(&mut out);
+        Some(out)
+    });
+}

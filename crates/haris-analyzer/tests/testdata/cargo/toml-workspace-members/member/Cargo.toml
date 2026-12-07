@@ -1,0 +1,9 @@
+[package]
+name = "member"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gdb-command = "0.7"
+member2 = { path = "../member2", version = "0.1.0" }
+rand_core05 = { package = "rand_core", version = "0.5" }

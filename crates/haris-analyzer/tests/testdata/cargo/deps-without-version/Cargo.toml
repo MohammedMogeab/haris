@@ -1,0 +1,13 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fst-consumer = "1"
+log = "0.4"
+tantivy-fst = { git = "https://github.com/paradedb/fst.git" }
+local = { path = "local" }
+
+[dev-dependencies]
+pretty_assertions = "1"

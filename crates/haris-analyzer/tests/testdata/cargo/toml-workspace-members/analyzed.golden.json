@@ -1,0 +1,152 @@
+{
+ "Cargo.lock": [
+  {
+   "ID": "35c3ea1485ef5aae",
+   "Name": "",
+   "Version": "",
+   "Relationship": "root",
+   "Dev": false,
+   "DependsOn": [
+    "member2@0.1.0",
+    "member@0.1.0"
+   ]
+  },
+  {
+   "ID": "member@0.1.0",
+   "Name": "member",
+   "Version": "0.1.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "gdb-command@0.7.6",
+    "member2@0.1.0",
+    "rand_core@0.5.1"
+   ]
+  },
+  {
+   "ID": "member2@0.1.0",
+   "Name": "member2",
+   "Version": "0.1.0",
+   "Relationship": "workspace",
+   "Dev": false,
+   "DependsOn": [
+    "rand_core@0.4.3",
+    "rand_core@0.6.4",
+    "regex@1.10.2",
+    "tantivy-fst@0.5.0"
+   ]
+  },
+  {
+   "ID": "gdb-command@0.7.6",
+   "Name": "gdb-command",
+   "Version": "0.7.6",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "regex@1.10.2",
+    "wait-timeout@0.2.0"
+   ]
+  },
+  {
+   "ID": "rand_core@0.4.3",
+   "Name": "rand_core",
+   "Version": "0.4.3",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "rand_core@0.5.1",
+   "Name": "rand_core",
+   "Version": "0.5.1",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "rand_core@0.6.4",
+   "Name": "rand_core",
+   "Version": "0.6.4",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "regex@1.10.2",
+   "Name": "regex",
+   "Version": "1.10.2",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": [
+    "aho-corasick@1.1.2",
+    "memchr@2.6.4",
+    "regex-automata@0.4.3",
+    "regex-syntax@0.8.2"
+   ]
+  },
+  {
+   "ID": "tantivy-fst@0.5.0",
+   "Name": "tantivy-fst",
+   "Version": "0.5.0",
+   "Relationship": "direct",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "aho-corasick@1.1.2",
+   "Name": "aho-corasick",
+   "Version": "1.1.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "memchr@2.6.4"
+   ]
+  },
+  {
+   "ID": "libc@0.2.150",
+   "Name": "libc",
+   "Version": "0.2.150",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "memchr@2.6.4",
+   "Name": "memchr",
+   "Version": "2.6.4",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "regex-automata@0.4.3",
+   "Name": "regex-automata",
+   "Version": "0.4.3",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "aho-corasick@1.1.2",
+    "memchr@2.6.4",
+    "regex-syntax@0.8.2"
+   ]
+  },
+  {
+   "ID": "regex-syntax@0.8.2",
+   "Name": "regex-syntax",
+   "Version": "0.8.2",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": []
+  },
+  {
+   "ID": "wait-timeout@0.2.0",
+   "Name": "wait-timeout",
+   "Version": "0.2.0",
+   "Relationship": "indirect",
+   "Dev": false,
+   "DependsOn": [
+    "libc@0.2.150"
+   ]
+  }
+ ]
+}
