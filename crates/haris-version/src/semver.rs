@@ -184,6 +184,172 @@ fn uint(p: &Part) -> u64 {
     }
 }
 
+/// Go's `\s`: ASCII whitespace only.
+const WS: &str = r"[\t\n\x0C\r ]";
+/// A constraint version: `v` optional, wildcards allowed. The part class also accepts `|`,
+/// as in the reference implementation.
+const CV: &str = r"v?([0-9|xX*]+)(\.[0-9|xX*]+)?(\.[0-9|xX*]+)?(-([0-9A-Za-z\-]+(\.[0-9A-Za-z\-]+)*))?(\+([0-9A-Za-z\-]+(\.[0-9A-Za-z\-]+)*))?";
+const OPS: &str = r"==|!=|>=|=>|<=|=<|=|>|<|~|\^|";
+
+static CONSTRAINT_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&format!("({OPS}){WS}*({CV})")).expect("valid regex"));
+static VALID_CONSTRAINT_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(r"^{WS}*({WS}*({OPS}){WS}*({CV}){WS}*,?)*{WS}*$")).expect("valid regex")
+});
+
+/// An invalid constraint.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ImproperConstraint(pub String);
+
+impl fmt::Display for ImproperConstraint {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "improper constraint: {}", self.0)
+    }
+}
+
+impl std::error::Error for ImproperConstraint {}
+
+/// Options for [`Constraints`].
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ConstraintOptions {
+    /// Missing parts are zero (`1.2` is `1.2.0`) instead of wildcards.
+    pub zero_padding: bool,
+    /// Pre-release versions can match constraints without a pre-release.
+    pub include_pre_release: bool,
+}
+
+#[derive(Debug, Clone)]
+struct Constraint {
+    op: String,
+    version: Version,
+}
+
+/// `||`-separated groups of comma- or space-separated semver constraints
+/// (`>= 1.2, < 2`, `^1.2.3`, `~1.2`, `1.x`).
+#[derive(Debug, Clone)]
+pub struct Constraints {
+    groups: Vec<Vec<Constraint>>,
+    options: ConstraintOptions,
+}
+
+fn constraint_part(p: &str, options: ConstraintOptions) -> Part {
+    if p.is_empty() {
+        Part::Empty {
+            any: !options.zero_padding,
+        }
+    } else {
+        Part::new(p)
+    }
+}
+
+impl Version {
+    /// The lowest version a wildcard version stands for: wildcards become zero.
+    fn min(&self) -> Version {
+        let zero = |p: &Part| if p.is_any() { Part::Uint(0) } else { p.clone() };
+        Version {
+            major: zero(&self.major),
+            minor: zero(&self.minor),
+            patch: zero(&self.patch),
+            pre_release: if self.pre_release.is_any() {
+                Parts::default()
+            } else {
+                self.pre_release.clone()
+            },
+            build_metadata: String::new(),
+            original: String::new(),
+        }
+    }
+}
+
+impl Constraints {
+    pub fn parse(s: &str) -> Result<Constraints, ImproperConstraint> {
+        Constraints::parse_with(s, ConstraintOptions::default())
+    }
+
+    pub fn parse_with(
+        s: &str,
+        options: ConstraintOptions,
+    ) -> Result<Constraints, ImproperConstraint> {
+        let mut groups = Vec::new();
+        for group in s.split("||") {
+            if !VALID_CONSTRAINT_RE.is_match(group) {
+                return Err(ImproperConstraint(group.to_string()));
+            }
+            let mut singles: Vec<&str> =
+                CONSTRAINT_RE.find_iter(group).map(|m| m.as_str()).collect();
+            if singles.is_empty() {
+                singles.push(group.trim());
+            }
+            let mut cs = Vec::new();
+            for single in singles {
+                if single.is_empty() {
+                    cs.push(Constraint {
+                        op: String::new(),
+                        version: Version::new(
+                            Part::Any(true),
+                            Part::Any(true),
+                            Part::Any(true),
+                            Parts::new("*"),
+                            "",
+                        ),
+                    });
+                    continue;
+                }
+                let m = CONSTRAINT_RE
+                    .captures(single)
+                    .ok_or_else(|| ImproperConstraint(single.to_string()))?;
+                let get = |i: usize| m.get(i).map_or("", |g| g.as_str());
+                let mut v = Version::new(
+                    constraint_part(get(3), options),
+                    constraint_part(get(4).trim_start_matches('.'), options),
+                    constraint_part(get(5).trim_start_matches('.'), options),
+                    Parts::default(),
+                    "",
+                );
+                v.original = single.to_string();
+                let mut pre = Parts::new(get(6).strip_prefix('-').unwrap_or(get(6)));
+                if pre.is_null() && v.is_any() {
+                    pre.0.push(Part::Any(true));
+                }
+                v.pre_release = pre;
+                cs.push(Constraint {
+                    op: get(1).to_string(),
+                    version: v,
+                });
+            }
+            groups.push(cs);
+        }
+        Ok(Constraints { groups, options })
+    }
+
+    fn check_one(&self, v: &Version, c: &Constraint) -> bool {
+        let cv = &c.version;
+        if !self.options.include_pre_release && v.is_pre_release() && cv.pre_release.is_null() {
+            return false;
+        }
+        if !cv.pre_release.is_null() && cv.is_any() {
+            return false;
+        }
+        match c.op.as_str() {
+            "" | "=" | "==" => v.compare(cv).is_eq(),
+            "!=" => v.compare(cv).is_ne(),
+            ">" => v.compare(cv).is_gt(),
+            "<" => v.compare(&cv.min()).is_lt(),
+            ">=" | "=>" => v.compare(cv).is_ge(),
+            "<=" | "=<" => v.compare(cv).is_le(),
+            "~" => v.compare(cv).is_ge() && v.compare(&cv.tilde_bump()).is_lt(),
+            "^" => v.compare(cv).is_ge() && v.compare(&cv.caret_bump()).is_lt(),
+            _ => false,
+        }
+    }
+
+    pub fn check(&self, v: &Version) -> bool {
+        self.groups
+            .iter()
+            .any(|g| g.iter().all(|c| self.check_one(v, c)))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
